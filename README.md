@@ -1,4 +1,5 @@
 # 日文 N1 學習系統
+https://materhorn.github.io/japanese-n1-study/
 
 給中文使用者的日文自學系統，從五十音、N5–N4 課程到 N1 文法與單字。整個系統就是一個檔案：`index.html`。
 
