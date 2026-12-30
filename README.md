@@ -1,12 +1,12 @@
 # 日文 N1 學習系統
 https://materhorn.github.io/japanese-n1-study/
 
-給中文使用者的日文自學系統，從五十音、N5–N4 課程、N3 與 N2 銜接，一路到 N1 文法與單字。整個系統就是一個檔案：`index.html`。
+給中文使用者的日文自學系統，從五十音、N5–N4 課程、N3 與 N2 銜接，一路到 N1 文法與單字。整個系統就是一個檔案：`index.html`（`sw.js`、`manifest.webmanifest` 和圖示只是讓網址版能加到手機主畫面、沒網路也能開）。
 
 ## 使用
 
 - 平常請開雲端版：<https://claude.ai/artifact/CTvLQfR48ybG2V54A1huLQ>（要登入 Claude 帳號，手機和電腦的進度會同步）
-- 直接用瀏覽器開 `index.html` 也能用，但進度只存在那個瀏覽器，不會同步。
+- 網址版不用登入，也可以加到手機主畫面，沒網路也能開。進度只存在那個瀏覽器，不會跟雲端版同步。
 
 ## 注意
 
