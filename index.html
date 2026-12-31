@@ -39,7 +39,7 @@ button:disabled{opacity:.45;cursor:default}
 button.ear{background:var(--now);border-color:var(--now);color:var(--blueink);font-size:20px;font-weight:700;padding:14px 30px;min-height:60px}
 a{color:var(--blueink);text-underline-offset:3px}
 /* 背景：櫻花風景。--sh2 是上方風景的高度，內容從風景下緣開始；做題時收起來，只留底色 */
-:root{--sh2:clamp(116px,13vw,290px);--bw:clamp(170px,24vw,470px)}
+:root{--sh2:clamp(116px,13vw,290px);--bw:clamp(170px,24vw,470px)}body:not([data-v=today]){--sh2:clamp(78px,8.5vw,180px);--bw:clamp(120px,16vw,320px)}
 .scene{--k0:#f9d6e0;--k1:#fdebf0;--sun:#fff8f3;--ks:#fff;--f0:#aab6da;--f1:#e9d9e8;--fs:#9aa7d2;--sn:#fff;--ss:#dfe3f3;--hl:#ecd3e0;--gr:#d9e3b8;--w0:#f6dfe8;--wv:#fff;--pw:#d9705f;--ps:#b9564b;--pr:#6b5566;--br:#d4604f;--bk:#6f4d50;--p1:#fff3f6;--p2:#fbd3df;--st:#d8708f;--ct:#c94f74;--bd:#e87f9f;
 position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(var(--k0),var(--k1) calc(var(--sh2)*.8),var(--bg) calc(var(--sh2)*1.05))}
 [data-theme=dark] .scene{--k0:#1c1f42;--k1:#3a2c55;--sun:#fbf0d8;--ks:#5a4a78;--f0:#4b5488;--f1:#40345c;--fs:#3b4376;--sn:#c9cdea;--ss:#949cc8;--hl:#34294c;--gr:#3d4a44;--w0:#3a2d52;--wv:#7d6a9c;--pw:#a8504c;--ps:#833c40;--pr:#241c30;--br:#a04a48;--bk:#2a1d26;--p1:#f3c9d7;--p2:#d59ab0;--st:#a14a6a;--ct:#8c3657;--bd:#c76787}
@@ -50,10 +50,10 @@ position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background
 .sun{fill:var(--sun)}.ks{fill:var(--ks)}.fs{fill:var(--fs)}.sn{fill:var(--sn)}.ss{fill:var(--ss)}.hl{fill:var(--hl)}.gr{fill:var(--gr)}.pw{fill:var(--pw)}.ps{fill:var(--ps)}.pr{fill:var(--pr)}.br{fill:var(--br)}.bk{fill:var(--bk)}.p1{fill:var(--p1)}.p2{fill:var(--p2)}.ct{fill:var(--ct)}.bd{fill:var(--bd)}.sun{opacity:.95}.ks{opacity:.62}.wv{fill:none;stroke:var(--wv);stroke-width:1.6;stroke-linecap:round;opacity:.8}.rl{fill:none;stroke:var(--br);stroke-width:1.8}.tw{fill:none;stroke:var(--bk);stroke-width:1.3}.st{fill:none;stroke:var(--st);stroke-width:.7}
 .scene i{width:13px;height:10px;background:var(--p2);border-radius:90% 10% 80% 20%;top:-20px;opacity:0}
 .focus .scene>*,.plain .scene>*{display:none}.focus .scene,.plain .scene{background:none}
-main>:is(h1,h2,.lead,p,.sub,.crumb),.top0,main>.row .sub{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg)}
+main>:is(h1,h2,.lead,p,.sub,.crumb),.top0,.skip .sub,main>.row .sub{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg)}
 @media(min-width:821px){.scene{top:60px}}
-@media(prefers-reduced-motion:no-preference){.scene i{animation:fall 19s linear infinite}@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}6%{opacity:.9}50%{transform:translate(-60px,50vh) rotate(260deg)}92%{opacity:.8}100%{transform:translate(-150px,104vh) rotate(560deg);opacity:0}}}
-.scene i:nth-of-type(1){left:12%;animation-delay:-2s;animation-duration:21s}.scene i:nth-of-type(2){left:27%;animation-delay:-11s;animation-duration:26s}.scene i:nth-of-type(3){left:44%;animation-delay:-6s;animation-duration:23s}.scene i:nth-of-type(4){left:58%;animation-delay:-17s;animation-duration:28s}.scene i:nth-of-type(5){left:73%;animation-delay:-9s;animation-duration:22s}.scene i:nth-of-type(6){left:86%;animation-delay:-14s;animation-duration:25s}.scene i:nth-of-type(7){left:97%;animation-delay:-4s;animation-duration:20s}
+@media(prefers-reduced-motion:no-preference){.scene i{animation:fall 11s linear infinite}@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:.95}80%{opacity:.8}100%{transform:translate(-70px,calc(var(--sh2) - 4px)) rotate(420deg);opacity:0}}}
+.scene i:nth-of-type(1){left:12%;animation-delay:-2s;animation-duration:12s}.scene i:nth-of-type(2){left:27%;animation-delay:-11s;animation-duration:14s}.scene i:nth-of-type(3){left:44%;animation-delay:-6s;animation-duration:11s}.scene i:nth-of-type(4){left:58%;animation-delay:-17s;animation-duration:15s}.scene i:nth-of-type(5){left:73%;animation-delay:-9s;animation-duration:12s}.scene i:nth-of-type(6){left:86%;animation-delay:-14s;animation-duration:13s}.scene i:nth-of-type(7){left:97%;animation-delay:-4s;animation-duration:10s}
 /* 版面：上方選單，內容置中 */
 nav{background:var(--card);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:10px max(24px,calc(50vw - 548px))}
 nav .brand{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap;margin-right:22px}nav .brand svg{width:34px;height:34px;fill:initial;stroke:none}
@@ -86,7 +86,16 @@ kbd{font:12px/1 Consolas,"Microsoft JhengHei UI",monospace;border:1px solid var(
 .ring small{font-size:15px;line-height:1}.ring b{font-size:21px;line-height:1}.ring .k1{font-size:21px}.ring.fin{background:var(--oks);color:var(--ok)}
 .pb{display:block;height:6px;border-radius:3px;background:var(--t2);overflow:hidden}.pb i{display:block;height:100%;background:var(--m);border-radius:3px}
 /* 今天 */
-.top0{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}.top0 h1{margin:0}.top0 #syncmini{margin-left:auto}
+.top0{display:flex;align-items:center;gap:8px 14px;margin-bottom:12px}.top0 h1{margin:0}.gear{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:var(--card);box-shadow:var(--sh);text-decoration:none;font-weight:700;text-shadow:none}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.kpath{display:grid;gap:12px}.kpath>div{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center}.kpath>div>b{font-size:15px;font-weight:400;color:var(--sub)}.kpath span{display:flex;gap:7px;flex-wrap:wrap}.kpath a{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--t);color:var(--c);text-decoration:none;font-size:20px;font-weight:700;border:2px solid transparent}.kpath a:hover{border-color:var(--m)}.kpath a.fin{background:var(--s);color:var(--on)}.kpath a.now{background:var(--blue);color:var(--onblue)}.kpath p{margin:2px 0 0}.kpath a.w2,.pgrid i{white-space:nowrap}.kpath a.w2{font-size:16px;letter-spacing:-.06em}
+.q5{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:14px;padding:14px 20px;border-color:transparent;box-shadow:var(--sh);border-radius:18px}
+.links{display:flex;flex-wrap:wrap;gap:0 20px;margin:0}.links a,.crumb{min-height:44px;display:inline-flex!important;align-items:center}
+.skip{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:14px 0 0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:6px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}h2+.opt{border-top:0}.opt .sub{display:block}.opt .seg{margin:0;max-width:none;box-shadow:none;background:var(--card2)}.opt .seg button.on{background:var(--blue);color:var(--onblue)}.opt select{width:100%!important}
+.rows>div{padding:11px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}.rows>div:first-child{border-top:0}.rows p{flex-basis:100%;margin:0;color:var(--sub)}
+.spk{border:0;background:none;width:44px;min-height:44px;padding:0;display:grid;place-items:center;color:var(--blueink);border-radius:12px}.spk:hover:not(:disabled){background:var(--now)}.spk svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nc{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline;padding:9px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left}.nc span{white-space:nowrap}.nc:hover:not(:disabled) b{color:var(--blueink)}.lead1 td:first-child{white-space:nowrap}
+.hero h1.kh{display:flex;justify-content:space-between;max-width:8.8em}.kex{font-size:20px;margin:0}.kex span{white-space:nowrap}.dots u{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .25s}.dots .run{background:var(--ghost);box-shadow:0 0 0 1.5px var(--blue);overflow:hidden}.gapb{height:10px}
 .hero{display:grid;gap:26px 44px;align-items:center;padding:30px 34px;border-radius:22px}
 @media(min-width:960px){.hero.two{grid-template-columns:minmax(0,1fr) 452px}.under{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.under>*{margin:0!important}}
 .under{margin-top:20px}.under>*+*{margin-top:16px}
@@ -121,12 +130,9 @@ kbd{font:12px/1 Consolas,"Microsoft JhengHei UI",monospace;border:1px solid var(
 .week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--sub);gap:4px}
 .week i{display:block;width:100%;max-width:34px;background:var(--m);border-radius:5px 5px 0 0;min-height:2px}.week div.z i{background:var(--line)}
 /* 課程與清單列 */
-.map{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:0 0 12px}
-.map a{display:grid;place-items:center;height:44px;border-radius:11px;background:var(--t);color:var(--c);text-decoration:none;font-weight:700;border:2px solid transparent}
-.map a.fin{background:var(--s);color:var(--on)}.map a.now{background:var(--blue);color:var(--onblue)}.map a.part{border-color:var(--m)}.map a:hover{border-color:var(--m)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:8px;margin-top:4px}
 .pgrid a{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:8px;min-height:50px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--t);color:var(--ink);text-decoration:none;border:2px solid transparent;line-height:1.4}
-.pgrid i{font-style:normal;font-weight:700;font-size:15px;text-align:center;color:var(--c);font-variant-numeric:tabular-nums}.pgrid a:hover{border-color:var(--m)}.pgrid .fin{background:var(--card2)}.pgrid .fin i{color:var(--ok)}.pgrid .fin span{color:var(--sub)}.pgrid .now{background:var(--s);font-weight:700;border-color:var(--m)}.pgrid .now i{color:var(--on)}
+.pgrid i{font-style:normal;font-weight:700;font-size:15px;text-align:center;color:var(--c);font-variant-numeric:tabular-nums}.pgrid a:hover{border-color:var(--m)}.pgrid .fin{background:var(--card2)}.pgrid .fin i{color:var(--ok)}.pgrid .fin span{color:var(--sub)}.pgrid .now{background:var(--s);font-weight:700;border-color:var(--m)}.pgrid .now i{color:var(--on)}.pgrid .part{border-color:var(--m)}.kl h3{margin:14px 0 6px;font-size:15px;color:var(--sub)}.kl h3:first-child{margin-top:0}
 .lrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .g2{display:grid}@media(min-width:900px){.g2{grid-template-columns:1fr 1fr;gap:0 36px}}
 .lrow.two{grid-template-columns:1fr auto}a.lrow:hover b{color:var(--blueink)}
@@ -136,13 +142,14 @@ kbd{font:12px/1 Consolas,"Microsoft JhengHei UI",monospace;border:1px solid var(
 .lrow.fin .no{background:var(--oks);color:var(--ok)}.lrow.now .no{background:var(--blue);color:var(--onblue)}
 /* 分頁、級數切換 */
 .tabs{display:flex;gap:4px;margin-bottom:16px}
-.tabs a{padding:7px 18px;border-radius:99px;color:var(--sub);text-decoration:none;font-weight:700}.tabs a:hover{background:var(--card2)}.tabs a.on{color:var(--blueink);background:var(--now)}
+.tabs a{padding:0 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;color:var(--sub);text-decoration:none;font-weight:700}.tabs a:hover{background:var(--card2)}.tabs a.on{color:var(--blueink);background:var(--now)}
 .tabs,.seg{background:var(--card);box-shadow:var(--sh)}.tabs{width:max-content;max-width:100%;border-radius:99px;padding:4px}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;border-radius:14px;padding:4px;max-width:520px;margin:14px 0}.seg button{border:0;background:none;border-radius:11px;padding:6px 4px;font-weight:700;color:var(--sub);min-height:40px}.seg button:hover:not(:disabled){color:var(--ink)}.seg button.on{background:var(--s);color:var(--on)}
 .goal{background:var(--oks);border-radius:15px;padding:16px 22px;margin:14px 0}.goal p{margin:0}
 .prog{display:grid;grid-template-columns:92px 1fr 96px;gap:14px;align-items:center;margin:9px 0}.prog>b{font-weight:400}.prog>span{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.prog>span b{font-size:18px;color:var(--ink)}
 .prog .track{height:12px;background:var(--t2);border-radius:6px;display:flex;overflow:hidden}.prog .k{background:var(--m)}.prog .l{background:var(--s)}.dot.k{background:var(--sub)}.dot.l{background:var(--ghost)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
-details.fold{background:var(--card);border-radius:18px;box-shadow:var(--sh);margin-top:12px;padding:0 20px}details.fold[open]{padding-bottom:16px}details.fold>summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:700}details.fold .lrow:last-child,details.fold .item:last-child{border-bottom:0}
+details.fold{background:var(--card);border-radius:18px;box-shadow:var(--sh);margin-top:12px;padding:0 20px}details.fold[open]{padding-bottom:16px}details.fold>summary{cursor:pointer;padding:15px 0;font-size:17px;line-height:1.5;list-style:none;display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;position:relative;padding-right:30px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after,.more>summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border:solid var(--sub);border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}details.fold[open]>summary::after,.more[open]>summary::after{transform:rotate(225deg);top:26px}
+.more{border-top:1px solid var(--line);margin-top:14px}.more>summary{cursor:pointer;list-style:none;position:relative;padding:14px 30px 6px 0;color:var(--blueink);font-weight:700}.more>summary::-webkit-details-marker{display:none}details.fold .lrow:last-child,details.fold .item:last-child{border-bottom:0}
 .pcol{display:grid;gap:0 44px}@media(min-width:1000px){.pcol{grid-template-columns:1fr 1fr}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:14px;margin-top:10px}
 .tile{display:block;text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:18px;box-shadow:var(--sh);padding:17px 18px 16px 84px;color:var(--ink);text-decoration:none;line-height:1.5;position:relative;min-height:84px}.tile>b{display:block;font-size:18px}.tile>i{position:absolute;left:18px;top:17px;width:50px;height:50px;border-radius:14px;background:var(--s);color:var(--on);display:grid;place-items:center;font:700 23px/1 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}.tile .sub{font-size:15px}
@@ -188,8 +195,8 @@ details.fold{background:var(--card);border-radius:18px;box-shadow:var(--sh);marg
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .chips button{border-radius:999px;padding:5px 16px;min-height:40px}.chips button.on{background:var(--now);color:var(--blueink);border-color:var(--blueink);font-weight:700}
 details.item{border-bottom:1px solid var(--line)}
-details.item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(120px,1fr) minmax(0,1.6fr) 72px;gap:14px;align-items:baseline;padding:11px 4px}
-details.item.g summary{grid-template-columns:minmax(190px,1fr) minmax(0,1.4fr) 72px}details.item.mk summary{grid-template-columns:120px minmax(0,1fr) 72px}
+details.item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(120px,1fr) minmax(0,1.6fr) 72px 44px;gap:14px;align-items:center;padding:6px 4px}
+details.item.g summary{padding:11px 4px;grid-template-columns:minmax(190px,1fr) minmax(0,1.4fr) 72px}details.item.mk summary{grid-template-columns:120px minmax(0,1fr) 72px}
 details.item summary::-webkit-details-marker{display:none}details.item summary:hover .w{color:var(--blueink)}
 details.item .w{font-size:20px;font-weight:700;line-height:1.4}details.item .body{padding:4px 4px 20px}
 .state{font-size:14px;text-align:right;color:var(--sub);white-space:nowrap}
@@ -205,6 +212,7 @@ button.ncell{display:block;border:1px solid var(--line);padding:10px 14px;text-a
 .passage.rb{line-height:2.5}.passage .zh{font:15px/1.8 "Microsoft JhengHei UI",sans-serif;color:var(--sub);text-indent:0;background:var(--card2);border-radius:10px;padding:6px 12px}
 .line{display:grid;grid-template-columns:auto 34px 1fr;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:start}
 .line.play{background:var(--now);border-radius:10px}.line .who{font-weight:700;padding-top:7px}.line button{padding:4px 14px;min-height:40px}
+.kt{margin-bottom:8px}.kt .chips{margin:0}.kcol{display:grid;gap:0 48px;margin-top:14px}@media(min-width:1000px){.kcol{grid-template-columns:1fr 1fr}.kcol h2:first-child{margin-top:0}}.kana.three{grid-template-columns:repeat(3,1fr)}.kana button.kn{background:var(--s);color:var(--on)}.kana .kn small{color:inherit}.dotk{display:inline-block;width:16px;height:16px;border-radius:5px;background:var(--s);vertical-align:-3px;margin:0 5px 0 4px}
 .kana{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:600px}
 .kana button{font-size:30px;line-height:1.2;padding:8px 2px;border-color:transparent;box-shadow:var(--sh);font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif}.kana small{display:block;font:13px/1.4 "Microsoft JhengHei UI",sans-serif;color:var(--sub)}
 .stage{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.stage:last-child{border-bottom:0}
@@ -222,23 +230,25 @@ nav{position:fixed;inset:auto 0 0 0;gap:0;padding:4px 4px max(4px,env(safe-area-
 nav .brand{display:none}nav a{flex:1;flex-direction:column;gap:2px;padding:5px 0 4px;font-size:12px;border-radius:0}nav a.on{background:none}nav a:hover{background:none}nav svg{width:58px;height:30px;padding:3px 17px;border-radius:15px}nav a.on svg{background:var(--now)}nav a b{position:absolute;top:0;left:calc(50% + 10px)}
 main{padding:calc(var(--sh2) + 8px) 16px 110px}.plain main{padding-top:18px}.focus main,.focus.plain main{padding:8px 14px 16px}
 .card{padding:18px}.list{padding:2px 14px}details.fold{padding:0 16px}
-.hero{padding:20px 18px;gap:22px}.hero h1{font-size:25px;margin-top:12px}.hero h1.mincho{font-size:25px;line-height:1.85;margin-top:18px}.hero h1.kh{font-size:34px;letter-spacing:-.12em;white-space:nowrap}.ph .k{font-size:16px}.hero .zh{font-size:16px}.go{display:flex;width:100%;font-size:18px;margin-top:16px}
+.hero{padding:20px 18px;gap:22px}.hero h1{font-size:25px;margin-top:12px}.hero h1.mincho{font-size:25px;line-height:1.85;margin-top:18px}.hero h1.kh{font-size:34px;white-space:nowrap}.ph .k{font-size:16px}.hero .zh{font-size:16px}.go{display:flex;width:100%;font-size:18px;margin-top:16px}
 .wall{gap:5px}.wall li{padding:10px 3px;border-radius:13px;font-size:13px}.wall .ring{width:42px;height:42px;border-radius:12px}.wall .d{font-size:12px}
 .start button{padding:9px 12px;gap:12px;min-height:62px}.start b[lang]{font-size:16px}.start small{font-size:14px}
 .pgrid{grid-template-columns:1fr 1fr}.pgrid a{grid-template-columns:28px 1fr;gap:6px;font-size:15px;padding:6px 8px 6px 4px}.facts b{font-size:23px}.sent{font-size:23px}.face{padding:18px 16px;min-height:60vh;min-height:calc(100dvh - 122px)}.kbig{font-size:104px}
-.klearn{grid-template-columns:auto 1fr;gap:14px;align-items:start}.klearn>div:first-child{display:contents}.klearn .tracebox{order:-1}.klearn .note{grid-column:1/-1;margin:0}.klearn .kback{grid-template-columns:1fr;gap:4px}.klearn .kbig{font-size:64px}.klearn .kback p{margin:4px 0}.klearn .trace{width:min(53vw,210px);height:min(53vw,210px)}.klearn .tracebox .row{margin-top:8px;gap:8px;flex-wrap:nowrap}.klearn .tracebox .row button{padding:8px 10px}.acts.lr{flex-wrap:nowrap}.acts.lr .big{width:auto;flex:1;padding-left:8px;padding-right:8px}.kback{gap:18px}.map{grid-template-columns:repeat(9,1fr);gap:5px}.map a{height:38px;border-radius:9px}
+.klearn{grid-template-columns:auto 1fr;gap:14px;align-items:start}.klearn>div:first-child{display:contents}.klearn .tracebox{order:-1}.klearn .note{grid-column:1/-1;margin:0}.klearn .kback{grid-template-columns:1fr;gap:4px}.klearn .kbig{font-size:64px}.klearn .kback p{margin:4px 0}.klearn .trace{width:min(53vw,210px);height:min(53vw,210px)}.klearn .tracebox .row{margin-top:8px;gap:8px;flex-wrap:nowrap}.klearn .tracebox .row button{padding:8px 10px}.acts.lr{flex-wrap:nowrap}.acts.lr .big{width:auto;flex:1;padding-left:8px;padding-right:8px}.kback{gap:18px}
 .acts,.row.end{position:sticky;bottom:0;background:var(--card);padding:12px 0;z-index:2}.row.end{background:var(--bg)}.acts>.big,.row.end>.big{flex:1 1 100%}kbd{display:none}
-details.item summary,details.item.g summary{grid-template-columns:1fr auto;gap:2px 12px}details.item summary .m{grid-column:1/-1}
+details.item.g summary{grid-template-columns:1fr auto;gap:2px 12px}details.item.g summary .m{grid-column:1/-1}details.item:not(.g) summary{grid-template-columns:minmax(0,1fr) fit-content(48%) 44px;gap:0 10px;padding:8px 0 8px 4px}details.item:not(.g) .w{grid-area:1/1}details.item:not(.g) summary>span:nth-child(2){grid-area:1/2}details.item:not(.g) .m{grid-area:2/1/3/3}details.item:not(.g) .state{grid-area:2/2}details.item:not(.g) .spk{grid-area:1/3/3/4}details.item:not(.g):has(.state:not(:empty)) .m{grid-column:1/2}
 .form{grid-template-columns:1fr;gap:4px}.wordbig{font-size:42px}.score,.prog{grid-template-columns:74px 1fr 84px;gap:10px}.opts.four{grid-template-columns:1fr 1fr}.badrow{gap:10px}
 a.lrow:has(>.sub:first-child){grid-template-columns:1fr auto;gap:0 12px}.lrow>.sub:first-child{grid-column:1/-1}
 body:not(.focus) .row.end{position:static}.seg{max-width:none}main>.tw{padding:6px 14px}
 #kbox{right:12px;bottom:calc(74px + env(safe-area-inset-bottom));grid-template-columns:120px 1fr;padding:12px}#kbox .skb{width:120px;height:120px}nav a.method{display:none}.kana button{scroll-margin-bottom:330px}.kwg{grid-template-columns:repeat(3,1fr);gap:8px}.chips.mins{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.chips.mins button{white-space:nowrap;padding-left:0;padding-right:0;font-size:14px}.when td,.when th{padding-left:6px;padding-right:4px;font-size:15px}.toast{bottom:auto;top:12px}.opts.dn button:not(.right):not(.wrong){display:none}.opts.dn{margin:10px 0}
 .tiles{grid-template-columns:1fr;gap:9px}.tile{padding:13px 14px 12px 74px;border-radius:15px;min-height:70px}.tile>b{font-size:17px;line-height:1.4}.tile .sub{font-size:14px}.tile>i{left:14px;top:13px;width:46px;height:46px;font-size:21px}
-.fi{max-width:none}.chips{gap:6px}.chips button{padding:5px 13px}.tools{flex-wrap:nowrap}.tools select{flex:1 1 0}.tools button{white-space:nowrap;padding:8px 11px}.tabs a{padding:6px 15px}
+.fi{max-width:none}.chips{gap:6px}.chips button{padding:5px 13px}.tools{flex-wrap:nowrap}.tools select{flex:1 1 0}.tools button{white-space:nowrap;padding:8px 11px}.tabs a{padding:0 15px}
 details.item.mk summary{grid-template-columns:1fr auto}details.item.mk summary>span:nth-child(2){grid-row:2;grid-column:1/-1}
 .chips.four{display:grid;grid-template-columns:auto auto auto auto}.chips.four button{padding:5px 4px;font-size:15px;white-space:nowrap}
 .vt td:first-child,.vt mark{white-space:nowrap}.vt tr{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);padding:8px 0}.vt td{border:0;padding:2px 0}.vt td:nth-child(3){grid-column:2}
-h2{margin-top:26px}}
+h2{margin-top:26px}
+.hero.first{gap:0}.hero.first>div:first-child{display:contents}.hero.first .setup{order:3;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.kpath>div{grid-template-columns:76px 1fr;gap:6px}.kpath a{width:42px;height:42px;border-radius:12px}.kpath span{gap:6px}.opt{grid-template-columns:1fr}.klearn .kex span{display:block}.top0 .sub{font-size:15px}.hd{flex-wrap:wrap;gap:0 12px}.ngrid.n2{grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:0 10px}.n2 .nc{grid-template-columns:36px 1fr;gap:6px;font-size:15px;padding:10px 2px}.pgrid i{letter-spacing:-.08em}.seg button{padding-left:2px;padding-right:2px;white-space:nowrap}}
 @media(max-width:400px){.opts.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}button,a{transition:background-color .15s,border-color .15s}}
 dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;padding:24px;max-width:min(440px,92vw);box-shadow:0 20px 60px #0004}dialog::backdrop{background:#0008}
@@ -11302,7 +11312,7 @@ function kWords(i){
   if(i>9)return [];const kt=i>=7,set=new Set(kt?['ー']:[]),cur=new Set();for(let j=kt?7:0;j<=i;j++)KU[j].k.forEach(k=>[...k.c].forEach(c=>{set.add(c);if(j===i)cur.add(c)}));if(i===6){cur.clear();[...'ゃゅょっ'].forEach(c=>{cur.add(c);set.add(c)})}
   const seen=new Set(),n=x=>x.les?0:1;
   return basicW().filter(x=>!(x.pk>BASEP)&&!/[〜（]/.test(x.w)).map(x=>({k:kanaOnly(x.w)?x.w:x.r,x})).filter(o=>o.k.length>1&&o.k.length<6&&[...o.k].every(c=>set.has(c))&&[...o.k].some(c=>cur.has(c))&&!seen.has(o.k)&&seen.add(o.k)).sort((a,b)=>n(a.x)-n(b.x)||a.k.length-b.k.length).slice(0,9)}
-const kwH=i=>{const l=kWords(i);return l.length?`<h2>這些單字，你已經唸得出來</h2><p class="sub">先自己唸，再點一下對答案。</p><div class="kwg">${l.map(o=>`<button data-act="kw" data-arg="${o.k}"><b lang="ja">${o.k}</b><span>${o.x.m.split('、')[0].split('（')[0]}</span></button>`).join('')}</div>`:''};
+const kwH=i=>{const l=kWords(i);return l.length?`<h2>這些單字，你已經唸得出來</h2><p class="sub">先自己唸，再點一下對答案。</p><div class="kwg">${l.map(o=>`<button data-act="kw" data-arg="${o.k}"><b lang="ja">${o.k}</b><span>${(m=>m.split('（')[0]||m.replace(/[（）]/g,''))(o.x.m.split('、')[0])}</span></button>`).join('')}</div>`:''};
 function kBox(c){let e=$('#kbox');const k=[...HIRA,...KATA,...DAKU].find(x=>x.c===c)||DAKU.find(x=>kata(x.c)===c);if(!k||!STROKE[c]){if(e)e.remove();return}
   if(!e){e=document.createElement('section');e.id='kbox';e.setAttribute('aria-label','筆順');document.body.append(e)}
   const d=c.normalize('NFD');e.innerHTML=`<button class="skb" data-act="kst" aria-label="再看一次筆順">${strokeH(c)}</button><div><b class="ro">${k.ro}</b><p>${k.o?`來自漢字「<span lang="ja">${k.o}</span>」`:d.length>1?`<span lang="ja">${d[0]}</span> 加${d[1]==='\u309a'?'圈「゜」':'兩點「゛」'}`:''}${k.w?`　<span lang="ja">${k.w}</span>（${k.m}）`:''}</p>${tipH(c)}<div class="row"><button data-act="kst">再看一次</button><button data-act="kbx">關閉</button></div></div>`}
@@ -11529,8 +11539,10 @@ function nextH(back){
   if(FLOW)return `<div class="row end"><button class="pri big next" data-go="${FLOW==='today'?'#today':'#lesson/'+FLOW}">${FLOW==='today'?'今天的都做完了':'這一課都做完了'}　<kbd>空白鍵</kbd></button></div>`;
   return `<div class="row end"><button class="pri big next" data-go="${back}">返回　<kbd>空白鍵</kbd></button></div>`;
 }
-const flowDots=()=>{const l=flowSteps();if(!l.length)return '';const c=l.findIndex(s=>s.k===CUR&&!s.fin),i=c>=0?c:l.findIndex(s=>!s.fin);return `<div class="dots" role="img" aria-label="共 ${l.length} 步，完成 ${l.filter(s=>s.fin).length} 步">${l.map((s,j)=>`<i class="${s.fin?'fin':j===i?'now':''}"></i>`).join('')}</div>`};
-const headH=(title,i,n,quit,extra='')=>`<div class="top"><button class="quiet" data-act="${quit}" aria-label="停在這裡">✕<span class="${extra?'hs':''}"> 停在這裡</span></button><b>${title}</b><span class="sub">${extra}${n?`${Math.min(i+1,n)}／${n}`:''}<button class="quiet snd" data-act="mute" aria-pressed="${MUTE}" aria-label="${MUTE?'開啟自動發音':'關閉自動發音'}">${SPK()}</button></span></div>${n?`<div class="bar"><i style="width:${i/n*100}%"></i></div>`:''}`;
+const home=b=>FLOW==='today'?'#today':b,upH=(h,t)=>FLOW==='today'?crumb('today','今天'):crumb(h,t);
+const flowDots=p=>{const l=flowSteps();if(!l.length)return '';const c=l.findIndex(s=>s.k===CUR&&!s.fin),i=c>=0?c:l.findIndex(s=>!s.fin);if(p!=null&&c<0)return '';return `<div class="dots" role="img" aria-label="共 ${l.length} 步，完成 ${l.filter(s=>s.fin).length} 步">${l.map((s,j)=>`<i class="${s.fin?'fin':j===i?p==null?'now':'run':''}">${j===i&&p!=null?`<u style="width:${p*100}%"></u>`:''}</i>`).join('')}</div>`};
+/* 照今天的順序做的時候，每一格是一步，正在做的那格會慢慢填滿；單獨練習就只有一條 */
+const headH=(title,i,n,quit,extra='')=>{const d=n?flowDots(i/n):flowDots();return d+`<div class="top"><button class="quiet" data-act="${quit}" aria-label="停在這裡">✕<span class="${extra?'hs':''}"> 停在這裡</span></button><b>${title}</b><span class="sub">${extra}${n?`${Math.min(i+1,n)}／${n}`:''}<button class="quiet snd" data-act="mute" aria-pressed="${MUTE}" aria-label="${MUTE?'開啟自動發音':'關閉自動發音'}">${SPK()}</button></span></div>${d?'<div class="gapb"></div>':n?`<div class="bar"><i style="width:${i/n*100}%"></i></div>`:''}`};
 
 function startCards(title,list,isNew,back='#today',o={}){
   if(!list.length){toast('目前沒有可以練的項目');return}
@@ -11543,7 +11555,7 @@ function startCards(title,list,isNew,back='#today',o={}){
 function kanaOnly(w){return /^[ぁ-んァ-ヶー〜]+$/.test(w)}
 function vNote(x){return x.n?`<div class="note"><b>注意</b>　${x.n}</div>`:''}
 function wordBack(o){const x=o.x;
-  if(o.t==='k')return `<div class="kback"><div class="kbig" lang="ja">${x.c}</div><div><div class="wordbig">${x.ro}</div><p class="sub">來自漢字「<span lang="ja" class="korg">${x.o}</span>」</p><p style="font-size:20px;margin:0"><span lang="ja">${x.w.replace(x.c,'<mark>'+x.c+'</mark>')}</span>　${x.m}</p></div></div>${tipH(x.c)}`;
+  if(o.t==='k')return `<div class="kback"><div class="kbig" lang="ja">${x.c}</div><div><div class="wordbig">${x.ro}</div><p class="sub">來自漢字「<span lang="ja" class="korg">${x.o}</span>」</p><p class="kex"><span lang="ja">${x.w.replace(x.c,'<mark>'+x.c+'</mark>')}</span> <span>${x.m}</span></p></div></div>${tipH(x.c)}`;
   if(o.t==='g')return `<div class="gform" lang="ja">${x.f}</div><div class="mean">${x.m}</div><div class="con"><span class="sub">接續</span><span lang="ja">${x.c}</span></div><div class="sent mincho" lang="ja">${markT(x.s)}</div><p class="sub">${x.z}</p>${x.n?`<div class="note"><b>辨析</b>　${x.n}</div>`:''}`;
   return `<div class="wordbig mincho" lang="ja">${x.w}</div>${kanaOnly(x.w)?'':`<div class="reading" lang="ja">${x.r}</div>`}<div class="mean">${x.m}</div>${x.s?`<div class="sent mincho" lang="ja" style="margin-top:14px">${markT(x.s)}</div><p class="sub">${x.z}</p>`:''}${vNote(x)}`;
 }
@@ -11580,7 +11592,7 @@ function vSession(){
   if(!SES)return go('#today');
   if(SES.i>=SES.q.length)return sesEnd();
   const it=SES.q[SES.i],o=IDX[it.id],x=o.x,c=S.cards[it.id];let h='';setLv(idLv(o));
-  const head=flowDots()+headH(SES.title,SES.i,SES.q.length,'sesQuit');
+  const head=headH(SES.title,SES.i,SES.q.length,'sesQuit');
   if(it.k==='learn'){
     const isK=o.t==='k';
     $('main').innerHTML=head+`<div class="card face"><div class="ask">${isK?'看筆順，用手指照著寫一次':'先認識，等一下就會考你'}</div>${isK?`<div class="klearn"><div>${wordBack(o)}</div>${traceH(x.c)}</div>`:wordBack(o)}<div class="acts lr"><button class="pri big" data-act="sesNext">記下來了，下一個　<kbd>空白鍵</kbd></button><button data-act="sesSay">再聽一次</button></div></div>`;
@@ -11634,7 +11646,7 @@ Object.assign(A,{
   sesGrade(g){g=+g;const it=SES.q[SES.i];SES.undo={id:it.id,card:S.cards[it.id]&&{...S.cards[it.id]},log:{...lg()},q:SES.q.slice(),i:SES.i,ok:SES.ok,bad:SES.bad.slice()};grade(it.id,g);if(g===1){if(!SES.bad.includes(it.id))SES.bad.push(it.id);requeue(it)}else SES.ok++;A.sesNext()},
   sesPick(i){const s=SES,it=s.q[s.i];if(it.pick!=null)return;hush();it.pick=+i;const o=IDX[it.id],ok=it.sh[+i].ok;grade(it.id,ok?3:1);if(ok)s.ok++;else{if(!s.bad.includes(it.id))s.bad.push(it.id);if(o.t==='g')addMis(it.m);requeue(it)}vSession();
     if(o.t==='k'&&ok){const at=s.i;setTimeout(()=>{if(SES===s&&s.i===at&&lastView==='session')A.sesNext()},750)}},
-  sesQuit(){hush();const b=SES.back;SES=null;go(b)}
+  sesQuit(){hush();const b=SES.back,n=SES.i;SES=null;go(home(b));if(n)toast('做過的都記住了，回來可以接著做')}
 });
 function sesEnd(){
   const s=SES;SES=null;hush();if(s.after)s.after();
@@ -11666,7 +11678,7 @@ function vQuiz(){
   if(it.say)pre=`<div class="row" style="margin-bottom:14px"><button class="ear" data-act="qzPlay">聽聲音</button></div>`;
   const hideOpt=(it.quick!=null||(it.listen&&!findL(it.listen).show))&&!show;
   const qh=it.quick!=null&&!show?'<span>聽一句話，選出最適合的回答</span>':ruby(it.q,show).replace(/＿＿＿/g,'<span class="blank">？</span>').replace(/【/g,'<mark>').replace(/】/g,'</mark>');
-  $('main').innerHTML=flowDots()+headH(z.title,z.i,z.items.length,'qzQuit',z.end?'<b id="clock"></b>　':'')+`
+  $('main').innerHTML=headH(z.title,z.i,z.items.length,'qzQuit',z.end?'<b id="clock"></b>　':'')+`
   ${it.say?'':pre}<div class="card ${passage?'':'face'}"><div class="ask">${it.ask||TYPEASK[it.type]||it.type}</div>${it.say?pre+(canHear()||show?'':`<p class="sub">${MUTE?'現在是靜音，先用文字代替：':'這個瀏覽器沒有日文語音，先用文字代替：'}<span lang="ja">${plain(it.say[0][1])}</span></p>`):''}${it.q?`<div class="${it.bigq?'kbig':it.zhq?'sub':(it.q.length<9&&!passage?'wordbig mincho':'sent '+(passage?'':'mincho'))}" lang="${it.zhq?'zh-Hant':'ja'}">${qh}</div>`:''}
   <div class="opts ${show&&it.type!=='用法'?'dn ':''}${it.big?'four':''}">${it.sh.map((a,i)=>`<button data-act="qzPick" data-arg="${i}" ${show?'disabled':''} class="${show?(a.ok?'right':it.pick===i?'wrong':''):it.pick===i?'sel':''}"><i>${i+1}</i><span lang="${/[ぁ-んァ-ヶ]/.test(a.t)?'ja':'zh-Hant'}">${hideOpt?'（請聽選項 '+(i+1)+'）':ruby(a.t,false)}</span></button>`).join('')}
   ${z.unknown&&!show?`<button data-act="qzPick" data-arg="-1" class="${it.pick===-1?'sel':''}"><i>0</i><span>不知道（不要用猜的，結果才準）</span></button>`:''}</div>
@@ -11687,7 +11699,7 @@ Object.assign(A,{
     if(z.mode==='practice'){hush();qzMark(it);save()}
     if(z.auto)return A.qzNext();vQuiz()},
   qzNext(){hush();scrollTo(0,0);if(QZ.stop&&QZ.stop(QZ))return qzFinish();if(QZ.i+1<QZ.items.length){QZ.i++;vQuiz()}else qzFinish()},
-  qzQuit(){hush();clearInterval(tick);const b=QZ.back;QZ=null;go(b)}
+  async qzQuit(){const z=QZ;if(z.mode==='exam'&&z.i&&!await ask(`已經做到第 ${z.i+1} 題。測驗要一次做完，現在離開就不會有成績。`,'離開'))return;if(QZ!==z)return;hush();clearInterval(tick);QZ=null;go(home(z.back))}
 });
 function qzMark(it){const ok=it.pick>=0&&it.sh[it.pick]&&it.sh[it.pick].ok,L=lg();ok?L.ok++:L.ng2++;
   if(it.mis){const m=S.mis[it.id];if(m){if(ok){m.ok++;if(m.ok>=2)delete S.mis[it.id];else m.due=addDays(today(),4)}else{m.n++;m.ok=0;m.due=addDays(today(),1)}}}
@@ -11806,18 +11818,18 @@ function vVerbs(){
   <tr><td><b>二類</b></td><td>${VRULE[2][f]}</td><td lang="ja" style="font-size:19px">${['食べる','見る'].map(w=>w+' → <mark>'+conj(w,2,f)+'</mark>').join('<br>')}</td></tr>
   <tr><td><b>三類</b></td><td>只有兩個，直接背</td><td lang="ja" style="font-size:19px">する → <mark>${conj('する',3,f)}</mark><br>来る → <mark>${ruby(V3K[f].replace('来','来('+V3R[f][0]+')'))}</mark></td></tr></table>
   <div class="row" style="margin-top:16px"><button class="pri big" data-act="vdrill">考 10 題</button><button data-act="vdrillAll">九種變化混著考</button><button data-act="adrill">考形容詞變化</button></div></div>
-  <h2>怎麼分類</h2><table><tr><td><b>三類</b></td><td><span lang="ja">する、来る</span>，只有這兩個</td></tr><tr><td><b>二類</b></td><td>結尾是「る」，前一個音是 i 或 e：<span lang="ja">見(み)る、食(た)べる</span>`.replace(RB,'<ruby>$1<rt>$2</rt></ruby>')+`</td></tr><tr><td><b>一類</b></td><td>其他全部</td></tr></table>
-  <div class="note"><b>例外</b>　看起來像二類，其實是一類，要另外背：<span lang="ja">${ruby('帰(かえ)る、入(はい)る、走(はし)る、切(き)る、知(し)る')}</span></div>`;
+  <h2>怎麼分類</h2><div class="card"><table class="lead1"><tr><td><b>三類</b></td><td><span lang="ja">する、来る</span>，只有這兩個</td></tr><tr><td><b>二類</b></td><td>結尾是「る」，前一個音是 i 或 e：<span lang="ja">見(み)る、食(た)べる</span>`.replace(RB,'<ruby>$1<rt>$2</rt></ruby>')+`</td></tr><tr><td><b>一類</b></td><td>其他全部</td></tr></table>
+  <div class="note" style="margin-bottom:0"><b>例外</b>　看起來像二類，其實是一類，要另外背：<span lang="ja">${ruby('帰(かえ)る、入(はい)る、走(はし)る、切(き)る、知(し)る')}</span></div></div>`;
 }
 function vNums(){
-  const k=dNum,cell=(a,b,sp)=>`<div class="ncell"><b>${a}</b><span lang="ja">${sp?`<mark>${b}</mark>`:b}</span></div>`;let t='';
-  if(k==='price')t=`<div class="ngrid">${[1,2,3,4,5,6,7,8,9].map(n=>cell(n*100,numK(n*100),[3,6,8].includes(n))).join('')}${[1,2,3,4,5,6,7,8,9].map(n=>cell(n*1000,numK(n*1000),[3,8].includes(n))).join('')}</div><p class="sub">一萬是「<span lang="ja">いちまん</span>」，不能省略「<span lang="ja">いち</span>」。</p>`;
-  if(k==='time')t=`<h3>幾點</h3><div class="ngrid">${HK.slice(1).map((r,i)=>cell(i+1+'時',r,[4,7,9].includes(i+1))).join('')}</div><h3 style="margin-top:16px">幾分</h3><div class="ngrid">${MU.slice(1).map((r,i)=>cell(i+1+'分',r,/ぷん/.test(r))).join('')}${cell('10分','じゅっぷん',1)}${cell('30分','さんじゅっぷん',1)}</div><p class="sub">半點說「<span lang="ja">半（はん）</span>」：<span lang="ja">七時半（しちじはん）</span>。</p>`;
-  if(k==='date')t=`<h3>幾月</h3><div class="ngrid">${MK.slice(1).map((r,i)=>cell(i+1+'月',r,[4,7,9].includes(i+1))).join('')}</div><h3 style="margin-top:16px">幾日</h3><div class="ngrid">${DK.slice(1).map((r,i)=>cell(i+1+'日',r,i<10||[14,20,24].includes(i+1))).join('')}</div>`;
-  if(k==='count')t=Object.entries(CT).map(([c,v])=>`<h3 style="margin-top:12px">〜${c}　<span class="sub small">${v[0]}</span></h3><div class="ngrid">${v[1].map((r,i)=>cell(i+1+(c==='つ'&&i===9?'':c),r,['つ'].includes(c)||(c==='人'&&[0,1,3].includes(i))||/っ|ぼん|びき|がい/.test(r))).join('')}</div>`).join('');
-  $('main').innerHTML=crumb('practice','練習')+`<h1>數字與時間</h1><p class="lead">聽力最常考價錢、時間、日期。黃底是不規則的唸法，要另外背。</p>
+  const k=dNum,cell=(a,b,sp)=>`<button class="nc" data-act="nsay" data-arg="${b}"><b>${a}</b><span lang="ja">${sp?`<mark>${b}</mark>`:b}</span></button>`;let t='';
+  if(k==='price')t=`<div class="ngrid n2">${[1,2,3,4,5,6,7,8,9].map(n=>cell(n*100,numK(n*100),[3,6,8].includes(n))).join('')}${[1,2,3,4,5,6,7,8,9].map(n=>cell(n*1000,numK(n*1000),[3,8].includes(n))).join('')}</div><p class="sub" style="margin:14px 0 0">一萬是「<span lang="ja">いちまん</span>」，不能省略「<span lang="ja">いち</span>」。</p>`;
+  if(k==='time')t=`<h3>幾點</h3><div class="ngrid n2">${HK.slice(1).map((r,i)=>cell(i+1+'時',r,[4,7,9].includes(i+1))).join('')}</div><h3 style="margin-top:16px">幾分</h3><div class="ngrid n2">${MU.slice(1).map((r,i)=>cell(i+1+'分',r,/ぷん/.test(r))).join('')}${cell('10分','じゅっぷん',1)}${cell('30分','さんじゅっぷん',1)}</div><p class="sub" style="margin:14px 0 0">半點說「<span lang="ja">半（はん）</span>」：<span lang="ja">七時半（しちじはん）</span>。</p>`;
+  if(k==='date')t=`<h3>幾月</h3><div class="ngrid n2">${MK.slice(1).map((r,i)=>cell(i+1+'月',r,[4,7,9].includes(i+1))).join('')}</div><h3 style="margin-top:16px">幾日</h3><div class="ngrid">${DK.slice(1).map((r,i)=>cell(i+1+'日',r,i<10||[14,20,24].includes(i+1))).join('')}</div>`;
+  if(k==='count')t=Object.entries(CT).map(([c,v])=>`<h3 style="margin-top:12px">〜${c}　<span class="sub small">${v[0]}</span></h3><div class="ngrid n2">${v[1].map((r,i)=>cell(i+1+(c==='つ'&&i===9?'':c),r,['つ'].includes(c)||(c==='人'&&[0,1,3].includes(i))||/っ|ぼん|びき|がい/.test(r))).join('')}</div>`).join('');
+  $('main').innerHTML=crumb('practice','練習')+`<h1>數字與時間</h1><p class="lead">聽力最常考的。點一格就能聽，黃底是不規則的唸法，要另外背。</p>
   <div class="chips">${Object.entries(NK).map(([a,b])=>`<button data-act="nkind" data-arg="${a}" class="${a===k?'on':''}">${b}</button>`).join('')}</div>
-  <div class="row"><button class="pri big" data-act="ndrill">考 10 題${NK[k]}</button><button data-act="ndrillAll">四種混著考</button></div><div style="margin-top:20px">${t}</div>`;
+  <div class="row"><button class="pri big" data-act="ndrill">考 10 題${NK[k]}</button><button data-act="ndrillAll">四種混著考</button></div><section class="card" style="margin-top:16px">${t}</section>`;
 }
 Object.assign(A,{
   vform(f){dForm=f;vVerbs()},vdrill(){startQuiz({title:VFN[dForm],items:verbQuiz(dForm,10),back:'#verbs'})},vdrillAll(){startQuiz({title:'動詞變化混合',items:verbQuiz('全部',12),back:'#verbs'})},adrill(){startQuiz({title:'形容詞變化',items:adjQuiz('',10),back:'#verbs'})},
@@ -11872,16 +11884,16 @@ let PLV='';A.plv=v=>{PLV=v;const y=scrollY;vPacks();scrollTo(0,y)};
 function vPacks(){
   const d=PACKS.filter(p=>S.pk[p.n]).length,nx=nextPack(),cell=p=>`<a href="#pack/${p.n}" class="${S.pk[p.n]?'fin':p.n===nx?'now':''}"><i>${S.pk[p.n]?'✓':p.n}</i><span>${p.title}</span></a>`,rg=l=>`第 ${l[0].n}–${l[l.length-1].n} 包`,
     cut=l=>{const k=l.length<=60?1:Math.ceil(l.length/40),z=Math.ceil(l.length/k);return Array.from({length:k},(_,i)=>l.slice(i*z,(i+1)*z))},cur=nx||PACKS.length;if(!PLV)PLV=PACKS[cur-1].lv;
-  $('main').innerHTML=courseTabs('p')+`<p class="lead">同一個主題的 12 個字一起記。「今天」會自動排進來，不用自己挑。完成 ${d}／${PACKS.length} 包，學過 ${known()} 個字。</p>
-  ${nx?packSign(nx,goB('學這一包',`12 個字，約 ${PKM} 分鐘`,`data-act="pack" data-arg="${nx}"`)):'<div class="goal"><p><b class="ok">✓ 主題單字全部學完了</b></p></div>'}
+  $('main').innerHTML=courseTabs('p')+`${nx?packSign(nx,goB('學這一包',`12 個字，約 ${PKM} 分鐘`,`data-act="pack" data-arg="${nx}"`)):'<div class="goal"><p><b class="ok">✓ 主題單字全部學完了</b></p></div>'}
+  <p class="sub" style="margin:18px 0 0">同一個主題的 12 個字一起記，「今天」會自動排進來。完成 ${d}／${PACKS.length} 包，學過 ${known()} 個字。</p>
   ${segH('plv',PLV)}
-  ${cut(lvP(PLV)).map((l,i)=>{const k=l.filter(p=>S.pk[p.n]).length;return `<details class="fold ${PLV}" ${l.some(p=>p.n===cur)||PLV!==PACKS[cur-1].lv&&!i?'open':''}><summary>${rg(l)}　<span class="sub small">完成 ${k}／${l.length}</span></summary><div class="pgrid">${l.map(cell).join('')}</div></details>`}).join('')}`;
+  ${cut(lvP(PLV)).map((l,i)=>{const k=l.filter(p=>S.pk[p.n]).length;return fold(rg(l),`<div class="pgrid">${l.map(cell).join('')}</div>`,l.some(p=>p.n===cur)||PLV!==PACKS[cur-1].lv&&!i,`完成 ${k}／${l.length}`,PLV)}).join('')}`;
 }
 function vPack(n){
-  n=Math.min(PACKS.length,Math.max(1,+n||1));const p=PACKS[n-1],fin=!!S.pk[n];
+  n=Math.min(PACKS.length,Math.max(1,+n||1));const p=PACKS[n-1],fin=!!S.pk[n];PLV=p.lv;
   $('main').innerHTML=crumb('packs','主題單字')+packSign(n,goB(fin?'再學一次':'學這一包',fin?'這一包已經完成':`12 個字，約 ${PKM} 分鐘`,`data-act="pack" data-arg="${n}"`))+`
-  <p style="margin-top:16px"><button data-act="packq" data-arg="${n}">${fin?'考 10 題':'這包我會了，直接考 10 題'}</button>　<span class="sub">${fin?'':'答對八成就算完成，單字會排進複習抽考。'}</span></p>
-  <h2>12 個字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">遮住後點一下就會顯示</span></div><div class="list">${p.words.map(w=>wRow(IDX['b:'+w.w])).join('')}</div>
+  <div class="skip"><button data-act="packq" data-arg="${n}">${fin?'考 10 題':'這包我會了，直接考 10 題'}</button><span class="sub">${fin?'':'答對八成就算完成，單字會排進複習抽考。'}</span></div>
+  <h2>12 個字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">點一列看例句，遮住後點一下就顯示</span></div><div class="list">${p.words.map(w=>wRow(IDX['b:'+w.w])).join('')}</div>
   <div class="row end">${n>1?`<button data-go="#pack/${n-1}">‹ 上一包</button>`:''}${n<PACKS.length?`<button data-go="#pack/${n+1}">下一包 ›</button>`:''}</div>`;
 }
 Object.assign(A,{pack(n){FLOW=null;runPack(+n)},packq(n){FLOW=null;n=+n;startQuiz({title:PACKS[n-1].title,items:packQuiz(n),back:'#pack/'+n,onEnd:z=>packEnd(n,z)})}});
@@ -11894,7 +11906,7 @@ function runKU(i){
 }
 function vKunit(i){
   i=+i||0;const u=KU[i]||KU[0];
-  $('main').innerHTML=(FLOW?flowDots():'')+crumb('course','課程')+`<h1>${u.t}</h1>${u.rule?`<p class="lead">${u.rule}</p>`:''}
+  $('main').innerHTML=(FLOW?flowDots():'')+upH('course','課程')+`<h1>${u.t}</h1>${u.rule?`<p class="lead">${u.rule}</p>`:''}
   ${u.words?`<p>點一下聽發音，先自己唸，再聽對不對。</p><div class="ngrid wide">${u.words.map(w=>`<button class="ncell" data-act="ksay" data-arg="${w[0]}"><b lang="ja">${w[0]}</b><span>${w[1]}</span></button>`).join('')}</div>`:`<p>${u.grid===3?'點一下聽發音。':'點一下聽發音、看筆順。'}</p><div class="kana" style="grid-template-columns:repeat(${u.grid||5},1fr)">${u.k.map(k=>`<button lang="ja" data-act="ksay" data-arg="${k.c}">${k.c}<small>${k.ro}</small></button>`).join('')}</div>`}
   <div class="row end"><button class="pri big next" data-act="kuquiz" data-arg="${i}">${u.k&&!u.grid?'一個一個學':'都唸過了，考 10 題'}　<kbd>空白鍵</kbd></button></div>${kwH(i)}`;
 }
@@ -11947,7 +11959,7 @@ function dayPlan(){
 }
 function planStep(k){
   const [t,a,p]=k.split(':'),L=lg();
-  if(t==='K')return {k,t:'五十音：'+KU[a].t,d:KU[a].k&&!KU[a].grid?'看字形、聽聲音、描寫，再考':'看規則、聽發音，再考 10 題',m:12,fin:!!S.ku[a]};
+  if(t==='K')return {k,t:KU[a].t,d:KU[a].k&&!KU[a].grid?'看字形、聽聲音、描寫，再考':'看規則、聽發音，再考 10 題',m:12,fin:!!S.ku[a]};
   if(t==='L')return {k,t:`第 ${a} 課　${PART[p][0]}`,d:partDesc(+a,p),m:PART[p][1],fin:has(+a,p)};
   if(t==='P')return {k,t:'主題單字：'+PACKS[a-1].title,d:'12 個字，4 個一組，先認識再考',m:PKM,fin:!!S.pk[a]};
   if(a==='drill')return {k,t:'變化練習 10 題',d:'動詞和形容詞混著考',m:5,fin:L.drill>0};
@@ -11979,6 +11991,7 @@ const NEAR={N3:['N3','N2'],N2:['N2','N3','N1'],N1:['N1','N2']},byNear=(l,f=()=>t
 const pickRead=()=>{const st=stage(),n=r=>(S.done[r.id]||{}).n||0;if(st>1)return byNear(READING,r=>st>2||rl(r)!=='N1'||r.min<=8);const l=READING.filter(r=>r.les&&r.les<=(nextLes()||99));return (l.length?l:READING.filter(r=>r.les)).slice().sort((a,b)=>n(a)-n(b))[0]};
 const pickListen=()=>byNear(LISTENING);
 Object.assign(A,{
+  hello(f){if(f!==1)FLOW=null;const l=PACKS.find(p=>p.title==='打招呼').words.map(w=>'b:'+w.w),o=['おはようございます','こんにちは','こんばんは','ありがとう','すみません','さようなら','はい','いいえ'].map(w=>'b:'+w);SH={l:Object.keys(S.ku).length<3?o:shuffle(l).slice(0,8),i:0,hello:true};return go('#shadow')},
   step(k){
     FLOW='today';CUR=k;const ld=loadOf(),L=lg(),[t,a,p]=k.split(':');
     if(t==='K')return runKU(+a);
@@ -11986,7 +11999,7 @@ Object.assign(A,{
     if(t==='P')return runPack(+a);
     if(k==='X:drill')return startQuiz({title:'變化練習',items:shuffle([...verbQuiz('全部',7),...adjQuiz('',3)]),back:'#verbs',after:()=>{lg().drill=1;save()}});
     if(k==='X:shadow')return go('#shadow');
-    if(k==='X:hello'){const l=PACKS.find(p=>p.title==='打招呼').words.map(w=>'b:'+w.w),o=['おはようございます','こんにちは','こんばんは','ありがとう','すみません','さようなら','はい','いいえ'].map(w=>'b:'+w);SH={l:Object.keys(S.ku).length<3?o:shuffle(l).slice(0,8),i:0,hello:true};return go('#shadow')}
+    if(k==='X:hello')return A.hello(1);
     if(k==='mk')return A.lvmock('N'+goalLv());
     if(k==='X:read'||k==='read'){RD=null;return go('#reading/'+pickRead().id)}
     if(k==='fill')return startQuiz({title:'填空',items:fillItems(),back:'#fill',after:()=>{lg().fill=1;save()}});
@@ -12005,7 +12018,7 @@ Object.assign(A,{
   q5(){FLOW=null;startCards('5 分鐘複習',quick5(),false)},
   goal(n){speak([['F',LESSONS[n-1].goal[0]]])},
   begin(v){S.set.level=v;S.plan=null;save();go('#today');scrollTo(0,0)},
-  pmin(m){S.set.min=+m;S.plan=null;save();const y=scrollY;vProgress();scrollTo(0,y)},
+  pmin(m){S.set.min=+m;S.plan=null;save();redraw()},
   setmin(m){S.set.min=+m;S.plan=null;save();const y=scrollY;vToday();scrollTo(0,y)}
 });
 const left_=()=>{const n=fresh(poolV()).length;return stage()>2&&!nextN3()&&n<30?`<div class="note"><b>注意</b>　還沒學的單字只剩 ${n} 個。到「<a href="#progress">進度</a>」複製學習報告貼給 Claude，就能加下一批。</div>`:''};
@@ -12035,56 +12048,67 @@ const goB=(t,s,at)=>`<button class="go next" ${at}><span>${t}<small>${s}</small>
 const ROAD=[['N5',o=>o.t==='b'&&(o.x.les?o.x.les<=20:PACKS[o.x.pk-1].lv==='N5')],['N4',o=>o.t==='b'?(o.x.les?o.x.les>20:PACKS[o.x.pk-1].lv==='N4'):o.t==='g'&&o.x.lv==='基礎'],
   ['N3',o=>o.t==='b'?!!o.x.pk&&PACKS[o.x.pk-1].lv==='N3':o.t==='g'&&o.x.lv==='N3'],['N2',o=>o.t==='b'?!!o.x.pk&&PACKS[o.x.pk-1].lv==='N2':o.t==='g'&&o.x.lv==='N2'],['N1',o=>o.t==='v'?o.x.cat!=='我的單字':o.t==='b'?!!o.x.pk&&PACKS[o.x.pk-1].lv==='N1':o.t==='g'&&o.x.lv==='N1']];
 const nowLv=()=>{const st=stage(),n=nextLes(),p=nextPack();return st>2?'N1':st===2?(p?PACKS[p-1].lv:'N1'):n?(n<=20?'N5':'N4'):p?PACKS[p-1].lv:'N3'};
+/* 五十音階段用：11 個單元一眼看完，點了就能進去 */
+const kuN=()=>KU.filter((_,i)=>S.ku[i]).length,kuNext=()=>KU.findIndex((_,i)=>!S.ku[i]),kuT=u=>u.t.replace(/^(平假名|片假名)　/,''),
+  KUG=[['平假名',0,5],['濁音、拗音',5,7],['片假名',7,11]],inKana=()=>needKana()&&!hiraDone();
+const kuSign=(i,btn,side)=>signH({side,lv:'K0',ring:ring('あ',''),k:`五十音　完成 ${kuN()}／${KU.length} 個單元`,body:`<h1 lang="ja" class="kh">${(KU[i].k||[{c:'コーヒー'}]).slice(0,i===6?3:5).map(k=>`<span>${k.c}</span>`).join('')}</h1><p class="zh">${KU[i].t}</p>`,btn});
+const kpathH=()=>`<div class="kpath K0">${KUG.map(([n,a,b])=>`<div><b>${n}</b><span>${KU.slice(a,b).map((u,j)=>{const i=a+j,s=kuState(i);return `<a href="#kunit/${i}" class="${s} ${u.k&&u.k[0].c[1]?'w2':''}" lang="ja" aria-label="${u.t}${s==='fin'?'，完成':s==='now'?'，正在學':''}">${u.k?u.k[0].c:'ー'}</a>`}).join('')}</span></div>`).join('')}<p class="sub small">${hiraDone()?'平假名完成了，片假名一天補一個單元。':'平假名學完，第 1 課就會自動開始。'}</p></div>`;
 function wallH(){
   const now=nowLv(),l=level(),from=l===4?4:l===3?3:l&&l<=2?1:5,ll=ROAD.map(([n,f])=>{const a=ids(f),d=a.filter(i=>S.cards[i]).length;return {n,all:a.length,d,skip:+n[1]>from,p:Math.floor(d/a.length*100)}});
   return `<ol class="wall" aria-label="五個級數的進度">${ll.map(x=>`<li class="${x.n} ${x.n===now?'now':''}" aria-label="${x.n} ${x.skip?'已會':x.p+'%'}">${ring('N',x.n[1])}<span class="pb"><i style="width:${x.skip?100:x.p}%"></i></span><b class="pc">${x.skip?'已會':x.p+'%'}</b><span class="d">${x.skip?x.all+' 項':x.d+'／'+x.all}${x.n===now?'<br>正在學':''}</span>${x.n==='N'+goalLv()?'<span class="tag">目標</span>':''}</li>`).join('')}</ol>`}
 
 function vToday(){
   if(level()===null){const nn=GRAMMAR.length,w=basicW().length+VOCAB.length;
-    $('main').innerHTML=`<section class="card hero two"><div><h1 style="margin-top:0">你看得懂到哪一句？</h1><p class="lead">唸得出來、也知道意思，才算看懂。選錯了隨時能改。</p>
+    $('main').innerHTML=`<section class="card hero two first"><div><h1 style="margin-top:0">你看得懂到哪一句？</h1><p class="lead">唸得出來、也知道意思，才算看懂。點一句就開始，選錯了隨時能改。</p>
     <div class="setup"><h2>每天能讀多久</h2><div class="chips mins">${Object.keys(LOAD).map(m=>`<button data-act="setmin" data-arg="${m}" class="${+m===S.set.min?'on':''}" aria-pressed="${+m===S.set.min}">${m} 分</button>`).join('')}</div><h2><label for="f-exam">目標考試</label></h2>${examSel()}</div></div>
     <div><ol class="start">${[['0',ring('あ',''),'あ　い　う　え　お','從五十音開始','K0'],['5',ring('N','5'),'わたしは　がくせいです。','從第 1 課開始，先學打招呼','N5'],['4',ring('N','4'),'漢字が読めるようになりました。','從第 21 課開始','N4'],['3',ring('N','3'),'日本に来たばかりで、道がよく分からない。','從 N3 單字和句型開始','N3'],['2',ring('N','1'),'救助隊は強風をものともせず、現場に向かった。','有 N2 程度，直接練 N1','N1']].map(x=>`<li><button class="${x[4]}" data-act="begin" data-arg="${x[0]}">${x[1]}<span><b lang="ja">${x[2]}</b><small>${x[3]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('')}</ol>
     <p style="margin:14px 0 0"><button data-act="place">不確定？測一下（最多 30 題）</button></p></div></section>
     <p class="sub" style="margin-top:20px">選好之後，每天會排好要做的事：複習、單字、文法、聽和讀。目前有 ${w} 個單字、${nn} 條文法、${READING.length} 篇讀解、${LISTENING.length+LESSONS.length} 段對話和聽解。</p>`;return}
   const l=steps(),nx=l.find(s=>!s.fin),i=l.indexOf(nx),min=l.filter(s=>!s.fin).reduce((a,s)=>a+s.m,0),st=stage(),lk=(l.find(s=>/^L/.test(s.k)&&!s.fin)||l.find(s=>/^L/.test(s.k))),ln=lk?+lk.k.split(':')[1]:null,les=ln?LESSONS[ln-1]:null,ku=l.find(s=>s.k[0]==='K'&&!s.fin),pk=l.find(s=>s.k[0]==='P'&&!s.fin),began=l.some(s=>s.fin);
   const btn=nx?goB(`${began?'接著做':'開始'}：${nx.t}`,`今天還剩約 ${min} 分鐘`,`data-act="step" data-arg="${nx.k}"`):goB('再多學一點','今天的份已經做完了','data-act="more"');
-  const side=wallH(),kn=ku?+ku.k.slice(2):0,hero=!nx?signH({side,ring:ring('✓','','fin'),k:'今天完成',body:`<h1>讀了 ${Math.max(1,Math.round(lg().sec/60))} 分鐘，明天見</h1><p class="zh">${lg().nv?`新學 ${lg().nv} 個單字`:''}${lg().ng?`、${lg().ng} 條文法`:''}${lg().rev?`${lg().nv||lg().ng?'，':''}複習 ${lg().rev} 張`:''}</p>`,btn})
+  const map=inKana()?kpathH():wallH(),side=WIDE.matches?map:'',kn=ku?+ku.k.slice(2):0,hero=!nx?signH({side,ring:ring('✓','','fin'),k:'今天完成',body:`<h1>讀了 ${Math.max(1,Math.round(lg().sec/60))} 分鐘，明天見</h1><p class="zh">${lg().nv?`新學 ${lg().nv} 個單字`:''}${lg().ng?`、${lg().ng} 條文法`:''}${lg().rev?`${lg().nv||lg().ng?'，':''}複習 ${lg().rev} 張`:''}</p>`,btn})
     :les&&!ku?lesSign(ln,'今天學完，你會說',btn,side)
-    :ku?signH({side,lv:'K0',ring:ring('あ',''),k:`五十音　完成 ${Object.keys(S.ku).length}／${KU.length} 個單元`,body:`<h1 lang="ja" class="kh">${(KU[kn].k||[{c:'コーヒー'}]).slice(0,5).map(k=>k.c).join('　')}</h1><p class="zh">${KU[kn].t}</p>`,btn})
+    :ku?kuSign(kn,btn,side)
     :pk?packSign(+pk.k.slice(2),btn,side)
     :signH({side,lv:nowLv(),ring:lvRing(nowLv()),k:STAGES[st][0],body:`<h1>距離考試 ${daysLeft()} 天</h1><p class="zh">${STAGES[st][1]}</p>`,btn});
   const q5=quick5();
   const done=l.filter(s=>s.fin).length;
-  $('main').innerHTML=`<div class="top0"><h1>今天</h1>${q5.length?`<button data-act="q5">只有 5 分鐘：快速複習 ${q5.length} 張</button>`:''}${miniH()}</div>${hero}
-  <div class="under"><section class="card"><h2 class="hd">今天的順序<span class="sub">完成 ${done}／${l.length}</span></h2><ol class="steps">${l.map((s,j)=>`<li class="${s.fin?'fin':j===i?'now':''}"><button data-act="step" data-arg="${s.k}" ${s.fin&&['rev','mis'].includes(s.k)?'disabled':''}><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'完成':s.m+' 分'}</span></button></li>`).join('')}</ol>
-  <p class="sub" style="margin-top:14px">做完一步會直接接下一步，中途停下來也會記住。</p>${st>1?left_():''}</section>
-  <aside class="card"><div class="facts"><div><b>${daysLeft()}</b>天後考 N${goalLv()}</div><div><b>${streak()}</b>天沒中斷</div><div><b>${known()}</b>個單字學過</div>${st<=1?`<div><b>${LESSONS.filter(x=>lesDone(x.n)).length}<i>／${LESSONS.length}</i></b>課完成</div>`:''}</div>
-  <p class="sub small">${paceTxt()}</p><p><a href="#progress">調整時間或目標</a>　<a href="#method">怎麼讀才會考上</a></p></aside></div>`;
+  $('main').innerHTML=`<div class="top0"><h1>今天</h1><span class="sub">${md(today())} 星期${'日一二三四五六'[new Date().getDay()]}</span><a class="gear" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.settings}</svg>設定</a></div>${hero}
+  <div class="under"><div><section class="card"><h2 class="hd">今天的順序<span class="sub">${min?`還剩 ${min} 分鐘，`:''}完成 ${done}／${l.length}</span></h2><ol class="steps">${l.map((s,j)=>`<li class="${s.fin?'fin':j===i?'now':''}"><button data-act="step" data-arg="${s.k}" ${s.fin&&['rev','mis'].includes(s.k)?'disabled':''}><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'完成':s.m+' 分'}</span></button></li>`).join('')}</ol>
+  <p class="sub" style="margin:14px 0 0">做完一步會直接接下一步，中途停下來也會記住。</p>${st>1?left_():''}</section>
+  ${q5.length?`<button class="q5" data-act="q5"><b>只有 5 分鐘？</b><span class="sub">快速複習 ${q5.length} 張</span></button>`:''}</div>
+  ${side?'':`<section class="card"><h2>${inKana()?'五十音':'五級進度'}</h2>${map}</section>`}
+  <aside class="card"><div class="facts"><div><b>${daysLeft()}</b>天後考 N${goalLv()}</div><div><b>${streak()}</b>天沒中斷</div>${inKana()?`<div><b>${ids(o=>o.t==='k'&&S.cards[o.id]).length}<i>／${HIRA.length+KATA.length}</i></b>個假名學過</div>`:`<div><b>${known()}</b>個單字學過</div>`}${!inKana()&&st<=1?`<div><b>${LESSONS.filter(x=>lesDone(x.n)).length}<i>／${LESSONS.length}</i></b>課完成</div>`:`<div><b>${Math.round(lg().sec/60)}<i> 分鐘</i></b>今天讀了</div>`}</div>
+  <p class="sub small">${inKana()?kanaTxt():paceTxt()}</p><p class="links"><a href="#settings">改時間或目標</a><a href="#method">怎麼讀才會考上</a></p>${miniH()}</aside></div>`;
 }
+/* 寬螢幕把進度放在主卡右邊，窄螢幕放到順序下面 */
+const WIDE=matchMedia('(min-width:960px)');WIDE.addEventListener('change',()=>{if(lastView==='today')route()});
+const kanaTxt=()=>`照每天 ${S.set.min} 分鐘的速度，大約 ${md(addDays(today(),Math.ceil(KU.filter((_,i)=>i<5&&!S.ku[i]).length/(S.set.min>=60?2:1))-1))}學完平假名，接著開始第 1 課。`;
 const examSel=()=>`<select id="f-exam" data-chg="exam">${EXAMS.map(e=>`<option value="${e[0]}" ${S.set.exam===e[0]?'selected':''}>${e[1]}</option>`).join('')}${EXAMS.some(e=>e[0]===S.set.exam)?'':`<option value="${S.set.exam}" selected>${S.set.exam}</option>`}</select>`;
 const minSel=()=>`<select id="f-min" data-chg="min">${Object.keys(LOAD).map(m=>`<option value="${m}" ${+m===S.set.min?'selected':''}>${m} 分鐘</option>`).join('')}</select>`;
 const lvSel=()=>`<select id="f-lv" data-chg="level"><option value="" ${S.set.level===null?'selected':''}>還沒選</option>${LEVELS.map(x=>`<option value="${x[0]}" ${String(S.set.level)===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
 
-/* ---------- 課程地圖與單課 ---------- */
-const lesState=n=>lesDone(n)?'fin':n===nextLes()?'now':Object.keys(S.les[n]||{}).length?'part':'';
+/* ---------- 課程與單課 ---------- */
+const fold=(t,h,open,s='',c='')=>`<details class="fold ${c}" ${open?'open':''}><summary><b>${t}</b>${s?`<span class="sub small">${s}</span>`:''}</summary>${h}</details>`;
+const lesState=n=>lesDone(n)?'fin':!inKana()&&n===nextLes()?'now':Object.keys(S.les[n]||{}).length?'part':'';
 const kuState=i=>S.ku[i]?'fin':needKana()&&i===KU.findIndex((_,j)=>!S.ku[j])?'now':'';
-const stTxt={fin:'<span class="ok">✓ 完成</span>',now:'<b class="nowt">正在學</b>',part:'學到一半','':''};
 function vCourse(){
-  const cell=(h,s,t,lab)=>`<a href="${h}" class="${s}" title="${lab}">${t}</a>`,lr=l=>`<a href="#lesson/${l.n}" class="lrow ${lesState(l.n)}"><span class="no">${l.n}</span><span><b>${l.title}</b><span class="sub" lang="ja">${plain(l.goal[0])}</span></span><span class="state">${stTxt[lesState(l.n)]}</span></a>`;
-  const d=LESSONS.filter(l=>lesDone(l.n)).length,kl=KU.map((u,i)=>`<a href="#kunit/${i}" class="lrow ${kuState(i)}"><span class="no" lang="ja">${u.k?u.k[0].c:'ー'}</span><b>${u.t}</b><span class="state">${stTxt[kuState(i)]}</span></a>`).join(''),kd=KU.filter((_,i)=>S.ku[i]).length,kfirst=needKana()&&kd<KU.length;
-  $('main').innerHTML=courseTabs('c')+`<p class="lead">從打招呼到敬語。每課 12 個單字、兩條以上的文法、一段對話，最後小考。</p>
-  <div class="card" style="margin-bottom:16px"><div class="map" aria-label="課程進度">${LESSONS.map(l=>cell('#lesson/'+l.n,lesLv(l.n)+' '+lesState(l.n),l.n,l.title)).join('')}</div><p class="sub" style="margin:0">完成 ${d}／${LESSONS.length} 課。${paceTxt()}</p></div>
-  ${kfirst?`<h2>五十音</h2><div class="list K0">${kl}</div>`:''}
-  ${[[0,20,'初級前半（N5）'],[20,36,'初級後半（N4）']].map(([a,b,name])=>{const l=LESSONS.slice(a,b),c=(nextLes()||36)-1;return `<details class="fold ${lesLv(b)}" ${c>=a&&c<b?'open':''}><summary>${name}　<span class="sub small">第 ${a+1}–${b} 課，完成 ${l.filter(x=>lesDone(x.n)).length}／${l.length}</span></summary><div class="g2">${l.map(lr).join('')}</div></details>`}).join('')}
-  ${kfirst?'':`<details class="fold K0"><summary>五十音　${kd?`完成 ${kd}／${KU.length} 個單元`:'需要補的話從這裡進去'}</summary>${kl}</details>`}
-  <h2>讀完之後</h2><p>接著是 N3、N2 的單字 ${(lvP('N3').length+lvP('N2').length)*12} 個和句型 ${GRAMMAR.filter(g=>g.lv==='N3'||g.lv==='N2').length} 條，再來是 N1 單字 ${lvP('N1').length*12+VOCAB.length} 個和句型 ${GRAMMAR.filter(g=>g.lv==='N1').length} 條，系統會自動接上。</p>`;
+  const kana=inKana(),kf=needKana()&&kuN()<KU.length,nx=nextLes(),part=nx&&lesState(nx)!=='now'||nx&&Object.keys(S.les[nx]||{}).length;
+  const ku=i=>`<a href="#kunit/${i}" class="${kuState(i)}"><i lang="ja">${S.ku[i]?'✓':KU[i].k?KU[i].k[0].c:'ー'}</i><span>${kuT(KU[i])}</span></a>`,le=l=>`<a href="#lesson/${l.n}" class="${lesState(l.n)}"><i>${lesDone(l.n)?'✓':l.n}</i><span>${l.title}</span></a>`;
+  const kl=KUG.map(([n,a,b])=>`<h3>${n}</h3><div class="pgrid">${KU.slice(a,b).map((_,j)=>ku(a+j)).join('')}</div>`).join(''),
+    ls=[[0,20,'N5 課程'],[20,36,'N4 課程']].map(([a,b,name])=>{const l=LESSONS.slice(a,b),c=(nx||36)-1;return fold(name,`<div class="pgrid">${l.map(le).join('')}</div>`,!kana&&c>=a&&c<b,`第 ${a+1}–${b} 課，完成 ${l.filter(x=>lesDone(x.n)).length}／${l.length}`,lesLv(b))}).join('');
+  $('main').innerHTML=courseTabs('c')+(kana?kuSign(kuNext(),goB('學這個單元','看字形、聽聲音、描寫，再考',`data-act="ku" data-arg="${kuNext()}"`)):nx?lesSign(nx,'學完會說',goB(`${part?'接著學':'開始'}第 ${nx} 課`,'單字、文法、對話、小考',`data-go="#lesson/${nx}"`)):'<div class="goal"><p><b class="ok">✓ 36 課全部完成</b></p></div>')+`
+  ${kana?`<section class="card" style="margin-top:16px"><h2>五十音　<span class="sub small">完成 ${kuN()}／${KU.length}</span></h2><div class="K0 kl">${kl}</div></section><p class="sub" style="margin:18px 0 0">下面的課程，平假名學完就會自動開始。</p>`:''}
+  ${kf&&!kana?fold('五十音',`<div class="kl">${kl}</div>`,true,`完成 ${kuN()}／${KU.length}`,'K0'):''}${ls}
+  ${kf?'':fold('五十音',`<div class="kl">${kl}</div>`,false,'要補的話從這裡進去','K0')}
+  <p class="sub" style="margin-top:20px">每課有 12 個單字、兩條以上的文法、一段對話，最後小考。${kana?'':paceTxt()}讀完 36 課，會自動接上 N3、N2、N1 的單字和句型。</p>`;
 }
 function vLesson(n){
   n=Math.min(LESSONS.length,Math.max(1,+n||1));const l=LESSONS[n-1],ss=lessonSteps(n),nx=ss.find(s=>!s.fin);
   $('main').innerHTML=crumb('course','課程')+lesSign(n,'學完會說',nx?goB((ss.some(s=>s.fin)?'接著做：':'開始：')+nx.t,`這課還剩約 ${ss.filter(s=>!s.fin).reduce((a,s)=>a+s.m,0)} 分鐘`,`data-act="lstep" data-arg="${nx.k}"`):goB('再考一次小考','這一課已經完成',`data-act="lstep" data-arg="${n}:q"`))+`
   <section class="card" style="margin-top:16px"><ol class="steps">${ss.map((s,j)=>`<li class="${s.fin?'fin':s===nx?'now':''}"><button data-act="lstep" data-arg="${s.k}"><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'再練':s.m+' 分'}</span></button></li>`).join('')}</ol></section>
-  ${!has(n,'q')?`<p style="margin-top:14px"><button data-act="lstep" data-arg="${n}:q">這課我會了，直接小考</button>　<span class="sub">過關就算完成，單字會排進複習抽考。</span></p>`:''}
-  <h2>單字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">遮住後點一下就會顯示</span></div><div class="list">${l.words.map(w=>wRow(IDX['b:'+w.w])).join('')}</div>
+  ${!has(n,'q')?`<div class="skip"><button data-act="lstep" data-arg="${n}:q">這課我會了，直接小考</button><span class="sub">過關就算完成，單字會排進複習抽考。</span></div>`:''}
+  <h2>單字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">點一列看例句，遮住後點一下就顯示</span></div><div class="list">${l.words.map(w=>wRow(IDX['b:'+w.w])).join('')}</div>
   <h2>文法</h2><div class="list">${l.gram.map(f=>gRow(IDX['g:基礎:'+f])).join('')}</div>
   <div class="row end">${n>1?`<button data-go="#lesson/${n-1}">‹ 第 ${n-1} 課</button>`:''}${n<LESSONS.length?`<button data-go="#lesson/${n+1}">第 ${n+1} 課 ›</button>`:''}</div>`;
 }
@@ -12093,13 +12117,17 @@ function vLesson(n){
 const leech=()=>Object.keys(S.cards).filter(i=>IDX[i]&&S.cards[i].laps>=2&&S.cards[i].s<21).sort((a,b)=>S.cards[b].laps-S.cards[a].laps);
 A.leech=()=>{FLOW=null;const l=leech();startCards('常忘的字',[...l.filter(i=>S.cards[i].last!==today()),...l.filter(i=>S.cards[i].last===today())].slice(0,12),false,'#practice')};
 function vPractice(){
-  const m=misDue().length,am=Object.keys(S.mis).length,GL={'#fill':['填','N3'],'#verbs':['動','N5'],'#nums':['数','N4'],'#kana':['あ','K0'],'#shadow':['声','N2'],'#reading':['読',''],'#listening':['聴','N4'],'#mock':['試','N1']},R=(h,t,d)=>`<a href="${h}" class="tile ${GL[h][1]}"><i lang="ja" aria-hidden="true">${GL[h][0]}</i><b>${t}</b><span class="sub">${d}</span></a>`,lc=leech().length;
-  const fl=['#fill','填空','單字、文法、整篇文章，N5 到 N1 都有'],base=[['#verbs','動詞與形容詞變化','九種變化，規則和 10 題測驗'],['#nums','數字、時間、日期、數量','聽力最常考的，先聽再選'],['#kana','五十音表','點一下聽發音，隨時考 10 題'],['#shadow','跟讀','學過的句子抽 8 句，聽一句唸一句'],['#reading','讀解',`N5 到 N1 共 ${READING.length} 篇，附翻譯和朗讀`]],
-    adv=[['#listening','聽解',`N3 到 N1 共 ${LISTENING.length} 段，N5 起有即時応答 ${QUICK.length} 題`],['#mock','模擬測驗','N5 到 N1 五種，限時做完看分數']];
-  $('main').innerHTML=`<h1>練習</h1><p class="lead">今天的份做完，還有時間就來這裡。</p>
-  <h2>先補弱點</h2><div class="tiles"><a href="#mistakes" class="tile N1 ${m?'hot':''}"><i lang="ja" aria-hidden="true">誤</i><b>錯題本</b><span class="sub">${m?`<b class="nowt">${m} 題到期</b>，`:''}${am?`共 ${am} 題，連對兩次就移出`:'答錯的題目會自動進來'}</span></a>
-  <button class="tile N3 ${lc?'hot':''}" data-act="leech" ${lc?'':'disabled'}><i lang="ja" aria-hidden="true">忘</i><b>常忘的字</b><span class="sub">${lc?`${lc} 個忘過兩次以上，一次練 12 個`:'忘過兩次以上的會出現在這裡'}</span></button></div>
-  ${stage()===null||stage()<=1?`<h2>現在就適合</h2><div class="tiles">${[fl,...base].map(x=>R(...x)).join('')}</div><h2>讀完課程再用</h2><div class="tiles">${adv.map(x=>R(...x)).join('')}</div>`:`<h2>填空、讀、聽</h2><div class="tiles">${[fl,base[4],...adv].map(x=>R(...x)).join('')}</div><h2>打基礎</h2><div class="tiles">${base.slice(0,4).map(x=>R(...x)).join('')}</div>`}`;
+  const m=misDue().length,am=Object.keys(S.mis).length,lc=leech().length,k=inKana(),
+    T=(at,g,lv,t,d,x='')=>`<${at[0]==='#'?`a href="${at}"`:`button ${at}`} class="tile ${lv} ${x}"><i lang="ja" aria-hidden="true">${g}</i><b>${t}</b><span class="sub">${d}</span></${at[0]==='#'?'a':'button'}>`,
+    sec=(t,l,s='')=>`<h2>${t}</h2>${s?`<p class="sub">${s}</p>`:''}<div class="tiles">${l.join('')}</div>`;
+  const kn=T('#kana','あ','K0','五十音表','點一下聽發音、看筆順'),kq=T('data-act="kquiz"','考','K0','五十音測驗',ids(o=>o.t==='k'&&S.cards[o.id]).length>4?'從學過的假名抽 10 題':'看字選音、聽音選字，10 題'),hi=T('data-act="hello"','声','N2','開口說招呼語','聽一句唸一句，附羅馬字'),
+    fl=T('#fill','填','N3','填空','單字、文法、整篇文章，N5 到 N1 都有'),vb=T('#verbs','動','N5','動詞與形容詞變化','九種變化，規則和 10 題測驗'),nu=T('#nums','数','N4','數字、時間、日期','聽力最常考的，先聽再選'),sh=T('#shadow','声','N2','跟讀','學過的句子抽 8 句，聽一句唸一句'),
+    rd=T('#reading','読','','讀解',`N5 到 N1 共 ${READING.length} 篇，附翻譯和朗讀`),li=T('#listening','聴','N4','聽解','課程對話、N3 到 N1 聽解、即時応答'),mk=T('#mock','試','N1','模擬測驗','N5 到 N1 五種，限時做完看分數'),
+    mi=T('#mistakes','誤','N1','錯題本',`${m?`<b class="nowt">${m} 題到期</b>，`:''}${am?`共 ${am} 題，連對兩次就移出`:'答錯的題目會自動進來'}`,m?'hot':''),le=T(`data-act="leech" ${lc?'':'disabled'}`,'忘','N3','常忘的字',lc?`${lc} 個忘過兩次以上，一次練 12 個`:'忘過兩次以上的會出現在這裡',lc?'hot':''),weak=sec('補弱點',[mi,le]);
+  $('main').innerHTML=`<h1>練習</h1><p class="lead">今天的份做完，還有時間就來這裡。</p>${am||lc?weak:''}
+  ${k?sec('現在就適合',[kn,kq,hi])+sec('學完平假名再用',[nu,vb,sh,fl,rd,li,mk],'現在點進去也能看，只是大多還讀不出來。')
+    :stage()===null||stage()<=1?sec('配合課程',[nu,vb,sh,li])+sec('讀和寫',[fl,rd,mk])+sec('五十音',[kn,kq])
+    :sec('填空、讀、聽',[fl,rd,li,mk])+sec('打基礎',[vb,nu,sh,kn])}${am||lc?'':weak}`;
 }
 
 /* ---------- 程度測驗 ---------- */
@@ -12118,51 +12146,46 @@ function vMethod(){
   const st=stage();
   $('main').innerHTML=crumb('today','今天')+`<h1>怎麼讀，才會考上 N1</h1><p class="lead">核心只有一句：少看、多想起來。看懂不等於記得，考試考的是你能不能自己想出來。</p>
   <h2>每天固定四步</h2>
-  <div class="tw"><table><tr><th>步驟</th><th>做什麼</th><th>為什麼有效</th></tr>
-  <tr><td class="num">1 想起來</td><td>先複習到期的卡片，看答案之前一定要先說出來</td><td>用力回想會加深記憶。系統會在你快忘記的那天再考你</td></tr>
-  <tr><td class="num">2 學新的</td><td>4 個一組：先認識，馬上考</td><td>放在句子裡記，比單獨背字更容易用出來</td></tr>
-  <tr><td class="num">3 讀和聽</td><td>限時作答，再精讀或跟讀</td><td>N1 有三分之二的分數在讀解和聽解</td></tr>
-  <tr><td class="num">4 抓錯</td><td>錯題隔天、四天後各重做一次，連對兩次才消掉</td><td>分數是從錯的地方長出來的</td></tr></table></div>
-  <h2>會中文的人，力氣要放在這裡</h2>
-  <div class="tw"><table><tr><th>項目</th><th>你的情況</th><th>怎麼做</th></tr>
-  <tr><td><b>漢字意思</b></td><td class="ok">大多看得懂</td><td>不用花時間背意思</td></tr>
-  <tr><td><b>漢字讀音</b></td><td class="bad">最容易丟分</td><td>每個字都要唸出聲，看懂但唸不出來就按「忘了」</td></tr>
-  <tr><td><b>和語動詞、副詞、擬態語</b></td><td class="bad">中文幫不上忙</td><td>課程從日常動詞學起，N1 單字也以和語為主</td></tr>
-  <tr><td><b>同形異義字</b></td><td class="warn">會被中文誤導</td><td>「查詢」的 N1 單字有專門一類，例如「検討」「工夫」「迷惑」</td></tr>
-  <tr><td><b>聽解</b></td><td class="bad">漢字優勢完全消失</td><td>從第一天就開始聽，不要等文法讀完</td></tr></table></div>
-  <h2>五個階段</h2>
-  <div class="list">${STAGES.map((s,i)=>`<div class="stage ${st===i?'on':''}"><span class="k">${i+1}</span><div><h3>${s[0]}${st===i?'　<span style="color:var(--blueink)">你在這裡</span>':''}</h3><p style="margin:0 0 4px">${s[1]}</p><p style="margin:0 0 4px">過關標準：${s[2]}</p><p class="sub" style="margin:0">${s[3].join('；')}</p></div></div>`).join('')}</div>
-  <h2>N1 考什麼</h2>
-  <div class="tw"><table><tr><th>科目</th><th>時間</th><th>滿分</th><th>最低要</th></tr>
+  <div class="list">${[['想起來','先複習到期的卡片，看答案之前一定要先說出來。','用力回想會加深記憶，系統會在你快忘記的那天再考你。'],['學新的','4 個一組：先認識，馬上考。','放在句子裡記，比單獨背字更容易用出來。'],['讀和聽','限時作答，再精讀或跟讀。','N1 有三分之二的分數在讀解和聽解。'],['抓錯','錯題隔天、四天後各重做一次，連對兩次才消掉。','分數是從錯的地方長出來的。']].map((x,i)=>`<div class="stage"><span class="k">${i+1}</span><div><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p><p class="sub" style="margin:0">${x[2]}</p></div></div>`).join('')}</div>
+  ${fold('五個階段',`<div>${STAGES.map((s,i)=>`<div class="stage ${st===i?'on':''}"><span class="k">${i+1}</span><div><h3>${s[0]}${st===i?'　<span style="color:var(--blueink)">你在這裡</span>':''}</h3><p style="margin:0 0 4px">${s[1]}</p><p style="margin:0 0 4px">過關標準：${s[2]}</p>${st===i||st===null?`<p class="sub" style="margin:0">${s[3].join('；')}</p>`:''}</div></div>`).join('')}</div>`,true,`${st===null?'':'你在第 '+(st+1)+' 階段'}`)}
+  ${fold('會中文的人，力氣要放在哪',`<div class="rows">${[['漢字意思','ok','大多看得懂','不用花時間背意思。'],['漢字讀音','bad','最容易丟分','每個字都要唸出聲，看懂但唸不出來就按「忘了」。'],['和語動詞、副詞、擬態語','bad','中文幫不上忙','課程從日常動詞學起，N1 單字也以和語為主。'],['同形異義字','warn','會被中文誤導','「查詢」的難字有專門一類，例如「検討」「工夫」「迷惑」。'],['聽解','bad','漢字優勢完全消失','從第一天就開始聽，不要等文法讀完。']].map(x=>`<div><b>${x[0]}</b><span class="${x[1]}">${x[2]}</span><p>${x[3]}</p></div>`).join('')}</div>`,false)}
+  ${fold('N1 考什麼',`<div class="tw"><table><tr><th>科目</th><th>時間</th><th>滿分</th><th>最低要</th></tr>
   <tr><td>言語知識（文字・語彙・文法）</td><td rowspan="2" class="num">110 分</td><td class="num">60</td><td class="num">19</td></tr><tr><td>讀解</td><td class="num">60</td><td class="num">19</td></tr><tr><td>聽解</td><td class="num">55 分</td><td class="num">60</td><td class="num">19</td></tr>
   <tr><td><b>總分</b></td><td></td><td class="num">180</td><td class="num">100</td></tr></table></div>
-  <p style="margin-top:12px"><b class="warn">兩個條件都要過</b>：總分 100 以上，而且三科各 19 以上。只要有一科低於 19，總分再高也不合格。</p>
-  <h2>每種題型怎麼打</h2>
-  <div class="tw"><table><tr><th>題型</th><th>考什麼</th><th>做法</th><th>建議時間</th></tr>
+  <p style="margin-top:12px"><b class="warn">兩個條件都要過</b>：總分 100 以上，而且三科各 19 以上。只要有一科低於 19，總分再高也不合格。</p>`,false)}
+  ${fold('每種題型怎麼打',`<div class="tw"><table><tr><th>題型</th><th>考什麼</th><th>做法</th><th>建議時間</th></tr>
   ${[['漢字読み','讀音','看到就選，不要讀完整句','每題 10 秒'],['文脈規定','字義與固定搭配','記「拍車をかける」這種整組','每題 25 秒'],['言い換え類義','同義詞','記單字時順便記一個同義詞','每題 20 秒'],['用法','字能不能這樣用','先看詞性與助詞，再看意思','每題 40 秒'],['文法形式','句型的意思與接續','先用接續刪選項，再看語氣','每題 30 秒'],['文の組み立て','句子結構','先接最確定的兩塊，再排其他','每題 50 秒'],['文章の文法','前後文邏輯','注意轉折與語尾','整篇 6 分'],['短文（短篇）','一個重點','先看題目再看文章','每篇 2.5 分'],['中文（中篇）','因果、理由','每段一題，照順序找','每篇 6 分'],['長文・主張','作者的主張','每段用一句話抓重點，主旨在最後','每篇 10 分'],['統合理解','A 和 B 的異同','各寫一句立場再比較','8 分'],['情報検索','找條件','先圈題目條件，再刪','5 分']].map(r=>`<tr><td><b lang="ja">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="white-space:nowrap">${r[3]}</td></tr>`).join('')}
-  </table></div><p class="sub small" style="margin-top:8px">建議時間是我依 110 分鐘分配的，文字語彙文法約 30 分、讀解約 70 分，留 10 分檢查。</p>
-  <h2>聽解一段要聽四遍</h2><p>第一遍不看稿作答。第二遍看稿找出漏聽的字。第三遍逐句跟讀，聲音疊上去。第四遍不看稿再聽，要能全部聽懂。一段聽四遍，比四段各聽一遍有用。</p>
-  <h2>需要我的時候</h2><p>到「進度」按「複製學習報告」，貼到 Claude 的對話，我會依照你的弱點出新的教材、講解錯題，或改你寫的日文。</p>
-  <h2>這個系統不能取代的</h2><p>教材與題目都是我自己編的練習題，不是歷屆試題。難度與真正的考試會有落差，語音是電腦合成。每個階段結束時，請用官方出版的《日本語能力試驗公式問題集》計時做一回，那個分數才準。</p>`;
+  </table></div><p class="sub small" style="margin-top:8px">建議時間是我依 110 分鐘分配的，文字語彙文法約 30 分、讀解約 70 分，留 10 分檢查。</p>`,false)}
+  ${fold('聽解一段要聽四遍',`<p>第一遍不看稿作答。第二遍看稿找出漏聽的字。第三遍逐句跟讀，聲音疊上去。第四遍不看稿再聽，要能全部聽懂。一段聽四遍，比四段各聽一遍有用。</p>`,false)}
+  ${fold('需要我的時候',`<p>到「進度」按「複製學習報告」，貼到 Claude 的對話，我會依照你的弱點出新的教材、講解錯題，或改你寫的日文。</p>`,false)}
+  ${fold('這個系統不能取代的',`<p>教材與題目都是我自己編的練習題，不是歷屆試題。難度與真正的考試會有落差，語音是電腦合成。每個階段結束時，請用官方出版的《日本語能力試驗公式問題集》計時做一回，那個分數才準。</p>`,false)}`;
 }
 
 /* ---------- 單字、文法查詢 ---------- */
 let vCat='',gCat='',cover={r:false,m:false},find='',vTab='',gTab='';
-const wRow=o=>`<details class="item"><summary><span class="w" lang="ja">${o.x.w}</span><span lang="ja" class="${cover.r&&!kanaOnly(o.x.w)?'hide':''}">${kanaOnly(o.x.w)?'':o.x.r}</span><span class="m ${cover.m?'hide':''}">${o.x.m}</span><span class="state">${cardState(o.id)}</span></summary><div class="body">${o.x.s?`<div class="sent mincho" lang="ja" style="font-size:21px">${markT(o.x.s)}</div><p class="sub">${o.x.z}</p>`:''}${vNote(o.x)}<button data-act="say" data-arg="${o.id}">朗讀</button>${o.x.cat==='我的單字'?` <button data-act="delMine" data-arg="${o.x.w}">刪除</button>`:''}</div></details>`;
+/* 搜尋：漢字、假名、中文，或羅馬字（長音、雙寫不計較，tabe、toukyou、tokyo 都可以） */
+const loose=s=>s.toLowerCase().replace(/sy/g,'sh').replace(/ty/g,'ch').replace(/[zj]y/g,'j').replace(/si/g,'shi').replace(/ti/g,'chi').replace(/tu/g,'tsu').replace(/(?<![sc])hu/g,'fu').replace(/zi/g,'ji').replace(/[^a-z]/g,'').replace(/ou/g,'o').replace(/([a-z])\1+/g,'$1'),
+  RMC={},romOf=x=>RMC[x.w+x.r]||(RMC[x.w+x.r]=loose(roma(x.r||x.w)));
+function hits(l,txt,main){
+  const q=find,rq=/^[a-z' -]{2,}$/i.test(q)?loose(q):'';
+  return l.map(o=>{const x=o.x,a=main(x);let s=9;if(a.includes(q))s=0;else if(toks(x.m).includes(q))s=1;else if(a.some(t=>t.startsWith(q)))s=2;else if(txt(x).includes(q))s=x.m.startsWith(q)?3:4;else if(rq&&x.r){const r=romOf(x);s=r===rq?0:r.startsWith(rq)?2:9}return [s,o]}).filter(p=>p[0]<9).sort((a,b)=>a[0]-b[0]).map(p=>p[1])}
+const hitV=()=>hits(Object.values(IDX).filter(o=>o.t==='v'||o.t==='b'),x=>x.w+x.r+x.m,x=>[x.w,x.r]),hitG=()=>hits(Object.values(IDX).filter(o=>o.t==='g'),x=>x.f+x.m+x.n,x=>[x.f.replace(/〜/g,'')]);
+const EAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
+const wRow=o=>`<details class="item"><summary><span class="w" lang="ja">${o.x.w}</span><span lang="ja" class="${cover.r&&!kanaOnly(o.x.w)?'hide':''}">${kanaOnly(o.x.w)?'':o.x.r}</span><span class="m ${cover.m?'hide':''}">${o.x.m}</span><span class="state">${cardState(o.id)}</span><button class="spk" data-act="sayw" data-arg="${o.id}" aria-label="聽 ${o.x.w}">${EAR}</button></summary><div class="body">${o.x.s?`<div class="sent mincho" lang="ja" style="font-size:21px">${markT(o.x.s)}</div><p class="sub">${o.x.z}</p>`:''}${vNote(o.x)}<button data-act="say" data-arg="${o.id}">聽單字和例句</button>${o.x.cat==='我的單字'?` <button data-act="delMine" data-arg="${o.x.w}">刪除</button>`:''}</div></details>`;
 const gRow=o=>{const x=o.x;return `<details class="item g"><summary><span class="w" lang="ja">${x.f}</span><span class="m ${cover.m?'hide':''}">${x.m}</span><span class="state">${cardState(o.id)}</span></summary><div class="body"><div class="con"><span class="sub">接續</span><span lang="ja">${x.c}</span></div><div class="sent mincho" lang="ja" style="font-size:21px">${markT(x.s)}</div><p class="sub">${x.z}</p>${x.n?`<div class="note"><b>辨析</b>　${x.n}</div>`:''}<button data-act="say" data-arg="${o.id}">朗讀</button></div></details>`};
 const lookTabs=on=>`<div class="tabs"><a href="#vocab" class="${on==='v'?'on':''}">單字</a><a href="#grammar" class="${on==='g'?'on':''}">文法</a><a href="#kana" class="${on==='k'?'on':''}">五十音</a></div>`;
-const vList=()=>Object.values(IDX).filter(o=>o.t==='v'||o.t==='b').filter(o=>find?(o.x.w+o.x.r+o.x.m).includes(find):vTab==='課程'?o.t==='b'&&o.x.les===+vCat:vTab==='主題'?o.t==='b'&&o.x.pk===+vCat:vTab==='我的'?o.x.cat==='我的單字':o.t==='v'&&o.x.cat===vCat);
-const gList=()=>Object.values(IDX).filter(o=>o.t==='g').filter(o=>find?(o.x.f+o.x.m+o.x.n).includes(find):o.x.group===gCat);
+const vList=()=>find?hitV():Object.values(IDX).filter(o=>o.t==='v'||o.t==='b').filter(o=>vTab==='課程'?o.t==='b'&&o.x.les===+vCat:vTab==='主題'?o.t==='b'&&o.x.pk===+vCat:vTab==='我的'?o.x.cat==='我的單字':o.t==='v'&&o.x.cat===vCat);
+const gList=()=>find?hitG():Object.values(IDX).filter(o=>o.t==='g'&&o.x.group===gCat);
 const both=(t,l)=>l.length?`<h2>${t}裡也有</h2><div class="list">${l.join('')}</div>`:'';
 function vVocab(){
   if(!vTab)vTab=stage()===null||stage()<=1?'課程':nextPack()?'主題':'N1';const n1=[...new Set(VOCAB.map(v=>v.cat))];
   if(vTab==='課程'&&!(+vCat>0))vCat=String(nextLes()||1);if(vTab==='主題'&&!(+vCat>0))vCat=String(nextPack()||1);if(vTab==='N1'&&!n1.includes(vCat))vCat=n1[0];
   const l=vList(),nw=l.filter(o=>!S.cards[o.id]).length;
-  $('main').innerHTML=lookTabs('v')+`<input id="find" type="search" placeholder="搜尋漢字、假名、中文或句型" value="${find}" aria-label="搜尋單字" class="fi">
+  $('main').innerHTML=lookTabs('v')+`<input id="find" type="search" placeholder="搜尋漢字、假名、羅馬字或中文" value="${find}" aria-label="搜尋單字" class="fi">
   <div class="chips four">${['課程','主題','N1','我的'].map(t=>`<button data-act="vtab" data-arg="${t}" class="${!find&&t===vTab?'on':''}">${{課程:'課程 '+LESSONS.length*12,主題:'主題 '+PACKS.length*12,N1:'難字 '+VOCAB.length,我的:'我的 '+S.mine.length}[t]}</button>`).join('')}</div>
   <div class="tools">${find?'':vTab==='課程'?`<select data-chg2="vcat" aria-label="選課">${LESSONS.map(x=>`<option value="${x.n}" ${+vCat===x.n?'selected':''}>第 ${x.n} 課　${x.title}</option>`).join('')}</select>`:vTab==='主題'?`<select data-chg2="vcat" aria-label="選主題">${['N5','N4','N3','N2','N1'].map(lv=>`<optgroup label="${lv}">${PACKS.filter(x=>x.lv===lv).map(x=>`<option value="${x.n}" ${+vCat===x.n?'selected':''}>${x.n}　${x.title}</option>`).join('')}</optgroup>`).join('')}</select>`:vTab==='N1'?`<select data-chg2="vcat" aria-label="選類別">${n1.map(c=>`<option ${c===vCat?'selected':''}>${c}</option>`).join('')}</select>`:''}<button data-act="cover" data-arg="r" aria-pressed="${cover.r}">${cover.r?'顯示':'遮'}讀音</button><button data-act="cover" data-arg="m" aria-pressed="${cover.m}">${cover.m?'顯示':'遮'}中文</button></div>
-  <div class="row sp" style="margin-top:12px"><span class="sub">${l.length} 個，已開始學 ${l.length-nw} 個</span>${nw?`<button class="pri" data-act="learnCat">學 ${Math.min(8,nw)} 個新字</button>`:''}</div>
-  <div class="list">${l.slice(0,120).map(wRow).join('')||(find?'<p style="margin:12px 0">沒有符合的單字。</p>':'')}</div>${find?both('文法',Object.values(IDX).filter(o=>o.t==='g'&&(o.x.f+o.x.m).includes(find)).slice(0,20).map(gRow)):''}
+  <div class="row sp" style="margin-top:12px"><span class="sub">${l.length} 個${find&&l.length>120?'，先列最接近的 120 個':`，學過 ${l.length-nw} 個`}</span>${nw?`<button class="pri" data-act="learnCat">學 ${Math.min(8,nw)} 個新字</button>`:''}</div>
+  <div class="list">${l.slice(0,120).map(wRow).join('')||(find?'<p style="margin:12px 0">沒有符合的單字。試試只打一個漢字，或改打假名、羅馬字。</p>':'')}</div>${find?both('文法',hitG().slice(0,20).map(gRow)):''}
   ${vTab==='我的'&&!find?`<h2>加入單字</h2><p class="sub">讀文章或看劇遇到的字，加進來就會一起排進複習。</p><div class="card"><div class="form"><label for="m-w">單字</label><input id="m-w" lang="ja"><label for="m-r">讀音（假名）</label><input id="m-r" lang="ja"><label for="m-m">中文意思</label><input id="m-m"><label for="m-s">出現的句子（可不填）</label><input id="m-s" lang="ja"></div><button class="pri" style="margin-top:14px" data-act="addMine">加入</button></div>`:''}`;
 }
 function vGrammar(){
@@ -12172,13 +12195,13 @@ function vGrammar(){
   $('main').innerHTML=lookTabs('g')+`<input id="find" type="search" placeholder="搜尋句型、單字或中文" value="${find}" aria-label="搜尋文法" class="fi">
   <div class="chips four">${['基礎','N3','N2','N1'].map(t=>`<button data-act="gtab" data-arg="${t}" class="${!find&&t===gTab?'on':''}">${t==='基礎'?'基礎':t} ${GRAMMAR.filter(g=>g.lv===t).length}</button>`).join('')}</div>
   <div class="tools">${find||cats.length<2?'':`<select data-chg2="gcat" aria-label="選分類">${cats.map(c=>`<option ${c===gCat?'selected':''}>${c}</option>`).join('')}</select>`}<button data-act="cover" data-arg="m" aria-pressed="${cover.m}">${cover.m?'顯示':'遮'}中文</button></div>
-  <div class="row sp" style="margin-top:12px"><span class="sub">${l.length} 條，已開始學 ${l.length-nw} 條</span><div class="row">${l.some(o=>o.x.o)?`<button data-act="gquiz">考這一組</button>`:''}${nw?`<button class="pri" data-act="learnCatG">學 ${Math.min(4,nw)} 條新的</button>`:''}</div></div>
-  <div class="list">${l.map(gRow).join('')||'<p style="margin:12px 0">沒有符合的文法。</p>'}</div>${find?both('單字',Object.values(IDX).filter(o=>(o.t==='v'||o.t==='b')&&(o.x.w+o.x.r+o.x.m).includes(find)).slice(0,30).map(wRow)):''}`;
+  <div class="row sp" style="margin-top:12px"><span class="sub">${l.length} 條，學過 ${l.length-nw} 條</span><div class="row">${l.some(o=>o.x.o)?`<button data-act="gquiz">考這一組</button>`:''}${nw?`<button class="pri" data-act="learnCatG">學 ${Math.min(4,nw)} 條新的</button>`:''}</div></div>
+  <div class="list">${l.map(gRow).join('')||'<p style="margin:12px 0">沒有符合的文法。</p>'}</div>${find?both('單字',hitV().slice(0,30).map(wRow)):''}`;
 }
 Object.assign(A,{
   vtab(t){vTab=t;vCat='';find='';vVocab()},gtab(t){gTab=t;gCat='';find='';vGrammar()},
   cover(k){cover[k]=!cover[k];const y=scrollY;route();scrollTo(0,y)},
-  say(id){sayCard(IDX[id])},
+  say(id){sayCard(IDX[id])},sayw(id){speak([['F',sayR(IDX[id].x)]])},nsay(t){speak([['F',t]])},
   learnCat(){FLOW=null;startCards(find||(vTab==='課程'?`第 ${vCat} 課 單字`:vTab==='主題'?PACKS[vCat-1].title:vCat||'我的單字'),fresh(vList().map(o=>o.id)).slice(0,8),true,'#vocab')},
   learnCatG(){FLOW=null;startCards(find||gCat,fresh(gList().map(o=>o.id)).slice(0,4),true,'#grammar')},
   gquiz(){FLOW=null;startQuiz({title:(find||gCat)+'：測驗',items:shuffle(gList().filter(o=>o.x.o)).slice(0,12).map(o=>gItem(o.x)),back:'#grammar'})},
@@ -12190,18 +12213,18 @@ document.addEventListener('change',e=>{const k=e.target.dataset.chg2;if(k==='vca
 /* ---------- 五十音表 ---------- */
 const kata=s=>s.replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
 let kMode='h';
+const kPool=()=>{const a=kMode==='h'?HIRA:KATA,l=a.filter(k=>S.cards['k:'+k.c]),some=l.length>4&&l.length<a.length;return {some,l:some?l:a}};
 function vKana(){
-  const f=c=>kMode==='h'?c:kata(c),cell=k=>`<button lang="ja" data-act="ksay" data-arg="${f(k.c)}">${f(k.c)}<small>${k.ro}</small></button>`,gap='<span></span>',H=HIRA.map(cell);
+  setLv('K0');  const f=c=>kMode==='h'?c:kata(c),lk=kPool(),cell=k=>`<button class="${S.cards['k:'+f(k.c)]?'kn':''}" lang="ja" data-act="ksay" data-arg="${f(k.c)}">${f(k.c)}<small>${k.ro}</small></button>`,gap='<span></span>',H=HIRA.map(cell);
   const main=[...H.slice(0,35),H[35],gap,H[36],gap,H[37],...H.slice(38,43),H[43],gap,gap,gap,H[44],H[45]].join('');
-  $('main').innerHTML=lookTabs('k')+`<p class="lead">點一下聽發音、看筆順。</p>
-  <div class="chips"><button data-act="kmode" data-arg="h" class="${kMode==='h'?'on':''}">平假名</button><button data-act="kmode" data-arg="k" class="${kMode==='k'?'on':''}">片假名</button></div>
-  <button class="pri big" data-act="kquiz">考 10 題</button>
-  <div class="kana" style="margin-top:20px">${main}</div><h2>濁音、半濁音</h2><div class="kana">${DAKU.map(cell).join('')}</div>
-  <h2>拗音</h2><div class="kana" style="grid-template-columns:repeat(3,1fr)">${YOUON.map(cell).join('')}</div>${VGH}`;
+  $('main').innerHTML=lookTabs('k')+`<div class="row sp kt"><div class="chips"><button data-act="kmode" data-arg="h" class="${kMode==='h'?'on':''}">平假名</button><button data-act="kmode" data-arg="k" class="${kMode==='k'?'on':''}">片假名</button></div><button class="pri" data-act="kquiz">${lk.some?'考學過的':'考'} ${Math.min(10,lk.l.length)} 題</button></div>
+  <p class="sub">點一下聽發音、看筆順。${lk.some?'<span class="kn dotk"></span>有底色的是學過的。':''}</p>
+  <div class="kcol"><div><div class="kana">${main}</div></div><div><h2>濁音、半濁音</h2><div class="kana">${DAKU.map(cell).join('')}</div>
+  <h2>拗音</h2><div class="kana three">${YOUON.map(cell).join('')}</div></div></div>${VGH}`;
 }
 Object.assign(A,{
   kmode(m){kMode=m;vKana()},ksay(c,b){kBox(c);if(b)b.scrollIntoView({block:'nearest'});speak([['F',c]])},kst(_,b){const s=b.closest('.tracebox,#kbox').querySelector('.stk');if(s)s.replaceWith(s.cloneNode(true))},kbx(){const e=$('#kbox');if(e)e.remove()},kw(k,b){speak([['F',k]]);if(!b.dataset.on){b.dataset.on=1;b.insertAdjacentHTML('beforeend','<small>'+roma(k)+'</small>')}},
-  kquiz(){FLOW=null;startQuiz({title:kMode==='h'?'平假名':'片假名',back:'#kana',items:shuffle(kMode==='h'?HIRA:KATA).slice(0,10).map((k,i)=>kanaQ(k,i%2)),after:()=>{lg().kana++;save()}})}
+  kquiz(){FLOW=null;startQuiz({title:kMode==='h'?'平假名':'片假名',back:'#kana',items:shuffle(kPool().l).slice(0,10).map((k,i)=>kanaQ(k,i%2)),after:()=>{lg().kana++;save()}})}
 });
 
 /* ---------- 跟讀 ---------- */
@@ -12209,7 +12232,7 @@ let SH=null;
 function vShadow(){
   if(!SH){const ok=i=>IDX[i]&&IDX[i].x.s&&IDX[i].x.s.length<200,l=Object.keys(S.cards).filter(ok),b=wids(nextLes()||1);const src=l.length>=8?shuffle(l):[...l,...b.filter(x=>!l.includes(x))];SH={l:src.slice(0,8),i:0}}
   const x=IDX[SH.l[SH.i]].x;
-  $('main').innerHTML=(FLOW?flowDots():'')+headH('跟讀',SH.i,SH.l.length,'shQuit')+`<div class="card face"><div class="ask">先聽一次，再跟著唸出聲，語調也要學</div>${SH.hello?`<div class="wordbig" lang="ja" style="font-size:40px">${x.w}</div><p class="ro">${roma(x.w)}</p><div class="mean">${x.m}</div>${vNote(x)}`:`<div class="sent mincho" lang="ja">${markT(x.s)}</div><p class="sub">${x.z}</p>`}
+  $('main').innerHTML=headH('跟讀',SH.i,SH.l.length,'shQuit')+`<div class="card face"><div class="ask">先聽一次，再跟著唸出聲，語調也要學</div>${SH.hello?`<div class="wordbig" lang="ja" style="font-size:40px">${x.w}</div><p class="ro">${roma(x.w)}</p><div class="mean">${x.m}</div>${vNote(x)}`:`<div class="sent mincho" lang="ja">${markT(x.s)}</div><p class="sub">${x.z}</p>`}
   <div class="row"><button data-act="shSay" data-arg="0.75">慢速</button><button data-act="shSay" data-arg="1">正常速度</button></div><div class="acts"><button class="pri big next" data-act="shNext">唸順了，下一句　<kbd>空白鍵</kbd></button></div></div>`;
   speak([['F',SH.hello?x.w:x.s]],{rate:.85});
 }
@@ -12239,7 +12262,7 @@ function vReading(id){
   setLv(rl(r));
   if(!RD||RD.id!==id)RD={id,pick:{},done:false,rb:!!r.les,zh:false,t0:Date.now(),sh:r.q.map(q=>shuffle(q[1].map((t,i)=>({t,ok:i===0}))))};
   const d=RD.done;
-  $('main').innerHTML=(FLOW?flowDots():'')+`<div class="row sp">${crumb('reading','所有讀解')}<span class="sub">${r.type}　${d?`用了 ${RD.used} 分鐘，建議 ${r.min} 分鐘`:`建議 ${r.min} 分鐘　<b id="clock"></b>`}</span></div>
+  $('main').innerHTML=(FLOW?flowDots():'')+`<div class="row sp">${upH('reading','所有讀解')}<span class="sub">${r.type}　${d?`用了 ${RD.used} 分鐘，建議 ${r.min} 分鐘`:`建議 ${r.min} 分鐘　<b id="clock"></b>`}</span></div>
   <h1 lang="ja" style="margin-top:10px">${r.title}</h1>
   ${d?`<div class="row" style="margin:10px 0"><button data-act="rdT" data-arg="rb">${RD.rb?'關掉':'顯示'}注音</button><button data-act="rdT" data-arg="zh">${RD.zh?'關掉':'顯示'}翻譯</button><button data-act="rdSay">朗讀全文</button><button data-act="hush">停止</button></div><div class="note"><b>解題技巧</b>　${r.tip}</div>`:`<p class="sub">${r.les?'作答後開放翻譯和朗讀。':'作答後才會開放注音、翻譯和朗讀。'}</p>`}
   <div class="card">${r.table?tableH(r.table):''}<div class="passage mincho ${RD.rb?'rb':''}" lang="ja">${r.p.map(p=>`<p>${ruby(p[0],RD.rb)}</p>${RD.zh?`<p class="zh" lang="zh-Hant">${p[1]}</p>`:''}`).join('')}</div></div>
@@ -12273,7 +12296,7 @@ function vListening(id){
   setLv(l.les?lesLv(l.les):rl(l));
   if(!LS||LS.id!==id)LS={id,pick:null,done:false,zh:true,plays:0,sh:shuffle(l.o.map((t,i)=>({t,ok:i===0})))};
   const d=LS.done,who={M:'男',F:'女',N:'旁白'};
-  $('main').innerHTML=(FLOW?flowDots():'')+`<div class="row sp">${l.les?crumb('lesson/'+l.les,`第 ${l.les} 課`):crumb('listening','所有聽解')}<span class="sub">${l.type}　已播放 ${LS.plays} 次</span></div>
+  $('main').innerHTML=(FLOW?flowDots():'')+`<div class="row sp">${l.les?upH('lesson/'+l.les,`第 ${l.les} 課`):upH('listening','所有聽解')}<span class="sub">${l.type}　已播放 ${LS.plays} 次</span></div>
   <h1 style="margin-top:10px">${d?'看稿、跟讀':'先不看稿，聽完作答'}</h1>
   <p lang="${l.zh?'zh-Hant':'ja'}" style="font-size:18px">${l.zh?`${l.intro}<br><b>${l.q}</b>`:l.intro}</p>
   <div class="row"><button class="pri big" data-act="lsPlay">播放全部</button><button data-act="hush">停止</button><label class="row">語速 ${rateSel()}</label></div>
@@ -12282,7 +12305,7 @@ function vListening(id){
    <div class="row" style="margin-top:18px"><button data-act="lsAgain">重做一次</button></div>${nextH(l.les?'#lesson/'+l.les:'#listening')}`
   :`<button class="pri big" data-act="lsDone" ${LS.pick==null?'disabled':''}>對答案</button>`}`;
 }
-const rateSel=()=>`<select data-chg="rate" style="width:auto" aria-label="語速">${[.7,.85,1,1.15,1.3].map(r=>`<option value="${r}" ${S.set.rate===r?'selected':''}>${r===1?'正常':r+' 倍'}</option>`).join('')}</select>`;
+const rateSel=()=>`<select id="f-rate" data-chg="rate" style="width:auto" aria-label="語速">${[.7,.85,1,1.15,1.3].map(r=>`<option value="${r}" ${S.set.rate===r?'selected':''}>${r===1?'正常':r+' 倍'}</option>`).join('')}</select>`;
 Object.assign(A,{
   lsPlay(){const l=findL(LS.id),off=l.zh?0:1;LS.plays++;speak(listenParts({listen:l.id,sh:LS.sh}),{gap:450,onLine:i=>{$$('.line').forEach(e=>e.classList.remove('play'));const e=$('#ln'+(i-off));e&&e.classList.add('play')},onEnd:()=>$$('.line').forEach(e=>e.classList.remove('play'))})},
   lsPick(i){LS.pick=+i;const y=scrollY;vListening(LS.id);scrollTo(0,y)},
@@ -12381,26 +12404,40 @@ function vMistakes(){
   const all=Object.entries(S.mis).sort((a,b)=>b[1].n-a[1].n),d=misDue(),dq=d.filter(k=>!S.mis[k].ref);
   $('main').innerHTML=crumb('practice','練習')+`<h1>錯題本</h1><p class="lead">隔天重做，答對後四天再考一次，連對兩次就會移出。</p>
   ${all.length?`<div class="row"><button class="pri big" data-act="misGo" ${dq.length?'':'disabled'}>重做到期的 ${dq.length} 題</button>${all.some(x=>!x[1].ref)?'<button data-act="misAll">不等到期，全部重做</button>':''}</div>
-  <div class="list" style="margin-top:18px">${all.map(([k,m])=>`<details class="item g mk"><summary><span class="sub">${m.type}</span><span lang="ja">${ruby(m.q||'（聽力）'+plain(m.say?m.say[0][1]:''),false).replace(/<br>/g,' ').replace(/[【】]/g,'').slice(0,60)}</span><span class="state ${m.due<=today()?'warn':''}">錯 ${m.n} 次</span></summary><div class="body"><p class="ok">正解：<span lang="ja">${ruby(m.o[0],false)}</span></p><p>${m.e}</p>${m.ref?`<a href="${m.ref}">回到原文重做</a>`:''}</div></details>`).join('')}</div>`:'<p>目前沒有錯題。小考和練習答錯的題目會自動放進來。</p>'}`;
+  <div class="list" style="margin-top:18px">${all.map(([k,m])=>`<details class="item g mk"><summary><span class="sub">${m.type}</span><span lang="ja">${ruby(m.q||'（聽力）'+plain(m.say?m.say[0][1]:''),false).replace(/<br>/g,' ').replace(/[【】]/g,'').slice(0,60)}</span><span class="state ${m.due<=today()?'warn':''}">錯 ${m.n} 次</span></summary><div class="body"><p class="ok">正解：<span lang="ja">${ruby(m.o[0],false)}</span></p><p>${m.e}</p>${m.ref?`<a href="${m.ref}">回到原文重做</a>`:''}</div></details>`).join('')}</div>`:`<section class="card"><h3>目前沒有錯題</h3><p>小考和練習答錯的題目會自動放進來。</p><div class="row"><button class="pri" data-go="#today">做今天的份</button>${inKana()?'':'<button data-go="#fill">去練填空</button>'}</div></section>`}`;
 }
 const misItems=l=>l.filter(k=>!S.mis[k].ref).map(k=>{const m=S.mis[k],b={id:k,type:m.type,q:m.q,o:m.o,e:m.e,mis:true,say:m.say,ask:m.ask,zhq:m.zhq,bigq:m.bigq};if(/^q\d+$/.test(k))b.quick=+k.slice(1);return b});
 Object.assign(A,{misGo(){startQuiz({title:'重做錯題',items:shuffle(misItems(misDue())),back:'#mistakes',after:()=>{lg().mis=1;save()}})},misAll(){FLOW=null;startQuiz({title:'重做錯題',items:shuffle(misItems(Object.keys(S.mis))),back:'#mistakes'})}});
 
-/* ---------- 進度與設定 ---------- */
+/* ---------- 進度、設定 ---------- */
 function counts(){const c=(f)=>{const l=ids(f),s=l.filter(i=>S.cards[i]);return [l.length,s.length,s.filter(i=>S.cards[i].s>=21).length]};const pk=lv=>c(o=>o.t==='b'&&o.x.pk&&PACKS[o.x.pk-1].lv===lv),gr=lv=>c(o=>o.t==='g'&&o.x.lv===lv);
-  return [['課程單字',c(o=>o.t==='b'&&o.x.les)],['主題單字',c(o=>o.t==='b'&&o.x.pk<=BASEP)],['N3 單字',pk('N3')],['N2 單字',pk('N2')],['N1 單字',c(o=>o.t==='v'||o.t==='b'&&o.x.pk&&PACKS[o.x.pk-1].lv==='N1')],['基礎文法',gr('基礎')],['N3 文法',gr('N3')],['N2 文法',gr('N2')],['N1 文法',gr('N1')]]}
+  return [['五十音',c(o=>o.t==='k')],['課程單字',c(o=>o.t==='b'&&o.x.les)],['主題單字',c(o=>o.t==='b'&&o.x.pk<=BASEP)],['N3 單字',pk('N3')],['N2 單字',pk('N2')],['N1 單字',c(o=>o.t==='v'||o.t==='b'&&o.x.pk&&PACKS[o.x.pk-1].lv==='N1')],['基礎文法',gr('基礎')],['N3 文法',gr('N3')],['N2 文法',gr('N2')],['N1 文法',gr('N1')]]}
+const progTabs=on=>`<div class="tabs"><a href="#progress" class="${on==='p'?'on':''}">進度</a><a href="#settings" class="${on==='s'?'on':''}">設定</a></div>`;
 function vProgress(){
-  const ds=Array.from({length:14},(_,i)=>addDays(today(),i-13)),mins=ds.map(d=>Math.round(((S.log[d]||{}).sec||0)/60)),mx=Math.max(...mins,S.set.min),l=level();
-  const bar=([n,c])=>`<div class="prog ${/N\d/.test(n)?n.slice(0,2):''}"><b>${n}</b><div class="track"><i class="k" style="width:${c[2]/c[0]*100}%"></i><i class="l" style="width:${(c[1]-c[2])/c[0]*100}%"></i></div><span><b>${c[1]}</b>／${c[0]}</span></div>`,cs=counts();
-  $('main').innerHTML=`<h1>進度</h1>
-  ${l===null?'':`<section class="card" style="margin-top:14px"><h2>五級進度</h2>${wallH()}</section>`}
-  <section class="card"><h2>最近 14 天，每天讀幾分鐘</h2><div class="week">${ds.map((d,i)=>`<div class="${mins[i]?'':'z'}" title="${d}：${mins[i]} 分鐘"><span>${mins[i]||''}</span><i style="height:${mins[i]/mx*80}%"></i><span>${+d.slice(8)}</span></div>`).join('')}</div>
-  </section><section class="card"><h2>記住多少</h2><div><div class="pcol"><div>${cs.slice(0,5).map(bar).join('')}</div><div>${cs.slice(5).map(bar).join('')}</div></div><p class="sub small"><i class="dot k"></i>記牢了（三週後應該還記得）　<i class="dot l"></i>學習中</p></div></section>
-  <section class="card"><h2>我的計畫</h2><div class="form"><label for="f-min">每天能讀多久</label>${minSel()}<label for="f-lv">從哪裡開始</label>${lvSel()}<label for="f-exam">目標考試</label>${examSel()}<label for="f-goal">考哪一級</label>${goalSel()}<label for="f-fs">字體大小（只影響這台）</label><select id="f-fs" data-chg3="fs">${[['1','標準'],['1.12','大'],['1.25','特大']].map(x=>`<option value="${x[0]}" ${fsz()===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><label for="f-bg">背景（只影響這台）</label><select id="f-bg" data-chg3="bg">${[['1','櫻花風景'],['0','只要櫻花色']].map(x=>`<option value="${x[0]}" ${bgv()===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><div class="row" style="margin-top:14px"><button data-act="place">${S.place?'重新測程度':'做程度測驗'}</button><button data-act="theme">切換白天／夜櫻（深色）</button><button data-go="#method">怎麼讀才會考上</button></div></section>
+  const ds=Array.from({length:14},(_,i)=>addDays(today(),i-13)),mins=ds.map(d=>Math.round(((S.log[d]||{}).sec||0)/60)),mx=Math.max(...mins,S.set.min),l=level(),st=stage(),nl=l===null?'N5':nowLv();
+  const bar=([n,c])=>`<div class="prog ${n==='五十音'?'K0':/N\d/.test(n)?n.slice(0,2):''}"><b>${n}</b><div class="track"><i class="k" style="width:${c[2]/c[0]*100}%"></i><i class="l" style="width:${(c[1]-c[2])/c[0]*100}%"></i></div><span><b>${c[1]}</b>／${c[0]}</span></div>`,
+    cs=counts(),cur=n=>inKana()?n==='五十音':st<=1?/課程|主題|基礎/.test(n):n.startsWith(nl),on=cs.filter(([n,c])=>c[1]||cur(n)),off=cs.filter(x=>!on.includes(x)&&!(x[0]==='五十音'&&!needKana())),
+    cols=a=>{const k=a.length>3?Math.ceil(a.length/2):a.length;return `<div class="pcol"><div>${a.slice(0,k).map(bar).join('')}</div><div>${a.slice(k).map(bar).join('')}</div></div>`};
+  $('main').innerHTML=progTabs('p')+`
+  ${l===null?'':`${inKana()?`<section class="card"><h2>五十音</h2>${kpathH()}</section>`:''}<section class="card"><h2>五級進度</h2>${wallH()}</section>`}
+  <section class="card"><h2>最近 14 天，每天讀幾分鐘</h2>${mins.some(Boolean)?`<div class="week">${ds.map((d,i)=>`<div class="${mins[i]?'':'z'}" title="${d}：${mins[i]} 分鐘"><span>${mins[i]||''}</span><i style="height:${mins[i]/mx*80}%"></i><span>${+d.slice(8)}</span></div>`).join('')}</div>`:'<p class="sub">還沒有紀錄。讀滿一分鐘，這裡就會出現長條圖。</p>'}</section>
+  <section class="card"><h2>記住多少</h2>${cols(on)}<p class="sub small"><i class="dot k"></i>記牢了（三週後應該還記得）　<i class="dot l"></i>學習中</p>${off.length?`<details class="more"><summary>還沒開始的 ${off.length} 項</summary>${cols(off)}</details>`:''}</section>
   ${l===null?'':`<section class="card">${whenH()}</section>`}
-  <section class="card"><h2>交給 Claude</h2><p>把學習報告貼到對話裡，我就能針對弱點加教材。</p><div class="row"><button class="pri" data-act="report">複製學習報告</button></div><textarea id="rep" rows="8" style="display:none;margin-top:12px" readonly aria-label="學習報告"></textarea></section>
+  <section class="card"><h2>交給 Claude</h2><p>把學習報告貼到對話裡，我就能針對弱點加教材。</p><div class="row"><button class="pri" data-act="report">複製學習報告</button></div><textarea id="rep" rows="8" style="display:none;margin-top:12px" readonly aria-label="學習報告"></textarea></section>`;
+}
+/* 設定：一點就生效，不用按儲存 */
+const optH=(name,act,cur,l,note='')=>`<div class="opt"><div><b>${name}</b>${note?`<span class="sub small">${note}</span>`:''}</div><div class="seg" role="group" aria-label="${name}">${l.map(([v,t])=>`<button data-act="${act}" data-arg="${v}" class="${String(v)===String(cur)?'on':''}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')}</div></div>`,
+  selH=(id,name,s,note='')=>`<div class="opt"><label for="${id}"><b>${name}</b>${note?`<span class="sub small">${note}</span>`:''}</label>${s}</div>`;
+function vSettings(){
+  $('main').innerHTML=progTabs('s')+`<p class="sub">點了就會記住，不用按儲存。</p>
+  <section class="card"><h2>讀書計畫</h2>${optH('每天能讀多久','pmin',S.set.min,Object.keys(LOAD).map(m=>[m,m+' 分']))}${selH('f-lv','從哪裡開始',lvSel(),'改了之後，今天的內容會重新安排')}${selH('f-exam','目標考試',examSel())}${selH('f-goal','考哪一級',goalSel())}
+  <div class="row" style="margin-top:16px"><button data-act="place">${S.place?'重新測程度':'不確定程度？測一下'}</button><button data-go="#method">怎麼讀才會考上</button></div></section>
+  <section class="card"><h2>畫面</h2>${optH('白天或晚上','thm',document.documentElement.dataset.theme,[['light','白天'],['dark','夜櫻']])}${optH('字體大小','fs',fsz(),[['1','標準'],['1.12','大'],['1.25','特大']],'只影響這台裝置')}${optH('背景','bg',bgv(),[['1','櫻花風景'],['0','只要顏色']],'只影響這台裝置')}</section>
+  <section class="card"><h2>聲音</h2>${optH('自動唸出來','snd',MUTE?0:1,[[1,'開'],[0,'關']],'關掉以後，按「聽」還是有聲音')}${selH('f-rate','語速',rateSel())}<div class="row" style="margin-top:16px"><button data-act="vtest">試聽男聲和女聲</button></div></section>
   <section class="card"><h2>同步與備份</h2><p><span id="syncst">${SYNCTXT[SYNC.st]}</span></p><div class="row"><button data-act="exp">下載備份</button><button data-act="impAsk">從備份還原</button><input type="file" id="imp" accept=".json" style="display:none"></div></section>`;
 }
+const redraw=()=>{const y=scrollY;route();scrollTo(0,y)};
+Object.assign(A,{thm(v){S.set.theme=v;save();setTheme();redraw()},fs(v){try{localStorage.setItem('jpN1.fs',v)}catch(e){}setFs();redraw()},bg(v){try{localStorage.setItem('jpN1.bg',v)}catch(e){}setBg();redraw()},snd(v){if((v==='0')!==MUTE)A.mute();redraw()}});
 Object.assign(A,{
   report(){const types={};Object.values(S.mis).forEach(m=>types[m.type]=(types[m.type]||0)+m.n);const weak=Object.entries(S.cards).filter(([i,c])=>IDX[i]&&c.laps>0).sort((a,b)=>b[1].laps-a[1].laps).slice(0,25).map(([i,c])=>(i[0]==='k'?IDX[i].x.c:IDX[i].x.w||IDX[i].x.f)+'（忘 '+c.laps+' 次）');
     const wk=Array.from({length:7},(_,i)=>Math.round(((S.log[addDays(today(),-i)]||{}).sec||0)/60)).reduce((a,b)=>a+b,0);
@@ -12413,7 +12450,6 @@ Object.assign(A,{
       if(!await ask(`備份裡有 ${n} 張卡片，會和現在的 ${Object.keys(S.cards).length} 張合併。同一張卡片保留較新的紀錄，設定改用備份的。`,'合併備份'))return;
       o.mine=(o.mine||[]).map(x=>({w:clean(x.w),r:clean(x.r),m:clean(x.m),s:clean(x.s),z:clean(x.z),at:Date.now()}));
       o.mis={...S.mis,...o.mis};o.at=Math.max(Date.now(),S.at+1);S=merge(S,o);save();reindex();setTheme();route();toast('已合併備份')}catch(e){toast('這不是本系統的備份檔')}finally{i.value=''}};r.readAsText(i.files[0])};i.click()},
-  theme(){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';S.set.theme=n;save();setTheme()}
 });
 /* 字體大小存在這台裝置，不跟著同步，手機和電腦可以不同 */
 /* GitHub 網址版：可以加到手機主畫面，沒網路也能開（雲端版不需要） */
@@ -12421,33 +12457,35 @@ if(/\.github\.io$|^localhost$/.test(location.hostname)){
   [['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png'],['icon','icon-180.png']].forEach(([rel,href])=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const fsz=()=>{try{return localStorage.getItem('jpN1.fs')||'1'}catch(e){return '1'}},setFs=()=>{$('main').style.zoom=fsz()};
-document.addEventListener('change',e=>{if(e.target.dataset.chg3==='fs'){try{localStorage.setItem('jpN1.fs',e.target.value)}catch(_){}setFs()}});
 let DL=null;
 /* 沒選過就用淺色的櫻花；深色是夜櫻，要自己切換 */
 function setTheme(){document.documentElement.dataset.theme=S.set.theme||'light'}
 /* 背景要不要風景，也只存在這台裝置 */
 const bgv=()=>{try{return localStorage.getItem('jpN1.bg')||'1'}catch(e){return '1'}},setBg=()=>document.body.classList.toggle('plain',bgv()==='0');
-document.addEventListener('change',e=>{if(e.target.dataset.chg3==='bg'){try{localStorage.setItem('jpN1.bg',e.target.value)}catch(_){}setBg()}});
 
 /* ---------- 導覽與啟動 ---------- */
-const IC={today:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',course:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',practice:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>',vocab:'<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',progress:'<path d="M5 20v-6M12 20V5M19 20v-9"/>',method:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/>'};
+const IC={settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>',today:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',course:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',practice:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3"/>',vocab:'<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',progress:'<path d="M5 20v-6M12 20V5M19 20v-9"/>',method:'<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/>'};
 const NAV=[['today','今天'],['course','課程'],['practice','練習',()=>misDue().length],['vocab','查詢'],['progress','進度'],['method','怎麼讀']];
-const GROUP={kunit:'course',packs:'course',pack:'course',lesson:'course',grammar:'vocab',kana:'vocab',verbs:'practice',nums:'practice',shadow:'practice',reading:'practice',listening:'practice',fill:'practice',mock:'practice',mistakes:'practice'};
+const GROUP={settings:'progress',kunit:'course',packs:'course',pack:'course',lesson:'course',grammar:'vocab',kana:'vocab',verbs:'practice',nums:'practice',shadow:'practice',reading:'practice',listening:'practice',fill:'practice',mock:'practice',mistakes:'practice'};
 const FOCUS=['session','quiz','shadow'];
 function nav(){const h=hashP()[0],g=GROUP[h]||h;$('nav').innerHTML=`<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="10" fill="#fff" stroke="#d5dce2"/><circle cx="17" cy="17" r="10" fill="#c22047"/></svg><span>日文 N1</span></div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===g?'on':''} ${n[0]}" ${n[0]===g?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n[0]]}</svg><span>${n[1]}</span>${n[2]&&n[2]()?`<b>${n[2]()}</b>`:''}</a>`).join('')}
-const VIEWS={today:vToday,course:vCourse,packs:vPacks,pack:vPack,lesson:vLesson,kunit:vKunit,practice:vPractice,verbs:vVerbs,nums:vNums,method:vMethod,vocab:vVocab,grammar:vGrammar,kana:vKana,shadow:vShadow,reading:vReading,listening:vListening,fill:vFill,mock:vMock,mistakes:vMistakes,progress:vProgress,session:vSession,quiz:vQuiz};
-let lastView='';
-function route(){hush();A.kbx();clearInterval(tick);const [v,arg]=hashP();
+const VIEWS={today:vToday,course:vCourse,packs:vPacks,pack:vPack,lesson:vLesson,kunit:vKunit,practice:vPractice,verbs:vVerbs,nums:vNums,method:vMethod,vocab:vVocab,grammar:vGrammar,kana:vKana,shadow:vShadow,reading:vReading,listening:vListening,fill:vFill,mock:vMock,mistakes:vMistakes,progress:vProgress,settings:vSettings,session:vSession,quiz:vQuiz};
+let lastView='',lastH='',byNav=false;
+/* 從單課、單包、文章回到清單，會停在剛才的位置；點選單就從頂端開始 */
+const POS={},UP={lesson:'course',kunit:'course',pack:'packs'};try{history.scrollRestoration='manual'}catch(e){}
+function backTo(v,arg,from){const e=$(`main a[href="#${from.replace('-','/')}"]`);if(byNav||arg)return scrollTo(0,0);const pv=from.split('-')[0];if(UP[pv]!==v&&!(pv===v&&from!==v)&&!(v==='practice'&&GROUP[pv]===v))return scrollTo(0,0);
+  if(e){const d=e.closest('details');if(d)d.open=true}scrollTo(0,POS[v]||0);if(e){const r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-80)e.scrollIntoView({block:'center'})}}
+function route(){const hh=location.hash.slice(1)||'today',from=lastH;if(from&&from!==hh)POS[from]=scrollY;hush();A.kbx();clearInterval(tick);const [v,arg]=hashP();document.body.dataset.v=v;
   if(!FOCUS.includes(v)&&!(arg&&['reading','listening','kunit'].includes(v)))FLOW=null;
   document.body.classList.toggle('focus',FOCUS.includes(v)||!!FLOW);
-  nav();if(v!==lastView)find='';if(v!=='reading'||(RD&&RD.id!==arg))RD=null;if(v!=='listening'||(LS&&LS.id!==arg))LS=null;if(v!=='shadow')SH=null;const same=lastView===v;lastView=v;setLv('');(VIEWS[v]||vToday)(arg);if(!same||arg)scrollTo(0,0)}
+  nav();if(v!==lastView)find='';if(v!=='reading'||(RD&&RD.id!==arg))RD=null;if(v!=='listening'||(LS&&LS.id!==arg))LS=null;if(v!=='shadow')SH=null;lastView=v;lastH=hh;setLv('');(VIEWS[v]||vToday)(arg);if(from!==hh)backTo(v,arg,from);else if(arg)scrollTo(0,0);byNav=false}
 /* 網址用 #lesson-3，程式裡仍寫 #lesson/3 */
 function hashP(){const m=/^([a-z]+)(?:[\/-](\w+))?$/.exec(location.hash.slice(1));return m?[m[1],m[2]]:['today']}
 function go(h){h=h.replace('/','-');if(location.hash===h)route();else location.hash=h}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const hd=e.target.closest('.hide');if(hd){e.preventDefault();hd.classList.remove('hide');return}
-  const b=e.target.closest('[data-act],[data-go]');if(!b){const l=e.target.closest('a[href^="#"]');if(l&&!e.ctrlKey&&!e.metaKey){e.preventDefault();go(l.getAttribute('href'))}return}if(b.disabled)return;
+  const b=e.target.closest('[data-act],[data-go]');if(!b){const l=e.target.closest('a[href^="#"]');if(l&&!e.ctrlKey&&!e.metaKey){e.preventDefault();byNav=!!l.closest('nav,.tabs');go(l.getAttribute('href'))}return}if(b.disabled)return;
   if(b.dataset.go)return go(b.dataset.go);const f=A[b.dataset.act];if(f)f(b.dataset.arg,b)});
 document.addEventListener('change',e=>{const k=e.target.dataset.chg;if(!k)return;const v=e.target.value;if(k==='level'||k==='min')S.plan=null;S.set[k]=k==='min'||k==='rate'?+v:k==='level'||k==='goal'?(v===''?null:v):v;save();if(k!=='rate'&&(level()!==null||lastView!=='today'))route()});
 let ft;document.addEventListener('input',e=>{if(e.target.id!=='find')return;clearTimeout(ft);if(e.isComposing)return;ft=setTimeout(doFind,250)});
@@ -12465,9 +12503,11 @@ document.addEventListener('keydown',e=>{
 });
 /* 讀書時間：頁面在前景、五分鐘內有操作才計 */
 let act=Date.now();['click','keydown','scroll','mousemove'].forEach(t=>addEventListener(t,()=>act=Date.now(),{passive:true}));
-setInterval(()=>{if(!document.hidden&&Date.now()-act<3e5&&!['today','progress','method','course','packs'].includes(lastView)){lg().sec+=5;save(true)}},5000);
+setInterval(()=>{if(!document.hidden&&Date.now()-act<3e5&&!['today','progress','settings','method','course','packs'].includes(lastView)){lg().sec+=5;save(true)}},5000);
 /* 另一個分頁改了進度就跟著更新，避免互相蓋掉 */
 addEventListener('storage',e=>{if(e.key===KEY){S=load();reindex();if(!['session','quiz','reading','listening','shadow','kunit'].includes(lastView))route()}});
+/* 手機放著過夜再打開，自動換成新的一天 */
+let DAY=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==DAY){DAY=today();if(!FOCUS.includes(lastView)&&!FLOW)redraw()}});
 setTheme();setFs();setBg();
 route();
 startSync();
