@@ -4,210 +4,228 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>日文 N1 學習系統</title>
-<meta name="claude:search" content="給中文使用者的日文 N1 自學系統，從五十音、N5–N4 課程、N3 與 N2 銜接到 N1，單字、文法、片語、填空、讀解、聽解每一級都有。介面像日本車站的站牌和路線圖：看句子選起點，每天自動排好複習、單字、文法、讀解、聽解和錯題，附間隔複習卡片、測驗、迷你模擬考與進度。深色或淺色，手機和電腦都能用。Japanese JLPT N1 study app with flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='.5' y='.5' width='33' height='33' rx='10' fill='%23fff' stroke='%23d5dce2'/%3E%3Ccircle cx='17' cy='17' r='10' fill='%23c22047'/%3E%3C/svg%3E">
+<meta name="claude:search" content="給中文使用者的日文 N1 自學系統，從五十音、N5–N4 課程、N3 與 N2 銜接到 N1，單字、文法、片語、填空、讀解、聽解每一級都有。看句子選起點，每天自動排好複習、單字、文法、讀解、聽解和錯題，附間隔複習卡片、測驗、迷你模擬考與進度。深色或淺色，手機和電腦都能用。Japanese JLPT N1 study app with flashcards.">
 <style>
-/* 顏色分工：藍＝路線、按鈕、「現在在這裡」；琥珀＝今天的下一步（一頁只有一顆）；黃底黑字＝要記的；綠＝對、完成；紅＝錯、忘；橘＝注意；灰＝輔助 */
-:root{--bg:#fff;--card:#fff;--card2:#f0f0ed;--line:#dcdbd6;--ink:#14161b;--sub:#585c65;--blue:#0a4fc4;--onblue:#fff;--blueink:#0a4fc4;--now:#d9e6ff;--field:#0a4fc4;--onfield:#fff;--navon:#fff;--navink:#0a4fc4;--go:#ffb81c;--key:#ffe066;--ok:#0f7a3b;--okbg:#a6e3b8;--bad:#c02626;--badbg:#ffb9b3;--warn:#a34f00;--ghost:#e6e5e0}
-[data-theme=dark]{--bg:#0f1218;--card:#181c25;--card2:#272c37;--line:#363c49;--ink:#f1f2f5;--sub:#a9aebb;--blue:#7db0ff;--onblue:#0b0c0f;--blueink:#8ebbff;--now:#1f3a6e;--field:#143a8a;--onfield:#fff;--navon:#e9f0ff;--navink:#0c2f78;--go:#ffc043;--key:#ffd84d;--ok:#6fdc8c;--okbg:#6fdc8c;--bad:#ff8a80;--badbg:#ff9b92;--warn:#ffab57;--ghost:#33363f}
+/* 配色取自日本傳統色：主色是藍染的「藍」，一點「紅」只給標誌和現在的位置，重點字用淡「山吹」。
+   五十音＝桜、N5＝若草、N4＝浅葱、N3＝山吹、N2＝藤、N1＝紅，每一級有一組：--c 字、--s 色塊、--on 色塊上的字、--m 線、--t 淡底、--t2 淡線 */
+:root{--bg:#f3f5f7;--card:#fff;--card2:#edf1f4;--line:#dfe5ea;--ink:#26313b;--sub:#56636f;--blue:#165e83;--blueh:#0f4c6c;--onblue:#fff;--blueink:#165e83;--now:#e1edf4;--red:#c22047;--go:#f0b93a;--key:#fde7a3;--ok:#2f7350;--okbg:#a9d7bd;--oks:#e2f2e9;--bad:#b5303f;--badbg:#f0a9ae;--bads:#fbeaeb;--warn:#8f5a00;--warns:#fdf5e0;--ghost:#dde3e8;--sh:0 1px 2px #1f2d3a0f,0 6px 22px #1f2d3a0d;--c:#124c6b;--s:#c3dcea;--on:#124c6b;--m:#7fb0cb;--t:#eef5f9;--t2:#d3e4ee}
+.K0{--c:#96405c;--s:#f8d3dc;--on:#7d2f49;--m:#e39cb0;--t:#fdf3f5;--t2:#f3dbe1}
+.N5{--c:#4a6a1d;--s:#d6e5ae;--on:#3e5a17;--m:#a0bb63;--t:#f4f8ea;--t2:#dfe9c6}
+.N4{--c:#0f6670;--s:#b9e0e2;--on:#0c545c;--m:#66b3b9;--t:#ecf7f7;--t2:#cde7e8}
+.N3{--c:#7a5500;--s:#fbdf94;--on:#5f4200;--m:#e2b03a;--t:#fdf7e4;--t2:#f1e1b3}
+.N2{--c:#5b4b90;--s:#dad3ef;--on:#483a75;--m:#a899d2;--t:#f6f4fc;--t2:#e2dcf1}
+.N1{--c:#a02a42;--s:#f6c5c8;--on:#83202f;--m:#db8290;--t:#fdf2f2;--t2:#f3d7d9}
+[data-theme=dark]{--bg:#141a20;--card:#1e262e;--card2:#2a343e;--line:#343f4a;--ink:#e6ebef;--sub:#a8b4bf;--blue:#86bcd9;--blueh:#9bcae3;--onblue:#0c2230;--blueink:#93c5df;--now:#23404f;--red:#f0808f;--go:#d9aa3e;--key:#5a4a1c;--ok:#8ccfa8;--okbg:#3d7a5a;--oks:#20362b;--bad:#f0a0a7;--badbg:#8c3d47;--bads:#3b262a;--warn:#e6c377;--warns:#322b1b;--ghost:#3a4550;--sh:0 1px 2px #0003;--c:#a7d0e6;--s:#2d5268;--on:#d9ecf6;--m:#6c9fbb;--t:#1c2932;--t2:#31485a}
+[data-theme=dark] .K0{--c:#f0b4c4;--s:#6b3d4c;--on:#fadde5;--m:#bf7d91;--t:#2b2226;--t2:#523944}
+[data-theme=dark] .N5{--c:#c5da92;--s:#4d6129;--on:#e6f2c6;--m:#93ad57;--t:#22281b;--t2:#414d2a}
+[data-theme=dark] .N4{--c:#93d3d7;--s:#24595e;--on:#cfeff1;--m:#5b9fa5;--t:#1b2a2c;--t2:#2c4a4e}
+[data-theme=dark] .N3{--c:#ecd08a;--s:#665322;--on:#fbe9b8;--m:#c0a04e;--t:#2a261b;--t2:#4f4529}
+[data-theme=dark] .N2{--c:#c9bdec;--s:#50467a;--on:#e6dff9;--m:#9283c2;--t:#242231;--t2:#3f395a}
+[data-theme=dark] .N1{--c:#f3adb5;--s:#743744;--on:#fbdade;--m:#c4707e;--t:#2c2124;--t2:#573540}
 *{box-sizing:border-box}
 html{color-scheme:light;scrollbar-gutter:stable}[data-theme=dark]{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft JhengHei UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 :lang(ja){font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif}
 .mincho,.mincho *{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:42px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;min-height:42px}
 button:hover:not(:disabled){border-color:var(--blueink)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blueink);outline-offset:2px}
-button.pri{background:var(--blue);color:var(--onblue);border-color:var(--blue);font-weight:700}
-button.big{font-size:18px;padding:12px 26px;min-height:54px}
+button.pri{background:var(--blue);color:var(--onblue);border-color:var(--blue);font-weight:700}button.pri:hover:not(:disabled){background:var(--blueh);border-color:var(--blueh)}
+button.big{font-size:18px;padding:11px 26px;min-height:52px}
 button.quiet{border-color:transparent;background:transparent;color:var(--sub);padding:6px 8px}
 button:disabled{opacity:.45;cursor:default}
-button.ear{background:var(--card2);border-color:var(--card2);font-size:20px;font-weight:700;padding:14px 30px;min-height:60px}
-a{color:var(--blueink)}
-/* 版面 */
-#app{display:grid;grid-template-columns:172px minmax(0,1fr);min-height:100vh;}
-nav{background:var(--field);color:var(--onfield);padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-nav .brand{font-size:19px;font-weight:700;padding:0 4px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap}nav .brand .ring{width:40px;height:40px;border-width:5px;border-color:var(--go);background:#fff;color:#14161b}nav .brand .ring b{font-size:14px}nav .brand .ring small{font-size:10px}
-nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;color:var(--onfield);text-decoration:none;font-size:17px;position:relative}
-nav a:hover{background:#ffffff26}
-nav a.on{background:var(--navon);color:var(--navink);font-weight:700}
-nav a.method{margin-top:auto;font-size:15px}
-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-nav a b{margin-left:auto;font-size:13px;line-height:20px;min-width:20px;text-align:center;border-radius:10px;padding:0 5px;background:var(--go);color:#14161b}nav a:focus-visible{outline-color:#fff}
-main{padding:30px 44px 90px;max-width:948px;width:100%}
-.focus #app{display:block}.focus nav{display:none}.focus main{margin:0 auto;max-width:820px;padding-top:18px}
-h1{font-size:29px;line-height:1.35;margin:0 0 6px;text-wrap:balance}
-h2{font-size:20px;margin:38px 0 8px}
+button.ear{background:var(--now);border-color:var(--now);color:var(--blueink);font-size:20px;font-weight:700;padding:14px 30px;min-height:60px}
+a{color:var(--blueink);text-underline-offset:3px}
+/* 版面：上方選單，內容置中 */
+nav{background:var(--card);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:10px max(24px,calc(50vw - 548px))}
+nav .brand{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap;margin-right:22px}nav .brand svg{width:34px;height:34px;fill:initial;stroke:none}
+nav a{display:flex;gap:8px;align-items:center;padding:8px 16px;border-radius:99px;color:var(--sub);text-decoration:none;font-weight:700;position:relative;white-space:nowrap}
+nav a:hover{background:var(--card2)}
+nav a.on{background:var(--now);color:var(--blueink)}
+nav a.method{margin-left:auto}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav a b{font-size:13px;line-height:20px;min-width:20px;text-align:center;border-radius:10px;padding:0 5px;background:var(--red);color:#fff}[data-theme=dark] nav a b{color:#2c0f15}
+main{padding:28px 24px 80px;max-width:1144px;width:100%;margin:0 auto}
+.focus nav{display:none}.focus main{max-width:808px;padding-top:16px}.focus main:is(.K0,.N5,.N4,.N3,.N2,.N1)::before{content:"";position:fixed;inset:0;background:var(--t);z-index:-1}.focus main:is(.K0,.N5,.N4,.N3,.N2,.N1) :is(.bar,.dots i:not(.now):not(.fin)){background:var(--t2)}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:32px 0 10px}
 h3{font-size:17px;margin:0 0 6px}
-p{margin:0 0 12px}.lead{color:var(--sub);max-width:42em}
+p{margin:0 0 12px}.lead{color:var(--sub);max-width:46em}
 .sub{color:var(--sub)}.small{font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card,.list{background:var(--card);border-radius:18px;padding:22px 24px;box-shadow:var(--sh)}
+.list{padding:4px 18px;margin-top:10px}.list>:last-child{border-bottom:0}.list:empty{display:none}
+.card+.card{margin-top:16px}.card>h2:first-child{margin-top:0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .row.end{margin-top:28px}
-.crumb{display:inline-block;text-decoration:none;padding:4px 0;margin-bottom:8px}
-mark{background:var(--key);color:#141414;padding:0 .18em;border-radius:3px}
+.crumb{display:inline-block;text-decoration:none;padding:4px 0;margin-bottom:8px;font-weight:700}
+mark{background:var(--key);color:inherit;padding:.04em .22em;border-radius:.3em}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.nowt{color:var(--blueink)}
-ruby rt{font-size:.5em;color:var(--sub)}[data-theme=dark] mark ruby rt{color:var(--key)}
-kbd{font:12px/1 Consolas,"Microsoft JhengHei UI",monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--sub)}
-.pri kbd{color:inherit;border-color:currentColor}
-/* 站牌：現在要做的事 */
-.sign{background:var(--field);color:var(--onfield);border-radius:18px;padding:22px;margin-bottom:22px}.sign p{margin:0}
-.plate{background:var(--card);color:var(--ink);border-radius:10px;padding:20px 26px 12px;overflow:hidden}
-.ph{display:flex;gap:14px;align-items:center}.ph .k{font-weight:700;font-size:18px;line-height:1.4}.ph .gl{font-size:15px;color:var(--sub)}
-.plate h1{font-size:36px;line-height:1.75;margin:8px 0 2px}.plate .ph+h1.mincho{margin-top:22px}.plate h1.kh{font-size:54px;line-height:1.35;margin-top:14px;font-weight:400;font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif}.plate h1:not(:lang(ja)){font-size:33px;line-height:1.35;margin-top:14px}
-.plate .zh{color:var(--sub);font-size:17px}.plate .mini{margin-left:12px;min-height:34px;padding:2px 14px;color:var(--ink)}
-.band{height:16px;margin:16px -26px 0;background:var(--blue);position:relative}.band::after{content:"";position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;background:var(--go)}.band:last-child{margin-bottom:-12px}.sign.done .band{background:var(--okbg)}
-.ends{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:8px;font-size:14px;color:var(--sub);min-height:32px}.ends span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ends span+span{text-align:right}
-.go{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;margin-top:14px;background:var(--go);border-color:var(--go);color:#14161b;font-size:22px;font-weight:700;padding:14px 22px;border-radius:10px;text-align:left;line-height:1.4}
-.go small{display:block;font-weight:400;font-size:14px}.go svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}button.go:hover{border-color:#14161b}.go:focus-visible{outline-color:#fff;outline-offset:-6px}
-.ring{width:50px;height:50px;border-radius:50%;border:6px solid var(--line);background:var(--card);color:var(--sub);display:grid;place-content:center;text-align:center;font-family:Helvetica,Arial,sans-serif;font-weight:700;line-height:1;flex:none}
-.ring small{font-size:12px;line-height:1}.ring b{font-size:18px;line-height:1}.ring .k1{font-size:21px}.ring.now{border-color:var(--blue);color:var(--ink)}.ring.fin{border-color:var(--ok);color:var(--ok)}
-.facts{display:flex;flex-wrap:wrap;gap:10px 36px}.facts div{color:var(--sub)}.facts b{font-size:28px;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}.facts i{font-style:normal;font-size:17px;font-weight:400}
+ruby rt{font-size:.5em;color:var(--sub)}mark ruby rt{color:inherit}
+kbd{font:12px/1 Consolas,"Microsoft JhengHei UI",monospace;border:1px solid var(--line);border-radius:5px;padding:2px 5px;color:var(--sub)}
+.pri kbd{color:inherit;border-color:currentColor;opacity:.75}
+/* 級數標籤、進度 */
+.ring{width:46px;height:46px;border-radius:13px;background:var(--s);color:var(--on);display:grid;grid-auto-flow:column;place-content:center;align-items:baseline;text-align:center;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;line-height:1;flex:none}
+.ring small{font-size:15px;line-height:1}.ring b{font-size:21px;line-height:1}.ring .k1{font-size:21px}.ring.fin{background:var(--oks);color:var(--ok)}
+.pb{display:block;height:6px;border-radius:3px;background:var(--t2);overflow:hidden}.pb i{display:block;height:100%;background:var(--m);border-radius:3px}
+/* 今天 */
+.top0{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}.top0 h1{margin:0}.top0 #syncmini{margin-left:auto}
+.hero{display:grid;gap:26px 44px;align-items:center;padding:30px 34px;border-radius:22px}
+@media(min-width:960px){.hero.two{grid-template-columns:minmax(0,1fr) 452px}.under{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.under>*{margin:0!important}}
+.under{margin-top:20px}.under>*+*{margin-top:16px}
+.ph{display:flex;gap:14px;align-items:center}.ph p{margin:0}.ph .k{font-weight:700;font-size:17px;line-height:1.4;color:var(--c)}.ph .gl{font-size:15px;color:var(--sub)}
+.hero h1{font-size:32px;line-height:1.4;margin:16px 0 4px}.hero h1.mincho{line-height:1.9;margin-top:20px;font-size:33px}.hero h1.kh{font-size:46px;font-weight:400;font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif}
+.hero .zh{color:var(--sub);font-size:17px;margin:0}.hero .mini{margin-left:12px;min-height:34px;padding:2px 14px;color:var(--ink)}
+.pkw{font-size:19px;line-height:1.8;margin:0}.pkw span{display:inline-block;margin-right:1em}
+.go{display:inline-flex;justify-content:space-between;align-items:center;gap:22px;margin-top:20px;background:var(--blue);border-color:var(--blue);color:var(--onblue);font-size:19px;font-weight:700;padding:11px 22px 11px 26px;border-radius:15px;text-align:left;line-height:1.4;min-width:min(340px,100%)}.go:hover:not(:disabled){background:var(--blueh)}
+.go small{display:block;font-weight:400;font-size:14px;opacity:.88}.go svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.wall li{background:var(--t);border-radius:15px;padding:13px 7px 12px;display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;font-size:14px;line-height:1.4;color:var(--c);min-width:0}
+.wall .ring{width:52px;height:52px}.wall .pb{width:46px}.wall b.pc{font-size:15px;font-variant-numeric:tabular-nums}.wall li.now{box-shadow:inset 0 0 0 2.5px var(--m)}.wall .d{color:var(--sub);font-size:13px;line-height:1.55}
+.wall .tag{font-size:12px;line-height:20px;padding:0 9px;border-radius:10px;background:var(--red);color:#fff;font-weight:700}[data-theme=dark] .wall .tag{color:#2c0f15}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0 0 14px}.facts div{color:var(--sub);line-height:1.5}.facts b{display:block;font-size:26px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}.facts i{font-style:normal;font-size:16px;font-weight:400}
 .steps{list-style:none;margin:0;padding:0}
-.steps li{position:relative}.steps li::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:6px;background:var(--card2)}.steps li:first-child::before{top:50%}.steps li:last-child::before{bottom:50%}.steps li.fin::before{background:var(--okbg)}.steps li:only-child::before{display:none}
-.steps li>button{all:unset;position:relative;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:center;padding:12px 8px;border-radius:8px}
-.steps li>button:hover:not(:disabled) strong{color:var(--blueink)}.steps li>button:disabled{cursor:default}.steps li>button:focus-visible{outline:3px solid var(--blueink)}
-.steps .n{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:700;line-height:1;font-size:15px}
-.steps li.now .n{background:var(--blue);border-color:var(--blue);color:var(--onblue);box-shadow:0 0 0 5px var(--now)}
-.steps li.fin .n{background:var(--okbg);border-color:var(--okbg);color:#0c1a10}
+.steps li+li{border-top:1px solid var(--line)}
+.steps li>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:center;padding:13px 4px}
+.steps li>button:hover:not(:disabled) strong{color:var(--blueink)}.steps li>button:disabled{cursor:default}.steps li>button:focus-visible{outline:3px solid var(--blueink);border-radius:8px}
+.steps .n{width:34px;height:34px;border-radius:10px;background:var(--card2);color:var(--sub);display:grid;place-items:center;font-weight:700;line-height:1;font-size:15px}
+.steps li.now .n{background:var(--blue);color:var(--onblue)}
+.steps li.fin .n{background:var(--oks);color:var(--ok)}
 .steps li.fin strong{color:var(--sub);font-weight:400}
-.steps strong{font-size:18px;display:block;line-height:1.4}.steps .t{color:var(--sub);white-space:nowrap}
-/* 起點頁：看句子選站 */
-.sign.first{padding:34px 34px 26px}.first h1{font-size:38px;line-height:1.3;margin:0 0 8px}.first>p{opacity:.9;font-size:17px}
-.stations{list-style:none;margin:22px 0 16px;padding:0;position:relative;display:grid;gap:10px}.stations::before{content:"";position:absolute;left:41px;top:30px;bottom:30px;width:8px;background:#fff;opacity:.55}
-.stations button{position:relative;display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:12px 20px;min-height:76px}.stations button:hover{background:var(--now)}
-.stations button>span:nth-child(2){flex:1;min-width:0}.stations b[lang]{display:block;font-size:22px;line-height:1.45}.stations small{color:var(--sub);font-size:15px}.stations svg,.tst svg{width:24px;height:24px;fill:none;stroke:var(--sub);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.tst{background:transparent;color:#fff;border:2px solid #fff;font-weight:700;border-radius:10px;padding:10px 20px}.tst:hover{background:#ffffff22}
-.setup{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-bottom:22px}.setup h2{margin:14px 0 8px}.setup .chips{margin:0}
+.steps strong{font-size:17px;display:block;line-height:1.45}.steps .sub{font-size:15px;line-height:1.5}.steps .t{color:var(--sub);white-space:nowrap}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hd .sub{font-size:15px;font-weight:400}.hd button{font-size:16px;font-weight:400}
+#syncmini{font-size:14px;color:var(--sub)}#syncmini.warn{color:var(--warn)}
+/* 第一次打開：選起點 */
+.start{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.start button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--t);color:var(--ink);border:1.5px solid transparent;border-radius:15px;padding:11px 16px;min-height:70px}.start button:hover:not(:disabled){border-color:var(--m)}
+.start button>span:nth-child(2){flex:1;min-width:0}.start b[lang]{display:block;font-size:19px;line-height:1.5}.ring b[lang]{font-size:22px}.start small{color:var(--sub);font-size:15px}.ring small{color:inherit}.start svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.setup{margin-top:22px}.setup h2{font-size:16px;margin:0 0 6px}.setup h2+*{margin-bottom:16px}.setup .chips{margin:0 0 16px}
 .week{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-items:end;height:110px;margin-top:8px}
 .week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--sub);gap:4px}
-.week i{display:block;width:100%;max-width:34px;background:var(--okbg);border-radius:4px 4px 0 0;min-height:2px}.week div.z i{background:var(--line)}
-/* 課程地圖與清單列 */
-.map{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:16px 0 10px;max-width:760px}
-.map a{display:grid;place-items:center;height:44px;border-radius:8px;background:var(--card2);color:var(--sub);text-decoration:none;font-weight:700;border:2px solid transparent}
-.map a.fin{background:var(--okbg);color:#0c1a10}.map a.now{background:var(--blue);color:var(--onblue)}.map a.part{border-color:var(--okbg);color:var(--ink)}.map a:hover{border-color:var(--blueink)}
-.pkw{font-size:20px;line-height:1.7}.pkw span{display:inline-block;margin-right:1em}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
-.pgrid a{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px;min-height:52px;padding:6px 12px 6px 8px;border-radius:8px;background:var(--card2);color:var(--ink);text-decoration:none;border:2px solid transparent;font-size:17px;line-height:1.4}
-.pgrid i{font-style:normal;font-weight:700;text-align:center;color:var(--sub);font-variant-numeric:tabular-nums}.pgrid a:hover{border-color:var(--blueink)}.pgrid .fin i{color:var(--ok)}.pgrid .fin span{color:var(--sub)}.pgrid .now{background:var(--blue);color:var(--onblue);font-weight:700}.pgrid .now i{color:var(--onblue)}
-.lrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.lrow.two{grid-template-columns:1fr auto}a.lrow:hover{background:var(--card2)}
-.lrow>.sub:first-child{white-space:nowrap}a.lrow:has(>.sub:first-child){grid-template-columns:104px 1fr auto}
-.lrow b{font-size:18px;line-height:1.45}.lrow span .sub{display:block;font-size:15px;line-height:1.6}
-.lrow .no{font-size:22px;font-weight:700;color:var(--sub);text-align:center;font-variant-numeric:tabular-nums}
-.lrow.fin .no{color:var(--ok)}.lrow.now .no{color:var(--blueink)}
-.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.tabs a{padding:6px 2px 10px;font-size:21px;color:var(--sub);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}.tabs a.on{color:var(--ink);font-weight:700;border-color:var(--blue)}
-.goal{border:2px solid var(--okbg);border-radius:12px;padding:16px 22px;margin:14px 0}.goal p{margin:0}
-.prog{display:grid;grid-template-columns:92px 1fr 92px;gap:14px;align-items:center;margin:10px 0}.prog>span{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.prog>span b{font-size:20px;color:var(--ink)}
-.prog .track{height:20px;background:var(--card2);border-radius:4px;display:flex;overflow:hidden}.prog .k,.dot.k{background:var(--okbg)}.prog .l,.dot.l{background:var(--sub)}
-.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-details.fold.pk{margin-top:0;border-top:0;padding-bottom:8px}details.fold.pk>.pgrid{margin-bottom:12px}
-.quick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 20px}#syncmini{font-size:14px;color:var(--sub);margin-left:auto}#syncmini.warn{color:var(--warn)}@media(max-width:820px){#syncmini{margin-left:0}}
-details.fold{margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}details.fold>summary{cursor:pointer;padding:14px 8px;font-size:18px;font-weight:700}
-/* 今天：左邊是要做的事，右邊是位置和數字 */
-main:has(>.tg){max-width:1240px}.tg{display:grid;gap:8px 44px}.tg aside .facts{margin:20px 0 12px}
-@media(min-width:1140px){.tg{grid-template-columns:minmax(0,1fr) 330px}.tg aside{border-left:1px solid var(--line);padding-left:32px}.tg aside h2{margin-top:4px}.tg aside .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tg aside .facts b{display:block;line-height:1.2}}
-.hd{display:flex;justify-content:space-between;align-items:baseline}.hd .sub{font-size:15px;font-weight:400}.hd button{font-size:16px;font-weight:400}.quick+.hd{margin-top:26px}
-.road ol{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}.road li{display:grid;grid-template-columns:1fr 46px;align-items:center}.road li i{height:10px;background:linear-gradient(90deg,var(--okbg) var(--p),var(--card2) var(--p));margin:0 -3px 0 -2px}.road li.now i{background:linear-gradient(90deg,var(--blue) var(--p),var(--card2) var(--p))}.road li:first-child i{border-radius:5px 0 0 5px;margin-left:0}
-.road .ring{width:46px;height:46px;position:relative;z-index:1}.road li.now .ring{box-shadow:0 0 0 5px var(--now)}.road .pc{grid-column:2;text-align:center;font-size:14px;color:var(--sub);padding-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}.road li.now .pc{color:var(--blueink);font-weight:700}.road li.fin .pc{color:var(--ok)}
-.tg .road ol{grid-template-columns:46px repeat(4,1fr)}.tg .road li:first-child{grid-template-columns:46px}.tg .road li:first-child i{display:none}.tg .road li:first-child .pc{grid-column:1}
+.week i{display:block;width:100%;max-width:34px;background:var(--m);border-radius:5px 5px 0 0;min-height:2px}.week div.z i{background:var(--line)}
+/* 課程與清單列 */
+.map{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:0 0 12px}
+.map a{display:grid;place-items:center;height:44px;border-radius:11px;background:var(--t);color:var(--c);text-decoration:none;font-weight:700;border:2px solid transparent}
+.map a.fin{background:var(--s);color:var(--on)}.map a.now{background:var(--blue);color:var(--onblue)}.map a.part{border-color:var(--m)}.map a:hover{border-color:var(--m)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:8px;margin-top:4px}
+.pgrid a{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:8px;min-height:50px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--t);color:var(--ink);text-decoration:none;border:2px solid transparent;line-height:1.4}
+.pgrid i{font-style:normal;font-weight:700;font-size:15px;text-align:center;color:var(--c);font-variant-numeric:tabular-nums}.pgrid a:hover{border-color:var(--m)}.pgrid .fin{background:var(--card2)}.pgrid .fin i{color:var(--ok)}.pgrid .fin span{color:var(--sub)}.pgrid .now{background:var(--s);font-weight:700;border-color:var(--m)}.pgrid .now i{color:var(--on)}
+.lrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.g2{display:grid}@media(min-width:900px){.g2{grid-template-columns:1fr 1fr;gap:0 36px}}
+.lrow.two{grid-template-columns:1fr auto}a.lrow:hover b{color:var(--blueink)}
+.lrow>.sub:first-child{white-space:nowrap;font-size:15px}a.lrow:has(>.sub:first-child){grid-template-columns:108px 1fr auto}
+.lrow b{font-size:17px;line-height:1.5}.lrow span .sub{display:block;font-size:15px;line-height:1.6}
+.lrow .no{width:38px;height:38px;border-radius:11px;background:var(--t);color:var(--c);display:grid;place-items:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.lrow.fin .no{background:var(--oks);color:var(--ok)}.lrow.now .no{background:var(--blue);color:var(--onblue)}
+/* 分頁、級數切換 */
+.tabs{display:flex;gap:4px;margin-bottom:16px}
+.tabs a{padding:7px 18px;border-radius:99px;color:var(--sub);text-decoration:none;font-weight:700}.tabs a:hover{background:var(--card2)}.tabs a.on{color:var(--blueink);background:var(--now)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card2);border-radius:14px;padding:4px;max-width:520px;margin:14px 0}.seg button{border:0;background:none;border-radius:11px;padding:6px 4px;font-weight:700;color:var(--sub);min-height:40px}.seg button:hover:not(:disabled){color:var(--ink)}.seg button.on{background:var(--s);color:var(--on)}
+.goal{background:var(--oks);border-radius:15px;padding:16px 22px;margin:14px 0}.goal p{margin:0}
+.prog{display:grid;grid-template-columns:92px 1fr 96px;gap:14px;align-items:center;margin:9px 0}.prog>b{font-weight:400}.prog>span{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}.prog>span b{font-size:18px;color:var(--ink)}
+.prog .track{height:12px;background:var(--t2);border-radius:6px;display:flex;overflow:hidden}.prog .k{background:var(--m)}.prog .l{background:var(--s)}.dot.k{background:var(--sub)}.dot.l{background:var(--ghost)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+details.fold{background:var(--card);border-radius:18px;box-shadow:var(--sh);margin-top:12px;padding:0 20px}details.fold[open]{padding-bottom:16px}details.fold>summary{cursor:pointer;padding:14px 0;font-size:17px;font-weight:700}details.fold .lrow:last-child,details.fold .item:last-child{border-bottom:0}
 .pcol{display:grid;gap:0 44px}@media(min-width:1000px){.pcol{grid-template-columns:1fr 1fr}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
-.tile{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--ink);text-decoration:none;line-height:1.5}.tile>b{display:block;font-size:18px;margin-bottom:2px}.tile{position:relative;padding-left:76px!important;min-height:78px}.tile>i{position:absolute;left:16px;top:16px;width:46px;height:46px;border-radius:9px;background:var(--now);color:var(--blueink);display:grid;place-items:center;font:700 24px/1 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}[data-theme=dark] .tile>i{color:#fff}.tile.hot>i{background:var(--blue);color:var(--onblue)}.tile .sub{font-size:15px}
-.tile:hover:not(:disabled){border-color:var(--blueink)}.tile.hot{border:2px solid var(--blueink);padding:15px 17px}
-.fi{max-width:420px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools select{flex:0 1 340px;min-width:0}.tools button[aria-pressed=true]{background:var(--card2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:14px;margin-top:10px}
+.tile{display:block;text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:18px;box-shadow:var(--sh);padding:17px 18px 16px 84px;color:var(--ink);text-decoration:none;line-height:1.5;position:relative;min-height:84px}.tile>b{display:block;font-size:18px}.tile>i{position:absolute;left:18px;top:17px;width:50px;height:50px;border-radius:14px;background:var(--s);color:var(--on);display:grid;place-items:center;font:700 23px/1 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}.tile .sub{font-size:15px}
+.tile:hover:not(:disabled){border-color:var(--m)}.tile.hot{border-color:var(--m)}
+.fi{max-width:420px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools select{flex:0 1 340px;min-width:0}.tools button[aria-pressed=true]{background:var(--now);border-color:var(--now);color:var(--blueink)}
 /* 練習卡 */
-.dots{display:flex;gap:5px;margin-bottom:12px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--card2)}.dots .fin{background:var(--okbg)}.dots .now{background:var(--blue)}
+.dots{display:flex;gap:5px;margin-bottom:12px}.dots i{flex:1;height:6px;border-radius:3px;background:var(--ghost)}.dots .fin{background:var(--okbg)}.dots .now{background:var(--blue)}
 .top button{white-space:nowrap}.top b{text-align:center}.top{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:12px;align-items:center}.top button{justify-self:start}.top>.sub{justify-self:end;display:flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .snd{line-height:0;min-width:42px}.snd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.snd[aria-pressed=true]{color:var(--warn)}
-.bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--blue)}
-.ask{font-size:17px;margin-bottom:14px;color:var(--sub)}
-.face{padding:28px 30px;min-height:400px;display:flex;flex-direction:column}
+.bar{height:5px;background:var(--ghost);border-radius:3px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--blue)}
+.ask{font-size:16px;margin-bottom:14px;color:var(--sub)}
+.face{padding:28px 32px;min-height:420px;display:flex;flex-direction:column;border-radius:22px}
 .acts{margin-top:auto;padding-top:20px;display:flex;gap:10px;flex-wrap:wrap}.acts .grades{flex-basis:100%}
-.sent{font-size:27px;line-height:2.05;margin:4px 0 8px}
-.wordbig{font-size:54px;line-height:1.35;font-weight:700}
+.sent{font-size:26px;line-height:2.05;margin:4px 0 8px}
+.wordbig{font-size:52px;line-height:1.35;font-weight:700}
 .kbig{font:400 132px/1.15 "UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif}
 .kback{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}.korg{font-size:26px;color:var(--ink)}
 .klearn{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
-.trace{position:relative;width:220px;height:220px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,var(--bg);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center}
+.trace{position:relative;width:220px;height:220px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,var(--card);border:1px solid var(--line);border-radius:14px;display:grid;place-items:center}
 .trace span{font:400 172px/1 "UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif;color:var(--ghost)}
-.stk{display:block;width:100%;height:100%}.stk path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.stk .g{stroke:var(--ghost)}.stk .a{stroke:var(--blue);stroke-dasharray:1 2;stroke-dashoffset:1;animation:draw .65s ease-out forwards}.stk text{font:700 9px Helvetica,Arial,sans-serif;fill:var(--bad)}@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.stk .a{animation:none;stroke-dashoffset:0}}
+.stk{display:block;width:100%;height:100%}.stk path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.stk .g{stroke:var(--ghost)}.stk .a{stroke:var(--blue);stroke-dasharray:1 2;stroke-dashoffset:1;animation:draw .65s ease-out forwards}.stk text{font:700 9px Helvetica,Arial,sans-serif;fill:var(--red)}@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.stk .a{animation:none;stroke-dashoffset:0}}
 .tracebox .row{justify-content:center;margin-top:10px}.ro{font-size:22px;color:var(--sub);margin:0}
-#kbox{position:fixed;z-index:6;right:24px;bottom:24px;width:min(460px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;box-shadow:0 8px 30px #0003}#kbox .skb{padding:0;width:140px;height:140px;background:var(--bg)}#kbox .ro{font-size:30px;color:var(--ink)}#kbox p{margin:0 0 6px}#kbox .note{font-size:15px;margin:6px 0 10px}
-.road .fl{grid-column:2;justify-self:center;font-size:12px;line-height:18px;padding:0 7px;border-radius:9px;background:var(--go);color:#14161b;font-weight:700}.tg .road li:first-child .fl{grid-column:1}.road li{align-content:start}.when tr.on td{background:var(--now)}.when td,.when th{padding-left:10px;white-space:nowrap}.when{margin-bottom:12px}.score b{white-space:nowrap}.ncell small{display:block;font-size:14px;color:var(--blueink)}
+#kbox{position:fixed;z-index:6;right:24px;bottom:24px;width:min(460px,calc(100vw - 24px));background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;box-shadow:0 0 0 1px var(--line),0 10px 34px #0003}#kbox .skb{padding:0;width:140px;height:140px;background:var(--card)}#kbox .ro{font-size:30px;color:var(--ink)}#kbox p{margin:0 0 6px}#kbox .note{font-size:15px;margin:6px 0 10px}
+.when tr.on td{background:var(--now)}.when tr.on td:first-child{border-radius:10px 0 0 10px}.when tr.on td:last-child{border-radius:0 10px 10px 0}.when td,.when th{padding-left:10px;white-space:nowrap}.when{margin-bottom:12px}.score b{white-space:nowrap}.ncell small{display:block;font-size:14px;color:var(--blueink)}
 .kwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.kwg button{display:grid;gap:2px;text-align:center;padding:10px 4px;line-height:1.4}.kwg b{font-size:21px}.kwg span{font-size:14px;color:var(--sub)}.kwg small{font-size:15px;color:var(--blueink)}
 .trace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.tracebox{text-align:center}
-.reading{font-size:25px}.mean{font-size:23px;font-weight:700}
-.gform{font-size:36px;font-weight:700;line-height:1.4}.con{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:10px 0;padding:8px 14px;background:var(--card2);border-radius:8px}
-.note{border-left:4px solid var(--warn);padding:2px 0 2px 12px;margin:12px 0}.note b{color:var(--warn)}
-.blank{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--key);text-align:center;line-height:1.3}
+.reading{font-size:25px}.mean{font-size:22px;font-weight:700}
+.gform{font-size:35px;font-weight:700;line-height:1.4}.con{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:10px 0;padding:9px 16px;background:var(--card2);border-radius:12px}
+.note{background:var(--warns);border-radius:12px;padding:9px 16px;margin:12px 0}.note b{color:var(--warn)}
+.blank{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--go);text-align:center;line-height:1.3}
 .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.grades button{padding:12px;line-height:1.35;font-size:18px}.grades small{display:block;color:var(--sub);font-size:13px}
-.grades .g1{border-color:var(--bad)}.grades .g3{border-color:var(--ok)}
+.grades button{padding:11px;line-height:1.35;font-size:18px;background:var(--card2);border-color:var(--card2)}.grades small{display:block;color:var(--sub);font-size:13px}
+.grades .g1{background:var(--bads);border-color:var(--bads);color:var(--bad)}.grades .g3{background:var(--oks);border-color:var(--oks);color:var(--ok)}
 .opts{display:grid;gap:10px;margin:16px 0}.opts.two{grid-template-columns:1fr 1fr}.opts.four{grid-template-columns:repeat(4,1fr)}
-.opts button{text-align:left;font-size:19px;padding:13px 16px;display:flex;gap:12px;line-height:1.5}
-.opts.four button{font-size:46px;flex-direction:column;align-items:center;gap:0;font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif}.opts.four span{font-family:inherit}.opts.four i{font-size:14px}
-.opts button i{font-style:normal;color:var(--sub);min-width:1em}
-.opts button.right{background:var(--okbg);color:#0c1a10;border-color:var(--okbg);opacity:1}.opts button.wrong{background:var(--badbg);color:#210604;border-color:var(--badbg);opacity:1}
-.opts button.sel{border-color:var(--blueink);box-shadow:inset 0 0 0 1px var(--blueink)}.opts button.right i,.opts button.wrong i{color:inherit}
+.opts button{text-align:left;font-size:18px;padding:11px 16px 11px 12px;display:flex;align-items:center;gap:14px;line-height:1.5;border-radius:14px}
+.opts button i{font:700 15px/1 "Segoe UI",Arial,sans-serif;flex:none;width:30px;height:30px;border-radius:9px;background:var(--t);color:var(--c);display:grid;place-items:center}
+.opts.four button{font-size:46px;flex-direction:column;justify-content:center;gap:4px;padding:12px;font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif}.opts.four span{font-family:inherit}.opts.four i{width:26px;height:26px;font-size:13px}
+.opts button.right{background:var(--oks);border-color:var(--okbg);box-shadow:inset 0 0 0 1px var(--okbg);opacity:1}.opts button.wrong{background:var(--bads);border-color:var(--badbg);opacity:1}.opts button.right i{background:var(--ok);color:var(--card)}.opts button.wrong i{background:var(--bad);color:var(--card)}
+.opts button.sel{border-color:var(--blueink);box-shadow:inset 0 0 0 1px var(--blueink)}.opts button.sel i{background:var(--blue);color:var(--onblue)}
 .res{font-size:17px}.res>b{font-size:19px}.res p{margin:4px 0 0;line-height:2.05}
 .badrow{display:grid;grid-template-columns:minmax(110px,auto) minmax(90px,auto) 1fr;gap:16px;padding:6px 0;align-items:baseline}.badrow b{font-size:21px}
 /* 查詢 */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.chips button{border-radius:999px;padding:5px 16px;min-height:40px}.chips button.on{background:var(--blue);color:var(--onblue);border-color:var(--blue);font-weight:700}
+.chips button{border-radius:999px;padding:5px 16px;min-height:40px}.chips button.on{background:var(--now);color:var(--blueink);border-color:var(--blueink);font-weight:700}
 details.item{border-bottom:1px solid var(--line)}
-details.item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(120px,1fr) minmax(0,1.6fr) 72px;gap:14px;align-items:baseline;padding:11px 6px}
+details.item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(120px,1fr) minmax(0,1.6fr) 72px;gap:14px;align-items:baseline;padding:11px 4px}
 details.item.g summary{grid-template-columns:minmax(190px,1fr) minmax(0,1.4fr) 72px}details.item.mk summary{grid-template-columns:120px minmax(0,1fr) 72px}
-details.item summary::-webkit-details-marker{display:none}details.item summary:hover{background:var(--card2)}
-details.item .w{font-size:21px;font-weight:700;line-height:1.4}details.item .body{padding:4px 6px 20px}
+details.item summary::-webkit-details-marker{display:none}details.item summary:hover .w{color:var(--blueink)}
+details.item .w{font-size:20px;font-weight:700;line-height:1.4}details.item .body{padding:4px 4px 20px}
 .state{font-size:14px;text-align:right;color:var(--sub);white-space:nowrap}
-.hide{background:var(--card2);color:transparent;border-radius:4px;cursor:pointer}.hide *{color:transparent}
+.hide{background:var(--card2);color:transparent;border-radius:6px;cursor:pointer}.hide *{color:transparent}
 table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:400;color:var(--sub);font-size:14px}td.num{font-size:22px;font-weight:700;white-space:nowrap;line-height:1.4}
-.tw{overflow-x:auto}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child>td{border-bottom:0}
+th{font-weight:400;color:var(--sub);font-size:14px}td.num{font-size:20px;font-weight:700;white-space:nowrap;line-height:1.5}
+.tw{overflow-x:auto}main>.tw{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:8px 22px}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:0 18px}.ngrid.wide{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .ncell{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--line)}.ncell span{white-space:nowrap}
 button.ncell{display:block;border:1px solid var(--line);padding:10px 14px;text-align:left}button.ncell b{display:block;font-size:22px}button.ncell span{color:var(--sub)}
 .passage{font-size:20px;line-height:2.1}.passage p{margin:0 0 14px;text-indent:1em;white-space:pre-line}
-.passage.rb{line-height:2.5}.passage .zh{font:15px/1.8 "Microsoft JhengHei UI",sans-serif;color:var(--sub);text-indent:0;border-left:3px solid var(--line);padding-left:12px}
-.line{display:grid;grid-template-columns:auto 34px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
-.line.play{background:var(--card2)}.line .who{font-weight:700;padding-top:7px}.line button{padding:4px 14px;min-height:40px}
-.kana{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:600px}
-.kana button{font-size:30px;line-height:1.2;padding:8px 2px;font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif}.kana small{display:block;font:13px/1.4 "Microsoft JhengHei UI",sans-serif;color:var(--sub)}
-.stage{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.stage .k{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700}.stage.on .k{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.passage.rb{line-height:2.5}.passage .zh{font:15px/1.8 "Microsoft JhengHei UI",sans-serif;color:var(--sub);text-indent:0;background:var(--card2);border-radius:10px;padding:6px 12px}
+.line{display:grid;grid-template-columns:auto 34px 1fr;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:start}
+.line.play{background:var(--now);border-radius:10px}.line .who{font-weight:700;padding-top:7px}.line button{padding:4px 14px;min-height:40px}
+.kana{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:600px}
+.kana button{font-size:30px;line-height:1.2;padding:8px 2px;border-color:transparent;box-shadow:var(--sh);font-family:"UD Digi Kyokasho N","UD デジタル 教科書体 N","Yu Gothic UI",sans-serif}.kana small{display:block;font:13px/1.4 "Microsoft JhengHei UI",sans-serif;color:var(--sub)}
+.stage{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.stage:last-child{border-bottom:0}
+.stage .k{width:38px;height:38px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-weight:700}.stage.on .k{background:var(--blue);color:var(--onblue)}
 .score{display:grid;grid-template-columns:90px 1fr 84px;gap:14px;align-items:center;margin:12px 0}
-.score .track{height:22px;background:var(--card2);border-radius:4px;position:relative}.score .track i{display:block;height:100%;border-radius:4px;background:var(--okbg)}.score .track.lo i{background:var(--badbg)}
-.score .track u{position:absolute;left:31.67%;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}.score b{font-size:20px;font-variant-numeric:tabular-nums}
+.score .track{height:16px;background:var(--card2);border-radius:8px;position:relative}.score .track i{display:block;height:100%;border-radius:8px;background:var(--okbg)}.score .track.lo i{background:var(--badbg)}
+.score .track u{position:absolute;left:31.67%;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}.score b{font-size:19px;font-variant-numeric:tabular-nums}
 .form{display:grid;grid-template-columns:150px minmax(0,340px);gap:12px;align-items:center}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:42px;width:100%}
-.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:8px;z-index:9;width:max-content;max-width:90vw}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:42px;width:100%}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:12px;z-index:9;width:max-content;max-width:90vw}
+@media(max-width:1000px){nav .brand span{display:none}nav .brand{margin-right:8px}}
 /* 手機：選單在底部，主要按鈕黏在下緣 */
 @media(max-width:820px){
-#app{display:block}nav{position:fixed;inset:auto 0 0 0;top:auto;height:auto;z-index:5;background:var(--card);color:var(--sub);flex-direction:row;gap:0;padding:4px 4px max(4px,env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line)}
-nav .brand{display:none}nav a,nav a.method{flex:1;flex-direction:column;gap:2px;padding:5px 0 4px;font-size:12px;margin:0;color:var(--sub);border-radius:0}nav a.on{background:none;color:var(--blueink)}nav a:hover{background:none}nav svg{width:58px;height:30px;padding:3px 17px;border-radius:15px}nav a.on svg{background:var(--now)}nav a b{position:absolute;top:0;left:calc(50% + 10px);margin:0}
+nav{position:fixed;inset:auto 0 0 0;gap:0;padding:4px 4px max(4px,env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line)}
+nav .brand{display:none}nav a{flex:1;flex-direction:column;gap:2px;padding:5px 0 4px;font-size:12px;border-radius:0}nav a.on{background:none}nav a:hover{background:none}nav svg{width:58px;height:30px;padding:3px 17px;border-radius:15px}nav a.on svg{background:var(--now)}nav a b{position:absolute;top:0;left:calc(50% + 10px)}
 main{padding:18px 16px 110px}.focus main{padding:8px 14px 16px}
-.sign{padding:16px;border-radius:14px}.tg .sign,.sign.first{margin:-18px -16px 20px;border-radius:0 0 20px 20px;padding:18px 16px 18px}
-.plate{padding:16px 18px 8px}.plate h1{font-size:27px;line-height:1.8;margin-top:6px}.plate .ph+h1.mincho{margin-top:18px}.plate h1.kh{font-size:38px}.plate h1:not(:lang(ja)){font-size:27px}.ph .k{font-size:17px}.plate .zh{font-size:16px}.band{margin:12px -18px 0;height:14px}.band:last-child{margin-bottom:-8px}.band::after{width:14px;height:14px}.go{font-size:20px;padding:12px 18px}
-.first h1{font-size:28px}.first>p{font-size:15px}.stations{gap:8px;margin:16px 0 14px}.stations::before{left:33px}.stations button{padding:9px 12px;gap:12px;min-height:66px}.stations b[lang]{font-size:17px}.stations small{font-size:14px}.tst{width:100%}.setup{grid-template-columns:1fr}.setup h2{margin-top:16px}.mins{display:grid;grid-template-columns:repeat(5,1fr)}.mins button{padding:5px 0}
-.pgrid{grid-template-columns:1fr 1fr}.pgrid a{grid-template-columns:26px 1fr;gap:6px;font-size:16px;padding:6px 8px}.facts{gap:4px 22px}.facts b{font-size:23px}.sent{font-size:23px}.face{padding:18px 16px;min-height:60vh;min-height:calc(100dvh - 122px)}.kbig{font-size:104px}
-.klearn{grid-template-columns:auto 1fr;gap:14px;align-items:start}.klearn>div:first-child{display:contents}.klearn .tracebox{order:-1}.klearn .note{grid-column:1/-1;margin:0}.klearn .kback{grid-template-columns:1fr;gap:4px}.klearn .kbig{font-size:64px}.klearn .kback p{margin:4px 0}.klearn .trace{width:min(53vw,210px);height:min(53vw,210px)}.klearn .tracebox .row{margin-top:8px;gap:8px;flex-wrap:nowrap}.klearn .tracebox .row button{padding:8px 10px}.acts.lr{flex-wrap:nowrap}.acts.lr .big{width:auto;flex:1;padding-left:8px;padding-right:8px}.kback{gap:18px}.map{grid-template-columns:repeat(9,1fr)}.map a{height:38px}
+.card{padding:18px}.list{padding:2px 14px}details.fold{padding:0 16px}
+.hero{padding:20px 18px;gap:22px}.hero h1{font-size:25px;margin-top:12px}.hero h1.mincho{font-size:25px;line-height:1.85;margin-top:18px}.hero h1.kh{font-size:34px;letter-spacing:-.12em;white-space:nowrap}.ph .k{font-size:16px}.hero .zh{font-size:16px}.go{display:flex;width:100%;font-size:18px;margin-top:16px}
+.wall{gap:5px}.wall li{padding:10px 3px;border-radius:13px;font-size:13px}.wall .ring{width:42px;height:42px;border-radius:12px}.wall .d{font-size:12px}
+.start button{padding:9px 12px;gap:12px;min-height:62px}.start b[lang]{font-size:16px}.start small{font-size:14px}
+.pgrid{grid-template-columns:1fr 1fr}.pgrid a{grid-template-columns:28px 1fr;gap:6px;font-size:15px;padding:6px 8px 6px 4px}.facts b{font-size:23px}.sent{font-size:23px}.face{padding:18px 16px;min-height:60vh;min-height:calc(100dvh - 122px)}.kbig{font-size:104px}
+.klearn{grid-template-columns:auto 1fr;gap:14px;align-items:start}.klearn>div:first-child{display:contents}.klearn .tracebox{order:-1}.klearn .note{grid-column:1/-1;margin:0}.klearn .kback{grid-template-columns:1fr;gap:4px}.klearn .kbig{font-size:64px}.klearn .kback p{margin:4px 0}.klearn .trace{width:min(53vw,210px);height:min(53vw,210px)}.klearn .tracebox .row{margin-top:8px;gap:8px;flex-wrap:nowrap}.klearn .tracebox .row button{padding:8px 10px}.acts.lr{flex-wrap:nowrap}.acts.lr .big{width:auto;flex:1;padding-left:8px;padding-right:8px}.kback{gap:18px}.map{grid-template-columns:repeat(9,1fr);gap:5px}.map a{height:38px;border-radius:9px}
 .acts,.row.end{position:sticky;bottom:0;background:var(--card);padding:12px 0;z-index:2}.row.end{background:var(--bg)}.acts>.big,.row.end>.big{flex:1 1 100%}kbd{display:none}
 details.item summary,details.item.g summary{grid-template-columns:1fr auto;gap:2px 12px}details.item summary .m{grid-column:1/-1}
-.form{grid-template-columns:1fr;gap:4px}.wordbig{font-size:42px}.score,.prog{grid-template-columns:74px 1fr 80px}.opts.four{grid-template-columns:1fr 1fr}.badrow{gap:10px}
-a.lrow:has(>.sub:first-child){grid-template-columns:1fr auto}.lrow>.sub:first-child{grid-column:1/-1}}
-@media(max-width:820px){body:not(.focus) .row.end{position:static}
-#kbox{right:12px;bottom:calc(74px + env(safe-area-inset-bottom));grid-template-columns:120px 1fr;padding:12px}#kbox .skb{width:120px;height:120px}nav a.method{display:none}.kana button{scroll-margin-bottom:330px}.kwg{grid-template-columns:repeat(3,1fr);gap:8px}.chips.mins{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mins button,.chips.mins button{white-space:nowrap;padding-left:0;padding-right:0;font-size:14px}.when td,.when th{padding-left:6px;padding-right:4px;font-size:15px}.toast{bottom:auto;top:12px}.opts.dn button:not(.right):not(.wrong){display:none}.opts.dn{margin:10px 0}
-.tiles{grid-template-columns:1fr;gap:8px}.tile{padding:12px 14px;border-radius:10px}.tile.hot{padding:11px 13px}.tile>b{font-size:17px;line-height:1.4}.tile .sub{font-size:14px}.tile{padding-left:68px!important;min-height:66px}.tile>i{left:12px;top:11px;width:44px;height:44px;font-size:22px}
-.fi{max-width:none}.chips{gap:6px}.chips button{padding:5px 13px}.tools{flex-wrap:nowrap}.tools select{flex:1 1 0}.tools button{white-space:nowrap;padding:8px 11px}
+.form{grid-template-columns:1fr;gap:4px}.wordbig{font-size:42px}.score,.prog{grid-template-columns:74px 1fr 84px;gap:10px}.opts.four{grid-template-columns:1fr 1fr}.badrow{gap:10px}
+a.lrow:has(>.sub:first-child){grid-template-columns:1fr auto;gap:0 12px}.lrow>.sub:first-child{grid-column:1/-1}
+body:not(.focus) .row.end{position:static}.seg{max-width:none}main>.tw{padding:6px 14px}
+#kbox{right:12px;bottom:calc(74px + env(safe-area-inset-bottom));grid-template-columns:120px 1fr;padding:12px}#kbox .skb{width:120px;height:120px}nav a.method{display:none}.kana button{scroll-margin-bottom:330px}.kwg{grid-template-columns:repeat(3,1fr);gap:8px}.chips.mins{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.chips.mins button{white-space:nowrap;padding-left:0;padding-right:0;font-size:14px}.when td,.when th{padding-left:6px;padding-right:4px;font-size:15px}.toast{bottom:auto;top:12px}.opts.dn button:not(.right):not(.wrong){display:none}.opts.dn{margin:10px 0}
+.tiles{grid-template-columns:1fr;gap:9px}.tile{padding:13px 14px 12px 74px;border-radius:15px;min-height:70px}.tile>b{font-size:17px;line-height:1.4}.tile .sub{font-size:14px}.tile>i{left:14px;top:13px;width:46px;height:46px;font-size:21px}
+.fi{max-width:none}.chips{gap:6px}.chips button{padding:5px 13px}.tools{flex-wrap:nowrap}.tools select{flex:1 1 0}.tools button{white-space:nowrap;padding:8px 11px}.tabs a{padding:6px 15px}
 details.item.mk summary{grid-template-columns:1fr auto}details.item.mk summary>span:nth-child(2){grid-row:2;grid-column:1/-1}
 .chips.four{display:grid;grid-template-columns:auto auto auto auto}.chips.four button{padding:5px 4px;font-size:15px;white-space:nowrap}
 .vt td:first-child,.vt mark{white-space:nowrap}.vt tr{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);padding:8px 0}.vt td{border:0;padding:2px 0}.vt td:nth-child(3){grid-column:2}
-.tg aside{margin-top:10px}h2{margin-top:30px}}
+h2{margin-top:26px}}
 @media(max-width:400px){.opts.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:min(440px,92vw)}dialog::backdrop{background:#0009}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}button,a{transition:background-color .15s,border-color .15s}}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;padding:24px;max-width:min(440px,92vw);box-shadow:0 20px 60px #0004}dialog::backdrop{background:#0008}
 </style>
 </head>
 <body>
@@ -6809,10 +6827,11 @@ function kanaQ(k,mode){
   return mode?{id:'kh:'+k.c,type:'五十音',ask:'聽到的是哪一個？',q:canHear()?'':k.ro,zhq:true,say:[['F',k.c]],o:[k.c,...w.map(x=>x.c)],big:true,e,nomis:true}:{id:'kr:'+k.c,type:'五十音',ask:'這個怎麼唸？',q:k.c,o:[k.ro,...w.map(x=>x.ro)],bigq:true,e:e+(tipOf(k.c)?'<br>'+tipOf(k.c):''),nomis:true};
 }
 
+const idLv=o=>o.t==='k'?'K0':o.t==='g'?(o.x.lv==='基礎'?'N4':o.x.lv):o.t==='v'?(o.x.cat==='我的單字'?'':'N1'):o.x.les?lesLv(o.x.les):PACKS[o.x.pk-1].lv;
 function vSession(){
   if(!SES)return go('#today');
   if(SES.i>=SES.q.length)return sesEnd();
-  const it=SES.q[SES.i],o=IDX[it.id],x=o.x,c=S.cards[it.id];let h='';
+  const it=SES.q[SES.i],o=IDX[it.id],x=o.x,c=S.cards[it.id];let h='';setLv(idLv(o));
   const head=flowDots()+headH(SES.title,SES.i,SES.q.length,'sesQuit');
   if(it.k==='learn'){
     const isK=o.t==='k';
@@ -6891,7 +6910,7 @@ let tick=null;
 function seeRes(){const a=$('.res'),b=$('.acts');if(!a||!b)return;const d=a.getBoundingClientRect().bottom-b.getBoundingClientRect().top;if(d>0)scrollBy(0,d+6)}
 function vQuiz(){
   if(!QZ)return go('#today');
-  const z=QZ,it=z.items[z.i],done=it.pick!=null,show=z.mode==='practice'&&done;
+  const z=QZ,it=z.items[z.i],done=it.pick!=null,show=z.mode==='practice'&&done;setLv(it.type==='五十音'?'K0':(/N[1-5]/.exec(z.title+' '+it.type)||[''])[0]);
   const passage=it.read?READING.find(r=>r.id===it.read):null;
   let pre='';
   if(passage)pre=`<div class="card" style="margin-bottom:18px"><h3 lang="ja">${passage.title}</h3>${passage.table?tableH(passage.table):''}<div class="passage mincho" lang="ja">${passage.p.map(p=>`<p>${ruby(p[0],false)}</p>`).join('')}</div></div>`;
@@ -7101,19 +7120,20 @@ function packEnd(n,z){
   <div class="row end">${ok?(nx?`<button class="pri big next" data-go="#pack/${nx}">下一包：${PACKS[nx-1].title}　<kbd>空白鍵</kbd></button>`:''):`<button class="pri big next" data-act="pack" data-arg="${n}">學這一包　<kbd>空白鍵</kbd></button>`}<button data-go="#packs">回到主題單字</button></div>`;nav();
 }
 const courseTabs=on=>`<div class="tabs"><a href="#course" class="${on==='c'?'on':''}">課程 ${LESSONS.length} 課</a><a href="#packs" class="${on==='p'?'on':''}">主題單字 ${PACKS.length} 包</a></div>`;
+let PLV='';A.plv=v=>{PLV=v;const y=scrollY;vPacks();scrollTo(0,y)};
 function vPacks(){
   const d=PACKS.filter(p=>S.pk[p.n]).length,nx=nextPack(),cell=p=>`<a href="#pack/${p.n}" class="${S.pk[p.n]?'fin':p.n===nx?'now':''}"><i>${S.pk[p.n]?'✓':p.n}</i><span>${p.title}</span></a>`,rg=l=>`第 ${l[0].n}–${l[l.length-1].n} 包`,
-    cut=l=>{const k=l.length<=60?1:Math.ceil(l.length/40),z=Math.ceil(l.length/k);return Array.from({length:k},(_,i)=>l.slice(i*z,(i+1)*z))},cur=nx||PACKS.length;
-  $('main').innerHTML=courseTabs('p')+`<p class="lead">同一個主題的 12 個字一起記。「今天」會自動排進來，不用自己挑。點級數可以展開。</p>
+    cut=l=>{const k=l.length<=60?1:Math.ceil(l.length/40),z=Math.ceil(l.length/k);return Array.from({length:k},(_,i)=>l.slice(i*z,(i+1)*z))},cur=nx||PACKS.length;if(!PLV)PLV=PACKS[cur-1].lv;
+  $('main').innerHTML=courseTabs('p')+`<p class="lead">同一個主題的 12 個字一起記。「今天」會自動排進來，不用自己挑。完成 ${d}／${PACKS.length} 包，學過 ${known()} 個字。</p>
   ${nx?packSign(nx,goB('學這一包',`12 個字，約 ${PKM} 分鐘`,`data-act="pack" data-arg="${nx}"`)):'<div class="goal"><p><b class="ok">✓ 主題單字全部學完了</b></p></div>'}
-  <div class="facts"><div><b>${d}<i>／${PACKS.length}</i></b>包完成</div><div><b>${known()}<i>／${basicW().length}</i></b>個字學過（含課程單字）</div></div>
-  ${[['N5','初級前半（N5）'],['N4','初級後半（N4）'],['N3','中級（N3）'],['N2','中高級（N2）'],['N1','高級（N1）']].flatMap(([lv,name])=>{const g=cut(lvP(lv));return g.map((l,i)=>[g.length>1?name+' '+'一二三四'[i]:name,l])}).map(([name,l])=>{const k=l.filter(p=>S.pk[p.n]).length;return `<details class="fold pk" ${l.some(p=>p.n===cur)?'open':''}><summary>${name}　<span class="sub small">${rg(l)}　<span style="white-space:nowrap">${k}／${l.length}</span></span></summary><div class="pgrid">${l.map(cell).join('')}</div></details>`}).join('')}`;
+  ${segH('plv',PLV)}
+  ${cut(lvP(PLV)).map((l,i)=>{const k=l.filter(p=>S.pk[p.n]).length;return `<details class="fold ${PLV}" ${l.some(p=>p.n===cur)||PLV!==PACKS[cur-1].lv&&!i?'open':''}><summary>${rg(l)}　<span class="sub small">完成 ${k}／${l.length}</span></summary><div class="pgrid">${l.map(cell).join('')}</div></details>`}).join('')}`;
 }
 function vPack(n){
   n=Math.min(PACKS.length,Math.max(1,+n||1));const p=PACKS[n-1],fin=!!S.pk[n];
   $('main').innerHTML=crumb('packs','主題單字')+packSign(n,goB(fin?'再學一次':'學這一包',fin?'這一包已經完成':`12 個字，約 ${PKM} 分鐘`,`data-act="pack" data-arg="${n}"`))+`
-  <p><button data-act="packq" data-arg="${n}">${fin?'考 10 題':'這包我會了，直接考 10 題'}</button>　<span class="sub">${fin?'':'答對八成就算完成，單字會排進複習抽考。'}</span></p>
-  <h2>12 個字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">遮住後點一下就會顯示</span></div>${p.words.map(w=>wRow(IDX['b:'+w.w])).join('')}
+  <p style="margin-top:16px"><button data-act="packq" data-arg="${n}">${fin?'考 10 題':'這包我會了，直接考 10 題'}</button>　<span class="sub">${fin?'':'答對八成就算完成，單字會排進複習抽考。'}</span></p>
+  <h2>12 個字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">遮住後點一下就會顯示</span></div><div class="list">${p.words.map(w=>wRow(IDX['b:'+w.w])).join('')}</div>
   <div class="row end">${n>1?`<button data-go="#pack/${n-1}">‹ 上一包</button>`:''}${n<PACKS.length?`<button data-go="#pack/${n+1}">下一包 ›</button>`:''}</div>`;
 }
 Object.assign(A,{pack(n){FLOW=null;runPack(+n)},packq(n){FLOW=null;n=+n;startQuiz({title:PACKS[n-1].title,items:packQuiz(n),back:'#pack/'+n,onEnd:z=>packEnd(n,z)})}});
@@ -7253,42 +7273,44 @@ function paceTxt(){
     along=m>=60?Math.max(0,Math.min(n,LESSONS.length-5)/per)*Math.max(1,m/60|0):0,d2=d1+Math.ceil(Math.max(0,p-along)/Math.min(3,Math.max(1,m/30|0)));
   return `照每天 ${m} 分鐘的速度，大約 ${n?md(addDays(today(),d1))+'讀完 '+LESSONS.length+' 課':''}${n&&p?'，':''}${p?md(addDays(today(),d2))+'學完基礎 '+baseW().length+' 字':''}。這是讀完第一遍的日子，之後還要複習和做題。`}
 
-/* 站牌：現在這一站是大字，左右是前後站 */
-const ring=(a,b,c='')=>`<span class="ring ${c}" aria-hidden="true">${b?`<small>${a}</small><b>${b}</b>`:`<b class="k1" lang="ja">${a}</b>`}</span>`;
-const signH=o=>`<section class="sign ${o.done?'done':''}"><div class="plate"><div class="ph">${o.ring}<div><p class="k">${o.k}</p>${o.gl?`<p class="gl">${o.gl}</p>`:''}</div></div>${o.body}<div class="band"></div>${o.prev||o.next?`<div class="ends"><span>${o.prev?`‹ ${o.prev}`:''}</span><span>${o.next?`${o.next} ›`:''}</span></div>`:''}</div>${o.btn}</section>`;
-const lvRing=lv=>ring('N',lv[1],'now');
-const lesSign=(n,gl,btn)=>{const l=LESSONS[n-1],p=LESSONS[n-2],x=LESSONS[n];return signH({ring:lvRing(n<=20?'N5':'N4'),k:`第 ${n} 課　${l.title}`,gl,body:`<h1 class="mincho" lang="ja">${ruby(l.goal[0])}</h1><p class="zh">${l.goal[1]}<button class="mini" data-act="goal" data-arg="${n}">聽</button></p>`,prev:p&&p.title,next:x&&x.title,btn})};
-const packSign=(n,btn)=>{const p=PACKS[n-1],a=PACKS[n-2],x=PACKS[n];return signH({ring:lvRing(p.lv),k:`主題單字 第 ${n} 包`,body:`<h1>${p.title}</h1><p lang="ja" class="pkw">${p.words.slice(0,6).map(w=>'<span>'+w.w+'</span>').join('')}…</p>`,prev:a&&a.title,next:x&&x.title,btn})};
+/* 級數標籤、分段按鈕、最上面那張「現在要做的事」 */
+const ring=(a,b,c='')=>`<span class="ring ${c||(b?'N'+b:'K0')}" aria-hidden="true">${b?`<small>${a}</small><b>${b}</b>`:`<b class="k1" lang="ja">${a}</b>`}</span>`;
+const LV5=['N5','N4','N3','N2','N1'],setLv=c=>{$('main').className=c||''};
+const segH=(act,cur)=>`<div class="seg" role="group" aria-label="選級數">${LV5.map(v=>`<button data-act="${act}" data-arg="${v}" class="${v} ${v===cur?'on':''}" aria-pressed="${v===cur}">${v}</button>`).join('')}</div>`;
+const signH=o=>`<section class="card hero ${o.lv||''} ${o.side?'two':''}"><div><div class="ph">${o.ring}<div><p class="k">${o.k}</p>${o.gl?`<p class="gl">${o.gl}</p>`:''}</div></div>${o.body}${o.btn}</div>${o.side||''}</section>`;
+const lvRing=lv=>ring('N',lv[1]),lesLv=n=>n<=20?'N5':'N4';
+const lesSign=(n,gl,btn,side)=>{const l=LESSONS[n-1];return signH({lv:lesLv(n),ring:lvRing(lesLv(n)),k:`第 ${n} 課　${l.title}`,gl,body:`<h1 class="mincho" lang="ja">${ruby(l.goal[0])}</h1><p class="zh">${l.goal[1]}<button class="mini" data-act="goal" data-arg="${n}">聽</button></p>`,btn,side})};
+const packSign=(n,btn,side)=>{const p=PACKS[n-1];return signH({lv:p.lv,ring:lvRing(p.lv),k:`主題單字 第 ${n} 包`,body:`<h1>${p.title}</h1><p lang="ja" class="pkw">${p.words.slice(0,6).map(w=>'<span>'+w.w+'</span>').join('')}…</p>`,btn,side})};
 const goB=(t,s,at)=>`<button class="go next" ${at}><span>${t}<small>${s}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg></button>`;
 
-/* 路線圖：每一級的單字加文法，學過幾成；LV 是目前新內容落在哪一級 */
+/* 五級進度：每一級的單字加文法，學過幾成；LV 是目前新內容落在哪一級 */
 const ROAD=[['N5',o=>o.t==='b'&&(o.x.les?o.x.les<=20:PACKS[o.x.pk-1].lv==='N5')],['N4',o=>o.t==='b'?(o.x.les?o.x.les>20:PACKS[o.x.pk-1].lv==='N4'):o.t==='g'&&o.x.lv==='基礎'],
   ['N3',o=>o.t==='b'?!!o.x.pk&&PACKS[o.x.pk-1].lv==='N3':o.t==='g'&&o.x.lv==='N3'],['N2',o=>o.t==='b'?!!o.x.pk&&PACKS[o.x.pk-1].lv==='N2':o.t==='g'&&o.x.lv==='N2'],['N1',o=>o.t==='v'?o.x.cat!=='我的單字':o.t==='b'?!!o.x.pk&&PACKS[o.x.pk-1].lv==='N1':o.t==='g'&&o.x.lv==='N1']];
 const nowLv=()=>{const st=stage(),n=nextLes(),p=nextPack();return st>2?'N1':st===2?(p?PACKS[p-1].lv:'N1'):n?(n<=20?'N5':'N4'):p?PACKS[p-1].lv:'N3'};
-function roadH(){
-  const now=nowLv(),l=level(),from=l===4?4:l===3?3:l&&l<=2?1:5,ll=ROAD.map(([n,f])=>{const a=ids(f),d=a.filter(i=>S.cards[i]).length;return {n,all:a.length,d,skip:+n[1]>from,p:Math.floor(d/a.length*100)}}),c=ll.find(x=>x.n===now);
-  return `<section class="road"><h2>到 N1 的路線</h2><ol>${ll.map(x=>{const f=x.skip||x.d===x.all;return `<li class="${x.n===now?'now':f?'fin':''}" aria-label="${x.n} ${x.skip?'已會':x.p+'%'}"><i style="--p:${x.skip?100:x.p}%"></i>${ring('N',x.n[1],x.n===now?'now':f?'fin':'')}<span class="pc">${x.skip?'已會':f?'✓':x.p+'%'}</span>${x.n==='N'+goalLv()?'<span class="fl">目標</span>':''}</li>`}).join('')}</ol><p class="sub small">現在學 ${now}，單字和文法學過 ${c.d}／${c.all} 項。</p></section>`}
+function wallH(){
+  const now=nowLv(),l=level(),from=l===4?4:l===3?3:l&&l<=2?1:5,ll=ROAD.map(([n,f])=>{const a=ids(f),d=a.filter(i=>S.cards[i]).length;return {n,all:a.length,d,skip:+n[1]>from,p:Math.floor(d/a.length*100)}});
+  return `<ol class="wall" aria-label="五個級數的進度">${ll.map(x=>`<li class="${x.n} ${x.n===now?'now':''}" aria-label="${x.n} ${x.skip?'已會':x.p+'%'}">${ring('N',x.n[1])}<span class="pb"><i style="width:${x.skip?100:x.p}%"></i></span><b class="pc">${x.skip?'已會':x.p+'%'}</b><span class="d">${x.skip?x.all+' 項':x.d+'／'+x.all}${x.n===now?'<br>正在學':''}</span>${x.n==='N'+goalLv()?'<span class="tag">目標</span>':''}</li>`).join('')}</ol>`}
 
 function vToday(){
   if(level()===null){const nn=GRAMMAR.length,w=basicW().length+VOCAB.length;
-    $('main').innerHTML=`<section class="sign first"><h1>從哪一句開始看不懂？<br>就從那一站上車</h1><p>唸得出來、也知道意思，才算看懂。選錯了隨時能改。</p>
-    <ol class="stations">${[['0',ring('あ','','now'),'あ　い　う　え　お','從五十音開始'],['5',ring('N','5','now'),'わたしは　がくせいです。','從第 1 課開始，先學打招呼'],['4',ring('N','4','now'),'漢字が読めるようになりました。','從第 21 課開始'],['3',ring('N','3','now'),'日本に来たばかりで、道がよく分からない。','從 N3 單字和句型開始'],['2',ring('N','1','now'),'救助隊は強風をものともせず、現場に向かった。','有 N2 程度，直接練 N1']].map(x=>`<li><button data-act="begin" data-arg="${x[0]}">${x[1]}<span><b lang="ja">${x[2]}</b><small>${x[3]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('')}</ol>
-    <button class="tst" data-act="place">不確定？測一下（最多 30 題）</button></section>
-    <div class="setup"><div><h2>每天能讀多久</h2><div class="chips mins">${Object.keys(LOAD).map(m=>`<button data-act="setmin" data-arg="${m}" class="${+m===S.set.min?'on':''}" aria-pressed="${+m===S.set.min}">${m} 分</button>`).join('')}</div></div><div><h2><label for="f-exam">目標考試</label></h2>${examSel()}</div></div>
-    <p class="sub">上車之後，系統每天會排好要做的事：複習、單字、文法、聽和讀。目前有 ${w} 個單字、${nn} 條文法、${READING.length} 篇讀解、${LISTENING.length+LESSONS.length} 段對話和聽解。</p>`;return}
+    $('main').innerHTML=`<section class="card hero two"><div><h1 style="margin-top:0">你看得懂到哪一句？</h1><p class="lead">唸得出來、也知道意思，才算看懂。選錯了隨時能改。</p>
+    <div class="setup"><h2>每天能讀多久</h2><div class="chips mins">${Object.keys(LOAD).map(m=>`<button data-act="setmin" data-arg="${m}" class="${+m===S.set.min?'on':''}" aria-pressed="${+m===S.set.min}">${m} 分</button>`).join('')}</div><h2><label for="f-exam">目標考試</label></h2>${examSel()}</div></div>
+    <div><ol class="start">${[['0',ring('あ',''),'あ　い　う　え　お','從五十音開始','K0'],['5',ring('N','5'),'わたしは　がくせいです。','從第 1 課開始，先學打招呼','N5'],['4',ring('N','4'),'漢字が読めるようになりました。','從第 21 課開始','N4'],['3',ring('N','3'),'日本に来たばかりで、道がよく分からない。','從 N3 單字和句型開始','N3'],['2',ring('N','1'),'救助隊は強風をものともせず、現場に向かった。','有 N2 程度，直接練 N1','N1']].map(x=>`<li><button class="${x[4]}" data-act="begin" data-arg="${x[0]}">${x[1]}<span><b lang="ja">${x[2]}</b><small>${x[3]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('')}</ol>
+    <p style="margin:14px 0 0"><button data-act="place">不確定？測一下（最多 30 題）</button></p></div></section>
+    <p class="sub" style="margin-top:20px">選好之後，每天會排好要做的事：複習、單字、文法、聽和讀。目前有 ${w} 個單字、${nn} 條文法、${READING.length} 篇讀解、${LISTENING.length+LESSONS.length} 段對話和聽解。</p>`;return}
   const l=steps(),nx=l.find(s=>!s.fin),i=l.indexOf(nx),min=l.filter(s=>!s.fin).reduce((a,s)=>a+s.m,0),st=stage(),lk=(l.find(s=>/^L/.test(s.k)&&!s.fin)||l.find(s=>/^L/.test(s.k))),ln=lk?+lk.k.split(':')[1]:null,les=ln?LESSONS[ln-1]:null,ku=l.find(s=>s.k[0]==='K'&&!s.fin),pk=l.find(s=>s.k[0]==='P'&&!s.fin),began=l.some(s=>s.fin);
   const btn=nx?goB(`${began?'接著做':'開始'}：${nx.t}`,`今天還剩約 ${min} 分鐘`,`data-act="step" data-arg="${nx.k}"`):goB('再多學一點','今天的份已經做完了','data-act="more"');
-  const kn=ku?+ku.k.slice(2):0,hero=!nx?signH({done:true,ring:ring('✓','','fin'),k:'今天完成',body:`<h1>讀了 ${Math.max(1,Math.round(lg().sec/60))} 分鐘，明天見</h1><p class="zh">${lg().nv?`新學 ${lg().nv} 個單字`:''}${lg().ng?`、${lg().ng} 條文法`:''}${lg().rev?`${lg().nv||lg().ng?'，':''}複習 ${lg().rev} 張`:''}</p>`,btn})
-    :les&&!ku?lesSign(ln,'今天學完，你會說',btn)
-    :ku?signH({ring:ring('あ','','now'),k:`五十音　完成 ${Object.keys(S.ku).length}／${KU.length} 個單元`,body:`<h1 lang="ja" class="kh">${(KU[kn].k||[{c:'コーヒー'}]).slice(0,5).map(k=>k.c).join('　')}</h1><p class="zh">${KU[kn].t}</p>`,prev:KU[kn-1]&&KU[kn-1].t,next:KU[kn+1]&&KU[kn+1].t,btn})
-    :pk?packSign(+pk.k.slice(2),btn)
-    :signH({ring:lvRing(nowLv()),k:STAGES[st][0],body:`<h1>距離考試 ${daysLeft()} 天</h1><p class="zh">${STAGES[st][1]}</p>`,btn});
+  const side=wallH(),kn=ku?+ku.k.slice(2):0,hero=!nx?signH({side,ring:ring('✓','','fin'),k:'今天完成',body:`<h1>讀了 ${Math.max(1,Math.round(lg().sec/60))} 分鐘，明天見</h1><p class="zh">${lg().nv?`新學 ${lg().nv} 個單字`:''}${lg().ng?`、${lg().ng} 條文法`:''}${lg().rev?`${lg().nv||lg().ng?'，':''}複習 ${lg().rev} 張`:''}</p>`,btn})
+    :les&&!ku?lesSign(ln,'今天學完，你會說',btn,side)
+    :ku?signH({side,lv:'K0',ring:ring('あ',''),k:`五十音　完成 ${Object.keys(S.ku).length}／${KU.length} 個單元`,body:`<h1 lang="ja" class="kh">${(KU[kn].k||[{c:'コーヒー'}]).slice(0,5).map(k=>k.c).join('　')}</h1><p class="zh">${KU[kn].t}</p>`,btn})
+    :pk?packSign(+pk.k.slice(2),btn,side)
+    :signH({side,lv:nowLv(),ring:lvRing(nowLv()),k:STAGES[st][0],body:`<h1>距離考試 ${daysLeft()} 天</h1><p class="zh">${STAGES[st][1]}</p>`,btn});
   const q5=quick5();
   const done=l.filter(s=>s.fin).length;
-  $('main').innerHTML=`<div class="tg"><div>${hero}<div class="quick">${q5.length?`<button data-act="q5">只有 5 分鐘：快速複習 ${q5.length} 張</button>`:''}${miniH()}</div>
-  <h2 class="hd">今天的順序<span class="sub">完成 ${done}／${l.length}</span></h2><ol class="steps">${l.map((s,j)=>`<li class="${s.fin?'fin':j===i?'now':''}"><button data-act="step" data-arg="${s.k}" ${s.fin&&['rev','mis'].includes(s.k)?'disabled':''}><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'完成':s.m+' 分'}</span></button></li>`).join('')}</ol>
-  <p class="sub" style="margin-top:14px">做完一步會直接接下一步，中途停下來也會記住。</p>${st>1?left_():''}</div>
-  <aside>${roadH()}<div class="facts"><div><b>${daysLeft()}</b>天後考 N${goalLv()}</div><div><b>${streak()}</b>天沒中斷</div><div><b>${known()}</b>個單字學過</div>${st<=1?`<div><b>${LESSONS.filter(x=>lesDone(x.n)).length}<i>／${LESSONS.length}</i></b>課完成</div>`:''}</div>
+  $('main').innerHTML=`<div class="top0"><h1>今天</h1>${q5.length?`<button data-act="q5">只有 5 分鐘：快速複習 ${q5.length} 張</button>`:''}${miniH()}</div>${hero}
+  <div class="under"><section class="card"><h2 class="hd">今天的順序<span class="sub">完成 ${done}／${l.length}</span></h2><ol class="steps">${l.map((s,j)=>`<li class="${s.fin?'fin':j===i?'now':''}"><button data-act="step" data-arg="${s.k}" ${s.fin&&['rev','mis'].includes(s.k)?'disabled':''}><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'完成':s.m+' 分'}</span></button></li>`).join('')}</ol>
+  <p class="sub" style="margin-top:14px">做完一步會直接接下一步，中途停下來也會記住。</p>${st>1?left_():''}</section>
+  <aside class="card"><div class="facts"><div><b>${daysLeft()}</b>天後考 N${goalLv()}</div><div><b>${streak()}</b>天沒中斷</div><div><b>${known()}</b>個單字學過</div>${st<=1?`<div><b>${LESSONS.filter(x=>lesDone(x.n)).length}<i>／${LESSONS.length}</i></b>課完成</div>`:''}</div>
   <p class="sub small">${paceTxt()}</p><p><a href="#progress">調整時間或目標</a>　<a href="#method">怎麼讀才會考上</a></p></aside></div>`;
 }
 const examSel=()=>`<select id="f-exam" data-chg="exam">${EXAMS.map(e=>`<option value="${e[0]}" ${S.set.exam===e[0]?'selected':''}>${e[1]}</option>`).join('')}${EXAMS.some(e=>e[0]===S.set.exam)?'':`<option value="${S.set.exam}" selected>${S.set.exam}</option>`}</select>`;
@@ -7303,19 +7325,19 @@ function vCourse(){
   const cell=(h,s,t,lab)=>`<a href="${h}" class="${s}" title="${lab}">${t}</a>`,lr=l=>`<a href="#lesson/${l.n}" class="lrow ${lesState(l.n)}"><span class="no">${l.n}</span><span><b>${l.title}</b><span class="sub" lang="ja">${plain(l.goal[0])}</span></span><span class="state">${stTxt[lesState(l.n)]}</span></a>`;
   const d=LESSONS.filter(l=>lesDone(l.n)).length,kl=KU.map((u,i)=>`<a href="#kunit/${i}" class="lrow ${kuState(i)}"><span class="no" lang="ja">${u.k?u.k[0].c:'ー'}</span><b>${u.t}</b><span class="state">${stTxt[kuState(i)]}</span></a>`).join(''),kd=KU.filter((_,i)=>S.ku[i]).length,kfirst=needKana()&&kd<KU.length;
   $('main').innerHTML=courseTabs('c')+`<p class="lead">從打招呼到敬語。每課 12 個單字、兩條以上的文法、一段對話，最後小考。</p>
-  <div class="map" aria-label="課程進度">${LESSONS.map(l=>cell('#lesson/'+l.n,lesState(l.n),l.n,l.title)).join('')}</div><p class="sub">完成 ${d}／${LESSONS.length} 課。${paceTxt()}</p>
-  ${kfirst?`<h2>五十音</h2>${kl}`:''}
-  ${[[0,20,'初級前半（N5）'],[20,36,'初級後半（N4）']].map(([a,b,name])=>{const l=LESSONS.slice(a,b),c=(nextLes()||36)-1;return `<details class="fold pk" ${c>=a&&c<b?'open':''}><summary>${name}　<span class="sub small">第 ${a+1}–${b} 課，完成 ${l.filter(x=>lesDone(x.n)).length}／${l.length}</span></summary>${l.map(lr).join('')}</details>`}).join('')}
-  ${kfirst?'':`<details class="fold"><summary>五十音　${kd?`完成 ${kd}／${KU.length} 個單元`:'需要補的話從這裡進去'}</summary>${kl}</details>`}
+  <div class="card" style="margin-bottom:16px"><div class="map" aria-label="課程進度">${LESSONS.map(l=>cell('#lesson/'+l.n,lesLv(l.n)+' '+lesState(l.n),l.n,l.title)).join('')}</div><p class="sub" style="margin:0">完成 ${d}／${LESSONS.length} 課。${paceTxt()}</p></div>
+  ${kfirst?`<h2>五十音</h2><div class="list K0">${kl}</div>`:''}
+  ${[[0,20,'初級前半（N5）'],[20,36,'初級後半（N4）']].map(([a,b,name])=>{const l=LESSONS.slice(a,b),c=(nextLes()||36)-1;return `<details class="fold ${lesLv(b)}" ${c>=a&&c<b?'open':''}><summary>${name}　<span class="sub small">第 ${a+1}–${b} 課，完成 ${l.filter(x=>lesDone(x.n)).length}／${l.length}</span></summary><div class="g2">${l.map(lr).join('')}</div></details>`}).join('')}
+  ${kfirst?'':`<details class="fold K0"><summary>五十音　${kd?`完成 ${kd}／${KU.length} 個單元`:'需要補的話從這裡進去'}</summary>${kl}</details>`}
   <h2>讀完之後</h2><p>接著是 N3、N2 的單字 ${(lvP('N3').length+lvP('N2').length)*12} 個和句型 ${GRAMMAR.filter(g=>g.lv==='N3'||g.lv==='N2').length} 條，再來是 N1 單字 ${lvP('N1').length*12+VOCAB.length} 個和句型 ${GRAMMAR.filter(g=>g.lv==='N1').length} 條，系統會自動接上。</p>`;
 }
 function vLesson(n){
   n=Math.min(LESSONS.length,Math.max(1,+n||1));const l=LESSONS[n-1],ss=lessonSteps(n),nx=ss.find(s=>!s.fin);
   $('main').innerHTML=crumb('course','課程')+lesSign(n,'學完會說',nx?goB((ss.some(s=>s.fin)?'接著做：':'開始：')+nx.t,`這課還剩約 ${ss.filter(s=>!s.fin).reduce((a,s)=>a+s.m,0)} 分鐘`,`data-act="lstep" data-arg="${nx.k}"`):goB('再考一次小考','這一課已經完成',`data-act="lstep" data-arg="${n}:q"`))+`
-  <ol class="steps">${ss.map((s,j)=>`<li class="${s.fin?'fin':s===nx?'now':''}"><button data-act="lstep" data-arg="${s.k}"><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'再練':s.m+' 分'}</span></button></li>`).join('')}</ol>
+  <section class="card" style="margin-top:16px"><ol class="steps">${ss.map((s,j)=>`<li class="${s.fin?'fin':s===nx?'now':''}"><button data-act="lstep" data-arg="${s.k}"><span class="n">${s.fin?'✓':j+1}</span><span class="tx"><strong>${s.t}</strong><span class="sub">${s.d}</span></span><span class="t">${s.fin?'再練':s.m+' 分'}</span></button></li>`).join('')}</ol></section>
   ${!has(n,'q')?`<p style="margin-top:14px"><button data-act="lstep" data-arg="${n}:q">這課我會了，直接小考</button>　<span class="sub">過關就算完成，單字會排進複習抽考。</span></p>`:''}
-  <h2>單字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">遮住後點一下就會顯示</span></div>${l.words.map(w=>wRow(IDX['b:'+w.w])).join('')}
-  <h2>文法</h2>${l.gram.map(f=>gRow(IDX['g:基礎:'+f])).join('')}
+  <h2>單字</h2><div class="row"><button data-act="cover" data-arg="r">${cover.r?'顯示':'遮住'}讀音</button><button data-act="cover" data-arg="m">${cover.m?'顯示':'遮住'}中文</button><span class="sub">遮住後點一下就會顯示</span></div><div class="list">${l.words.map(w=>wRow(IDX['b:'+w.w])).join('')}</div>
+  <h2>文法</h2><div class="list">${l.gram.map(f=>gRow(IDX['g:基礎:'+f])).join('')}</div>
   <div class="row end">${n>1?`<button data-go="#lesson/${n-1}">‹ 第 ${n-1} 課</button>`:''}${n<LESSONS.length?`<button data-go="#lesson/${n+1}">第 ${n+1} 課 ›</button>`:''}</div>`;
 }
 
@@ -7323,12 +7345,12 @@ function vLesson(n){
 const leech=()=>Object.keys(S.cards).filter(i=>IDX[i]&&S.cards[i].laps>=2&&S.cards[i].s<21).sort((a,b)=>S.cards[b].laps-S.cards[a].laps);
 A.leech=()=>{FLOW=null;const l=leech();startCards('常忘的字',[...l.filter(i=>S.cards[i].last!==today()),...l.filter(i=>S.cards[i].last===today())].slice(0,12),false,'#practice')};
 function vPractice(){
-  const m=misDue().length,am=Object.keys(S.mis).length,GL={'#fill':'填','#verbs':'動','#nums':'数','#kana':'あ','#shadow':'声','#reading':'読','#listening':'聴','#mock':'試'},R=(h,t,d)=>`<a href="${h}" class="tile"><i lang="ja" aria-hidden="true">${GL[h]}</i><b>${t}</b><span class="sub">${d}</span></a>`,lc=leech().length;
+  const m=misDue().length,am=Object.keys(S.mis).length,GL={'#fill':['填','N3'],'#verbs':['動','N5'],'#nums':['数','N4'],'#kana':['あ','K0'],'#shadow':['声','N2'],'#reading':['読',''],'#listening':['聴','N4'],'#mock':['試','N1']},R=(h,t,d)=>`<a href="${h}" class="tile ${GL[h][1]}"><i lang="ja" aria-hidden="true">${GL[h][0]}</i><b>${t}</b><span class="sub">${d}</span></a>`,lc=leech().length;
   const fl=['#fill','填空','單字、文法、整篇文章，N5 到 N1 都有'],base=[['#verbs','動詞與形容詞變化','九種變化，規則和 10 題測驗'],['#nums','數字、時間、日期、數量','聽力最常考的，先聽再選'],['#kana','五十音表','點一下聽發音，隨時考 10 題'],['#shadow','跟讀','學過的句子抽 8 句，聽一句唸一句'],['#reading','讀解',`N5 到 N1 共 ${READING.length} 篇，附翻譯和朗讀`]],
     adv=[['#listening','聽解',`N3 到 N1 共 ${LISTENING.length} 段，N5 起有即時応答 ${QUICK.length} 題`],['#mock','模擬測驗','N5 到 N1 五種，限時做完看分數']];
   $('main').innerHTML=`<h1>練習</h1><p class="lead">今天的份做完，還有時間就來這裡。</p>
-  <h2>先補弱點</h2><div class="tiles"><a href="#mistakes" class="tile ${m?'hot':''}"><i lang="ja" aria-hidden="true">誤</i><b>錯題本</b><span class="sub">${m?`<b class="nowt">${m} 題到期</b>，`:''}${am?`共 ${am} 題，連對兩次就移出`:'答錯的題目會自動進來'}</span></a>
-  <button class="tile ${lc?'hot':''}" data-act="leech" ${lc?'':'disabled'}><i lang="ja" aria-hidden="true">忘</i><b>常忘的字</b><span class="sub">${lc?`${lc} 個忘過兩次以上，一次練 12 個`:'忘過兩次以上的會出現在這裡'}</span></button></div>
+  <h2>先補弱點</h2><div class="tiles"><a href="#mistakes" class="tile N1 ${m?'hot':''}"><i lang="ja" aria-hidden="true">誤</i><b>錯題本</b><span class="sub">${m?`<b class="nowt">${m} 題到期</b>，`:''}${am?`共 ${am} 題，連對兩次就移出`:'答錯的題目會自動進來'}</span></a>
+  <button class="tile N3 ${lc?'hot':''}" data-act="leech" ${lc?'':'disabled'}><i lang="ja" aria-hidden="true">忘</i><b>常忘的字</b><span class="sub">${lc?`${lc} 個忘過兩次以上，一次練 12 個`:'忘過兩次以上的會出現在這裡'}</span></button></div>
   ${stage()===null||stage()<=1?`<h2>現在就適合</h2><div class="tiles">${[fl,...base].map(x=>R(...x)).join('')}</div><h2>讀完課程再用</h2><div class="tiles">${adv.map(x=>R(...x)).join('')}</div>`:`<h2>填空、讀、聽</h2><div class="tiles">${[fl,base[4],...adv].map(x=>R(...x)).join('')}</div><h2>打基礎</h2><div class="tiles">${base.slice(0,4).map(x=>R(...x)).join('')}</div>`}`;
 }
 
@@ -7361,7 +7383,7 @@ function vMethod(){
   <tr><td><b>同形異義字</b></td><td class="warn">會被中文誤導</td><td>「查詢」的 N1 單字有專門一類，例如「検討」「工夫」「迷惑」</td></tr>
   <tr><td><b>聽解</b></td><td class="bad">漢字優勢完全消失</td><td>從第一天就開始聽，不要等文法讀完</td></tr></table></div>
   <h2>五個階段</h2>
-  ${STAGES.map((s,i)=>`<div class="stage ${st===i?'on':''}"><span class="k">${i+1}</span><div><h3>${s[0]}${st===i?'　<span style="color:var(--blueink)">你在這裡</span>':''}</h3><p style="margin:0 0 4px">${s[1]}</p><p style="margin:0 0 4px">過關標準：${s[2]}</p><p class="sub" style="margin:0">${s[3].join('；')}</p></div></div>`).join('')}
+  <div class="list">${STAGES.map((s,i)=>`<div class="stage ${st===i?'on':''}"><span class="k">${i+1}</span><div><h3>${s[0]}${st===i?'　<span style="color:var(--blueink)">你在這裡</span>':''}</h3><p style="margin:0 0 4px">${s[1]}</p><p style="margin:0 0 4px">過關標準：${s[2]}</p><p class="sub" style="margin:0">${s[3].join('；')}</p></div></div>`).join('')}</div>
   <h2>N1 考什麼</h2>
   <div class="tw"><table><tr><th>科目</th><th>時間</th><th>滿分</th><th>最低要</th></tr>
   <tr><td>言語知識（文字・語彙・文法）</td><td rowspan="2" class="num">110 分</td><td class="num">60</td><td class="num">19</td></tr><tr><td>讀解</td><td class="num">60</td><td class="num">19</td></tr><tr><td>聽解</td><td class="num">55 分</td><td class="num">60</td><td class="num">19</td></tr>
@@ -7383,7 +7405,7 @@ const gRow=o=>{const x=o.x;return `<details class="item g"><summary><span class=
 const lookTabs=on=>`<div class="tabs"><a href="#vocab" class="${on==='v'?'on':''}">單字</a><a href="#grammar" class="${on==='g'?'on':''}">文法</a><a href="#kana" class="${on==='k'?'on':''}">五十音</a></div>`;
 const vList=()=>Object.values(IDX).filter(o=>o.t==='v'||o.t==='b').filter(o=>find?(o.x.w+o.x.r+o.x.m).includes(find):vTab==='課程'?o.t==='b'&&o.x.les===+vCat:vTab==='主題'?o.t==='b'&&o.x.pk===+vCat:vTab==='我的'?o.x.cat==='我的單字':o.t==='v'&&o.x.cat===vCat);
 const gList=()=>Object.values(IDX).filter(o=>o.t==='g').filter(o=>find?(o.x.f+o.x.m+o.x.n).includes(find):o.x.group===gCat);
-const both=(t,l)=>l.length?`<h2>${t}裡也有</h2>${l.join('')}`:'';
+const both=(t,l)=>l.length?`<h2>${t}裡也有</h2><div class="list">${l.join('')}</div>`:'';
 function vVocab(){
   if(!vTab)vTab=stage()===null||stage()<=1?'課程':nextPack()?'主題':'N1';const n1=[...new Set(VOCAB.map(v=>v.cat))];
   if(vTab==='課程'&&!(+vCat>0))vCat=String(nextLes()||1);if(vTab==='主題'&&!(+vCat>0))vCat=String(nextPack()||1);if(vTab==='N1'&&!n1.includes(vCat))vCat=n1[0];
@@ -7392,7 +7414,7 @@ function vVocab(){
   <div class="chips four">${['課程','主題','N1','我的'].map(t=>`<button data-act="vtab" data-arg="${t}" class="${!find&&t===vTab?'on':''}">${{課程:'課程 '+LESSONS.length*12,主題:'主題 '+PACKS.length*12,N1:'難字 '+VOCAB.length,我的:'我的 '+S.mine.length}[t]}</button>`).join('')}</div>
   <div class="tools">${find?'':vTab==='課程'?`<select data-chg2="vcat" aria-label="選課">${LESSONS.map(x=>`<option value="${x.n}" ${+vCat===x.n?'selected':''}>第 ${x.n} 課　${x.title}</option>`).join('')}</select>`:vTab==='主題'?`<select data-chg2="vcat" aria-label="選主題">${['N5','N4','N3','N2','N1'].map(lv=>`<optgroup label="${lv}">${PACKS.filter(x=>x.lv===lv).map(x=>`<option value="${x.n}" ${+vCat===x.n?'selected':''}>${x.n}　${x.title}</option>`).join('')}</optgroup>`).join('')}</select>`:vTab==='N1'?`<select data-chg2="vcat" aria-label="選類別">${n1.map(c=>`<option ${c===vCat?'selected':''}>${c}</option>`).join('')}</select>`:''}<button data-act="cover" data-arg="r" aria-pressed="${cover.r}">${cover.r?'顯示':'遮'}讀音</button><button data-act="cover" data-arg="m" aria-pressed="${cover.m}">${cover.m?'顯示':'遮'}中文</button></div>
   <div class="row sp" style="margin-top:12px"><span class="sub">${l.length} 個，已開始學 ${l.length-nw} 個</span>${nw?`<button class="pri" data-act="learnCat">學 ${Math.min(8,nw)} 個新字</button>`:''}</div>
-  <div style="margin-top:6px">${l.slice(0,120).map(wRow).join('')||(find?'<p>沒有符合的單字。</p>':'')}</div>${find?both('文法',Object.values(IDX).filter(o=>o.t==='g'&&(o.x.f+o.x.m).includes(find)).slice(0,20).map(gRow)):''}
+  <div class="list">${l.slice(0,120).map(wRow).join('')||(find?'<p style="margin:12px 0">沒有符合的單字。</p>':'')}</div>${find?both('文法',Object.values(IDX).filter(o=>o.t==='g'&&(o.x.f+o.x.m).includes(find)).slice(0,20).map(gRow)):''}
   ${vTab==='我的'&&!find?`<h2>加入單字</h2><p class="sub">讀文章或看劇遇到的字，加進來就會一起排進複習。</p><div class="card"><div class="form"><label for="m-w">單字</label><input id="m-w" lang="ja"><label for="m-r">讀音（假名）</label><input id="m-r" lang="ja"><label for="m-m">中文意思</label><input id="m-m"><label for="m-s">出現的句子（可不填）</label><input id="m-s" lang="ja"></div><button class="pri" style="margin-top:14px" data-act="addMine">加入</button></div>`:''}`;
 }
 function vGrammar(){
@@ -7403,7 +7425,7 @@ function vGrammar(){
   <div class="chips four">${['基礎','N3','N2','N1'].map(t=>`<button data-act="gtab" data-arg="${t}" class="${!find&&t===gTab?'on':''}">${t==='基礎'?'基礎':t} ${GRAMMAR.filter(g=>g.lv===t).length}</button>`).join('')}</div>
   <div class="tools">${find||cats.length<2?'':`<select data-chg2="gcat" aria-label="選分類">${cats.map(c=>`<option ${c===gCat?'selected':''}>${c}</option>`).join('')}</select>`}<button data-act="cover" data-arg="m" aria-pressed="${cover.m}">${cover.m?'顯示':'遮'}中文</button></div>
   <div class="row sp" style="margin-top:12px"><span class="sub">${l.length} 條，已開始學 ${l.length-nw} 條</span><div class="row">${l.some(o=>o.x.o)?`<button data-act="gquiz">考這一組</button>`:''}${nw?`<button class="pri" data-act="learnCatG">學 ${Math.min(4,nw)} 條新的</button>`:''}</div></div>
-  <div style="margin-top:6px">${l.map(gRow).join('')||'<p>沒有符合的文法。</p>'}</div>${find?both('單字',Object.values(IDX).filter(o=>(o.t==='v'||o.t==='b')&&(o.x.w+o.x.r+o.x.m).includes(find)).slice(0,30).map(wRow)):''}`;
+  <div class="list">${l.map(gRow).join('')||'<p style="margin:12px 0">沒有符合的文法。</p>'}</div>${find?both('單字',Object.values(IDX).filter(o=>(o.t==='v'||o.t==='b')&&(o.x.w+o.x.r+o.x.m).includes(find)).slice(0,30).map(wRow)):''}`;
 }
 Object.assign(A,{
   vtab(t){vTab=t;vCat='';find='';vVocab()},gtab(t){gTab=t;gCat='';find='';vGrammar()},
@@ -7461,10 +7483,12 @@ function wordsIn(r){
 function rdWords(r){const all=wordsIn(r),l=all.filter(o=>!(S.cards[o.id]&&S.cards[o.id].s>=21)),nw=l.filter(o=>!S.cards[o.id]);if(!all.length)return '';
   return `<details class="fold" ${nw.length?'open':''}><summary>這篇的單字　<span class="sub small">${all.length} 個，${nw.length} 個還沒學</span></summary>${nw.length?`<p><button class="pri" data-act="rdLearn">學這 ${Math.min(8,nw.length)} 個，排進複習</button></p>`:''}${[...nw,...l.filter(o=>S.cards[o.id])].map(wRow).join('')||'<p class="sub">都已經記熟了。</p>'}</details>`}
 const doneTxt=id=>{const d=S.done[id];return d?`上次答對 ${d.ok}／${d.of}`:'還沒做'};
+let RLV='',HLV='';Object.assign(A,{rlv(v){RLV=v;const y=scrollY;vReading();scrollTo(0,y)},hlv(v){HLV=v;const y=scrollY;vListening();scrollTo(0,y)}});
 function vReading(id){
   const r=READING.find(x=>x.id===id);
-  if(!r){const row=r=>`<a href="#reading/${r.id}" class="lrow"><span class="sub">${r.type}</span><b lang="ja">${r.title}</b><span class="state">${doneTxt(r.id)}　${r.min} 分鐘</span></a>`,lo=READING.filter(r=>r.les),A=(lv,t)=>`<h2>${t}</h2>${READING.filter(r=>rl(r)===lv).map(row).join('')}`,A3=A('N3','中級（N3）'),A4=A('N2','中高級（N2）'),A1=`<h2>初級短文（N5–N4）</h2>${lo.map(row).join('')}`,A2=A('N1','高級（N1）');
-    $('main').innerHTML=crumb('practice','練習')+`<h1>讀解</h1><p class="lead">先作答，再打開注音和翻譯精讀。文章都是自編的練習文。</p>`+(stage()<=1?A1+A3+A4+A2:stage()===2?(nowLv()==='N2'?A4+A3:A3+A4)+A2+A1:A2+A4+A3+A1);return}
+  if(!r){if(!RLV)RLV=stage()===null?'N5':nowLv();const l=READING.filter(r=>rl(r)===RLV);
+    $('main').innerHTML=crumb('practice','練習')+`<h1>讀解</h1><p class="lead">先作答，再打開注音和翻譯精讀。文章都是自編的練習文。</p>${segH('rlv',RLV)}<div class="list">${l.map(r=>`<a href="#reading/${r.id}" class="lrow"><span class="sub">${r.type.replace(/^N\d /,'')}</span><b lang="ja">${r.title}</b><span class="state">${doneTxt(r.id)}　${r.min} 分鐘</span></a>`).join('')}</div>`;return}
+  setLv(rl(r));
   if(!RD||RD.id!==id)RD={id,pick:{},done:false,rb:!!r.les,zh:false,t0:Date.now(),sh:r.q.map(q=>shuffle(q[1].map((t,i)=>({t,ok:i===0}))))};
   const d=RD.done;
   $('main').innerHTML=(FLOW?flowDots():'')+`<div class="row sp">${crumb('reading','所有讀解')}<span class="sub">${r.type}　${d?`用了 ${RD.used} 分鐘，建議 ${r.min} 分鐘`:`建議 ${r.min} 分鐘　<b id="clock"></b>`}</span></div>
@@ -7492,12 +7516,13 @@ let LS=null;
 function findL(id){const m=/^t(\d+)$/.exec(id||'');if(!m)return LISTENING.find(x=>x.id===id);const l=LESSONS[m[1]-1];return l&&{id,les:l.n,zh:true,type:`第 ${l.n} 課 對話`,show:true,intro:`情境：${l.title}。先聽兩次，不看稿。`,lines:l.talk.lines,q:l.talk.q,o:l.talk.o,e:l.talk.e}}
 function vListening(id){
   const l=findL(id);
-  if(!l){const row=l=>`<a href="#listening/${l.id}" class="lrow"><span class="sub">${l.type}</span><b lang="ja">${l.intro}</b><span class="state">${doneTxt(l.id)}</span></a>`,B=(lv,t)=>`<h2>${t}</h2>${LISTENING.filter(l=>rl(l)===lv).map(row).join('')}`,B3=B('N3','中級（N3）'),B4=B('N2','中高級（N2）'),B1=B('N1','高級（N1）');
+  if(!l){if(!HLV)HLV=stage()===null?'N5':nowLv();const low=HLV==='N5'||HLV==='N4',ll=[...(low?LESSONS.filter(l=>lesLv(l.n)===HLV).map(l=>findL('t'+l.n)):[]),...LISTENING.filter(l=>rl(l)===HLV)];
     $('main').innerHTML=crumb('practice','練習')+`<h1>聽解</h1><p class="lead">一段聽四遍：先作答、看稿、跟讀、不看稿再聽。</p>
-    <div class="row"><label class="row">語速 ${rateSel()}</label><button data-act="vtest">試聽聲音</button></div>
-    ${VOICES.length?'':'<div class="note"><b>注意</b>　這個瀏覽器還沒載入日文語音。會改用 Claude 的語音。想要男女聲分開，請用電腦的 Edge，或在系統設定安裝日文語音。</div>'}
-    <h2>即時応答</h2><p class="sub">聽一句，選最自然的回答。一次 8 題。</p><div class="chips">${['N5','N4','N3','N2','N1'].map(v=>`<button data-act="quick" data-arg="${v}">${v}</button>`).join('')}</div>
-    ${stage()<=2?(nowLv()==='N2'?B4+B3:B3+B4)+B1:B1+B4+B3}`;return}
+    ${segH('hlv',HLV)}
+    <div class="row"><button class="pri" data-act="quick" data-arg="${HLV}">即時応答：聽一句選回答，8 題</button><label class="row">語速 ${rateSel()}</label><button data-act="vtest">試聽聲音</button></div>
+    ${VOICES.length?'':'<div class="note"><b>注意</b>　這個瀏覽器還沒載入日文語音，會改用 Claude 的語音。想要男女聲分開，請用電腦的 Edge，或在系統設定安裝日文語音。</div>'}
+    <div class="list">${ll.map(l=>`<a href="#listening/${l.id}" class="lrow"><span class="sub">${l.les?`第 ${l.les} 課`:l.type}</span><b lang="${l.les?'zh-Hant':'ja'}">${l.les?LESSONS[l.les-1].title:l.intro}</b><span class="state">${doneTxt(l.id)}</span></a>`).join('')}</div>`;return}
+  setLv(l.les?lesLv(l.les):rl(l));
   if(!LS||LS.id!==id)LS={id,pick:null,done:false,zh:true,plays:0,sh:shuffle(l.o.map((t,i)=>({t,ok:i===0})))};
   const d=LS.done,who={M:'男',F:'女',N:'旁白'};
   $('main').innerHTML=(FLOW?flowDots():'')+`<div class="row sp">${l.les?crumb('lesson/'+l.les,`第 ${l.les} 課`):crumb('listening','所有聽解')}<span class="sub">${l.type}　已播放 ${LS.plays} 次</span></div>
@@ -7553,7 +7578,7 @@ Object.assign(A,{mklv(v){MLV=v;const y=scrollY;vMock();scrollTo(0,y)},lvmock(lv)
 function vMock(){
   if(!MLV){const g='N'+goalLv();MLV=level()===null?'N5':MOCKS[g]?g:'N1'}
   $('main').innerHTML=crumb('practice','練習')+`<h1>模擬測驗</h1><p class="lead">限時、中途不對答案，做完看分數和錯題。</p>
-  <div class="chips">${['N5','N4','N3','N2','N1'].map(v=>`<button data-act="mklv" data-arg="${v}" class="${v===MLV?'on':''}">${v}</button>`).join('')}</div>${mkCard(MLV)}
+  ${segH('mklv',MLV)}${mkCard(MLV)}
   ${S.mock.length?`<h2>成績紀錄</h2><div class="tw"><table><tr><th>日期</th><th>級</th><th>文字文法</th><th>讀解</th><th>聽解</th><th>總分</th></tr>${S.mock.slice().reverse().slice(0,10).map(m=>`<tr><td>${m.date.slice(5).replace('-','／')}</td><td>${m.lv||'N1'}</td><td class="num">${m.lang}</td><td class="num">${m.read==null?'<span class="sub small">算在左欄</span>':m.read}</td><td class="num">${m.listen}</td><td class="num ${mkOk(m)?'ok':'bad'}">${m.total}</td></tr>`).join('')}</table></div>`:''}
   <h2>只想練一種題型</h2><p>單字填空、文法、排句子、整篇填空都在「<a href="#fill">填空</a>」，每一級分開。</p>`;
 }
@@ -7563,8 +7588,8 @@ let FLV='';
 function vFill(){
   if(!FLV)FLV=stage()===null?'N5':nowLv();
   $('main').innerHTML=crumb('practice','練習')+`<h1>填空</h1><p class="lead">選級數，再選題型。答錯的會進錯題本，隔天再考。</p>
-  <div class="chips">${['N5','N4','N3','N2','N1'].map(v=>`<button data-act="flv" data-arg="${v}" class="${v===FLV?'on':''}" aria-pressed="${v===FLV}">${v}</button>`).join('')}</div>
-  <div style="margin-top:14px">${Object.keys(FNAME).map(k=>[k,bank(FLV,k)]).filter(x=>x[1].n).map(([k,b])=>`<div class="lrow two"><span><b lang="ja">${FNAME[k][0]}</b><span class="sub">${FNAME[k][1]}　${b.n} ${b.text?'篇':'題'}</span></span><button data-act="drill" data-arg="${k}">${b.text?'做一篇':`練 ${Math.min(10,b.n)} 題`}</button></div>`).join('')}</div>`;
+  ${segH('flv',FLV)}
+  <div class="list">${Object.keys(FNAME).map(k=>[k,bank(FLV,k)]).filter(x=>x[1].n).map(([k,b])=>`<div class="lrow two"><span><b lang="ja">${FNAME[k][0]}</b><span class="sub">${FNAME[k][1]}　${b.n} ${b.text?'篇':'題'}</span></span><button data-act="drill" data-arg="${k}">${b.text?'做一篇':`練 ${Math.min(10,b.n)} 題`}</button></div>`).join('')}</div>`;
 }
 /* 每天的填空：學過的單字 4 題（最不熟的先）、學過的句型 2 題、同一級的文脈規定 2 題 */
 const fillSrc=()=>{const l=Object.keys(S.cards);return l.filter(i=>IDX[i]&&(i[0]==='b'||i[0]==='v')&&IDX[i].x.s&&srf(IDX[i].x)).sort((a,b)=>S.cards[a].s-S.cards[b].s)};
@@ -7589,7 +7614,7 @@ function vMistakes(){
   const all=Object.entries(S.mis).sort((a,b)=>b[1].n-a[1].n),d=misDue(),dq=d.filter(k=>!S.mis[k].ref);
   $('main').innerHTML=crumb('practice','練習')+`<h1>錯題本</h1><p class="lead">隔天重做，答對後四天再考一次，連對兩次就會移出。</p>
   ${all.length?`<div class="row"><button class="pri big" data-act="misGo" ${dq.length?'':'disabled'}>重做到期的 ${dq.length} 題</button>${all.some(x=>!x[1].ref)?'<button data-act="misAll">不等到期，全部重做</button>':''}</div>
-  <div style="margin-top:18px">${all.map(([k,m])=>`<details class="item g mk"><summary><span class="sub">${m.type}</span><span lang="ja">${ruby(m.q||'（聽力）'+plain(m.say?m.say[0][1]:''),false).replace(/<br>/g,' ').replace(/[【】]/g,'').slice(0,60)}</span><span class="state ${m.due<=today()?'warn':''}">錯 ${m.n} 次</span></summary><div class="body"><p class="ok">正解：<span lang="ja">${ruby(m.o[0],false)}</span></p><p>${m.e}</p>${m.ref?`<a href="${m.ref}">回到原文重做</a>`:''}</div></details>`).join('')}</div>`:'<p>目前沒有錯題。小考和練習答錯的題目會自動放進來。</p>'}`;
+  <div class="list" style="margin-top:18px">${all.map(([k,m])=>`<details class="item g mk"><summary><span class="sub">${m.type}</span><span lang="ja">${ruby(m.q||'（聽力）'+plain(m.say?m.say[0][1]:''),false).replace(/<br>/g,' ').replace(/[【】]/g,'').slice(0,60)}</span><span class="state ${m.due<=today()?'warn':''}">錯 ${m.n} 次</span></summary><div class="body"><p class="ok">正解：<span lang="ja">${ruby(m.o[0],false)}</span></p><p>${m.e}</p>${m.ref?`<a href="${m.ref}">回到原文重做</a>`:''}</div></details>`).join('')}</div>`:'<p>目前沒有錯題。小考和練習答錯的題目會自動放進來。</p>'}`;
 }
 const misItems=l=>l.filter(k=>!S.mis[k].ref).map(k=>{const m=S.mis[k],b={id:k,type:m.type,q:m.q,o:m.o,e:m.e,mis:true,say:m.say,ask:m.ask,zhq:m.zhq,bigq:m.bigq};if(/^q\d+$/.test(k))b.quick=+k.slice(1);return b});
 Object.assign(A,{misGo(){startQuiz({title:'重做錯題',items:shuffle(misItems(misDue())),back:'#mistakes',after:()=>{lg().mis=1;save()}})},misAll(){FLOW=null;startQuiz({title:'重做錯題',items:shuffle(misItems(Object.keys(S.mis))),back:'#mistakes'})}});
@@ -7599,15 +7624,15 @@ function counts(){const c=(f)=>{const l=ids(f),s=l.filter(i=>S.cards[i]);return 
   return [['課程單字',c(o=>o.t==='b'&&o.x.les)],['主題單字',c(o=>o.t==='b'&&o.x.pk<=BASEP)],['N3 單字',pk('N3')],['N2 單字',pk('N2')],['N1 單字',c(o=>o.t==='v'||o.t==='b'&&o.x.pk&&PACKS[o.x.pk-1].lv==='N1')],['基礎文法',gr('基礎')],['N3 文法',gr('N3')],['N2 文法',gr('N2')],['N1 文法',gr('N1')]]}
 function vProgress(){
   const ds=Array.from({length:14},(_,i)=>addDays(today(),i-13)),mins=ds.map(d=>Math.round(((S.log[d]||{}).sec||0)/60)),mx=Math.max(...mins,S.set.min),l=level();
-  const bar=([n,c])=>`<div class="prog"><b>${n}</b><div class="track"><i class="k" style="width:${c[2]/c[0]*100}%"></i><i class="l" style="width:${(c[1]-c[2])/c[0]*100}%"></i></div><span><b>${c[1]}</b>／${c[0]}</span></div>`,cs=counts();
+  const bar=([n,c])=>`<div class="prog ${/N\d/.test(n)?n.slice(0,2):''}"><b>${n}</b><div class="track"><i class="k" style="width:${c[2]/c[0]*100}%"></i><i class="l" style="width:${(c[1]-c[2])/c[0]*100}%"></i></div><span><b>${c[1]}</b>／${c[0]}</span></div>`,cs=counts();
   $('main').innerHTML=`<h1>進度</h1>
-  ${l===null?'':roadH()}
-  <h2>最近 14 天，每天讀幾分鐘</h2><div class="week">${ds.map((d,i)=>`<div class="${mins[i]?'':'z'}" title="${d}：${mins[i]} 分鐘"><span>${mins[i]||''}</span><i style="height:${mins[i]/mx*80}%"></i><span>${+d.slice(8)}</span></div>`).join('')}</div>
-  <h2>記住多少</h2><div><div class="pcol"><div>${cs.slice(0,5).map(bar).join('')}</div><div>${cs.slice(5).map(bar).join('')}</div></div><p class="sub small"><i class="dot k"></i>記牢了（三週後應該還記得）　<i class="dot l"></i>學習中</p></div>
-  <h2>我的計畫</h2><div class="card"><div class="form"><label for="f-min">每天能讀多久</label>${minSel()}<label for="f-lv">從哪裡開始</label>${lvSel()}<label for="f-exam">目標考試</label>${examSel()}<label for="f-goal">考哪一級</label>${goalSel()}<label for="f-fs">字體大小（只影響這台）</label><select id="f-fs" data-chg3="fs">${[['1','標準'],['1.12','大'],['1.25','特大']].map(x=>`<option value="${x[0]}" ${fsz()===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><div class="row" style="margin-top:14px"><button data-act="place">${S.place?'重新測程度':'做程度測驗'}</button><button data-act="theme">切換深色／淺色</button><button data-go="#method">怎麼讀才會考上</button></div></div>
-  ${l===null?'':whenH()}
-  <h2>交給 Claude</h2><p>把學習報告貼到對話裡，我就能針對弱點加教材。</p><div class="row"><button class="pri" data-act="report">複製學習報告</button></div><textarea id="rep" rows="8" style="display:none;margin-top:12px" readonly aria-label="學習報告"></textarea>
-  <h2>同步與備份</h2><p><span id="syncst">${SYNCTXT[SYNC.st]}</span></p><div class="row"><button data-act="exp">下載備份</button><button data-act="impAsk">從備份還原</button><input type="file" id="imp" accept=".json" style="display:none"></div>`;
+  ${l===null?'':`<section class="card" style="margin-top:14px"><h2>五級進度</h2>${wallH()}</section>`}
+  <section class="card"><h2>最近 14 天，每天讀幾分鐘</h2><div class="week">${ds.map((d,i)=>`<div class="${mins[i]?'':'z'}" title="${d}：${mins[i]} 分鐘"><span>${mins[i]||''}</span><i style="height:${mins[i]/mx*80}%"></i><span>${+d.slice(8)}</span></div>`).join('')}</div>
+  </section><section class="card"><h2>記住多少</h2><div><div class="pcol"><div>${cs.slice(0,5).map(bar).join('')}</div><div>${cs.slice(5).map(bar).join('')}</div></div><p class="sub small"><i class="dot k"></i>記牢了（三週後應該還記得）　<i class="dot l"></i>學習中</p></div></section>
+  <section class="card"><h2>我的計畫</h2><div class="form"><label for="f-min">每天能讀多久</label>${minSel()}<label for="f-lv">從哪裡開始</label>${lvSel()}<label for="f-exam">目標考試</label>${examSel()}<label for="f-goal">考哪一級</label>${goalSel()}<label for="f-fs">字體大小（只影響這台）</label><select id="f-fs" data-chg3="fs">${[['1','標準'],['1.12','大'],['1.25','特大']].map(x=>`<option value="${x[0]}" ${fsz()===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><div class="row" style="margin-top:14px"><button data-act="place">${S.place?'重新測程度':'做程度測驗'}</button><button data-act="theme">切換深色／淺色</button><button data-go="#method">怎麼讀才會考上</button></div></section>
+  ${l===null?'':`<section class="card">${whenH()}</section>`}
+  <section class="card"><h2>交給 Claude</h2><p>把學習報告貼到對話裡，我就能針對弱點加教材。</p><div class="row"><button class="pri" data-act="report">複製學習報告</button></div><textarea id="rep" rows="8" style="display:none;margin-top:12px" readonly aria-label="學習報告"></textarea></section>
+  <section class="card"><h2>同步與備份</h2><p><span id="syncst">${SYNCTXT[SYNC.st]}</span></p><div class="row"><button data-act="exp">下載備份</button><button data-act="impAsk">從備份還原</button><input type="file" id="imp" accept=".json" style="display:none"></div></section>`;
 }
 Object.assign(A,{
   report(){const types={};Object.values(S.mis).forEach(m=>types[m.type]=(types[m.type]||0)+m.n);const weak=Object.entries(S.cards).filter(([i,c])=>IDX[i]&&c.laps>0).sort((a,b)=>b[1].laps-a[1].laps).slice(0,25).map(([i,c])=>(i[0]==='k'?IDX[i].x.c:IDX[i].x.w||IDX[i].x.f)+'（忘 '+c.laps+' 次）');
@@ -7638,13 +7663,13 @@ const IC={today:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',course:'<path d
 const NAV=[['today','今天'],['course','課程'],['practice','練習',()=>misDue().length],['vocab','查詢'],['progress','進度'],['method','怎麼讀']];
 const GROUP={kunit:'course',packs:'course',pack:'course',lesson:'course',grammar:'vocab',kana:'vocab',verbs:'practice',nums:'practice',shadow:'practice',reading:'practice',listening:'practice',fill:'practice',mock:'practice',mistakes:'practice'};
 const FOCUS=['session','quiz','shadow'];
-function nav(){const h=hashP()[0],g=GROUP[h]||h;$('nav').innerHTML=`<div class="brand">${ring('N','1')}日文 N1</div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===g?'on':''} ${n[0]}" ${n[0]===g?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n[0]]}</svg><span>${n[1]}</span>${n[2]&&n[2]()?`<b>${n[2]()}</b>`:''}</a>`).join('')}
+function nav(){const h=hashP()[0],g=GROUP[h]||h;$('nav').innerHTML=`<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="10" fill="#fff" stroke="#d5dce2"/><circle cx="17" cy="17" r="10" fill="#c22047"/></svg><span>日文 N1</span></div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===g?'on':''} ${n[0]}" ${n[0]===g?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n[0]]}</svg><span>${n[1]}</span>${n[2]&&n[2]()?`<b>${n[2]()}</b>`:''}</a>`).join('')}
 const VIEWS={today:vToday,course:vCourse,packs:vPacks,pack:vPack,lesson:vLesson,kunit:vKunit,practice:vPractice,verbs:vVerbs,nums:vNums,method:vMethod,vocab:vVocab,grammar:vGrammar,kana:vKana,shadow:vShadow,reading:vReading,listening:vListening,fill:vFill,mock:vMock,mistakes:vMistakes,progress:vProgress,session:vSession,quiz:vQuiz};
 let lastView='';
 function route(){hush();A.kbx();clearInterval(tick);const [v,arg]=hashP();
   if(!FOCUS.includes(v)&&!(arg&&['reading','listening','kunit'].includes(v)))FLOW=null;
   document.body.classList.toggle('focus',FOCUS.includes(v)||!!FLOW);
-  nav();if(v!==lastView)find='';if(v!=='reading'||(RD&&RD.id!==arg))RD=null;if(v!=='listening'||(LS&&LS.id!==arg))LS=null;if(v!=='shadow')SH=null;const same=lastView===v;lastView=v;(VIEWS[v]||vToday)(arg);if(!same||arg)scrollTo(0,0)}
+  nav();if(v!==lastView)find='';if(v!=='reading'||(RD&&RD.id!==arg))RD=null;if(v!=='listening'||(LS&&LS.id!==arg))LS=null;if(v!=='shadow')SH=null;const same=lastView===v;lastView=v;setLv('');(VIEWS[v]||vToday)(arg);if(!same||arg)scrollTo(0,0)}
 /* 網址用 #lesson-3，程式裡仍寫 #lesson/3 */
 function hashP(){const m=/^([a-z]+)(?:[\/-](\w+))?$/.exec(location.hash.slice(1));return m?[m[1],m[2]]:['today']}
 function go(h){h=h.replace('/','-');if(location.hash===h)route();else location.hash=h}
