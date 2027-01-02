@@ -9018,7 +9018,7 @@ P('接續與指示（N1）','N1',`
 及び|および|以及|住所(じゅうしょ)【及(およ)び】氏名(しめい)を書(か)く。|填寫地址及姓名。
 並びに|ならびに|以及（正式）|会長(かいちょう)【並(なら)びに】会員(かいいん)が集(あつ)まる。|會長及會員齊聚。
 かつ||而且|速(はや)く【かつ】正確(せいかく)に作(つく)る。|快速且正確地做。
-ないし||至…；或|三日(みっか)【ないし】五日(ごにち)かかる。|需要三到五天。
+ないし||至…；或|三日(みっか)【ないし】五日(いつか)かかる。|需要三到五天。
 もしくは||或者|電話(でんわ)【もしくは】メールで知(し)らせる。|用電話或電子郵件通知。
 しかしながら||然而|努力(どりょく)した。【しかしながら】失敗(しっぱい)した。|努力了，然而失敗了。
 それゆえ||因此|体(からだ)が弱(よわ)い。【それゆえ】無理(むり)はできない。|身體弱，因此不能逞強。
@@ -11949,46 +11949,68 @@ const ruby=(t,on=true)=>on?t.replace(RB,'<ruby>$1<rt>$2</rt></ruby>'):t.replace(
 const markR=(t,on)=>ruby(t,on).replace(/【/g,'<mark>').replace(/】/g,'</mark>'),markT=(t,on=true)=>on?tap(t):markR(t,on);
 const blankT=(t,on=false)=>ruby(t.replace(/【[^】]*】/g,'【】'),on).replace(/【】/g,'<span class="blank">？</span>');
 const plain=t=>t.replace(RB,'$1').replace(/[【】]/g,'');
+/* 有兩種以上讀音的字，唸的時候改給假名，才會跟課文的讀音一樣 */
+const SPR=new Set('林りん 陳ちん 李り 行おこな 開あ 開ひら 今日こんにち 一日ついたち 三日さんにち 一月ひとつき 一点いちてん 市場しじょう 故郷ふるさと 十分じゅっぷん 空す 上手うま 表ひょう 止や 止よ 降お 塵ごみ 他た 弾はず 焦あせ 吊つる 床とこ 値あたい 描えが 描か 得う 流行はや 家や 明日あした 巡めぐ 競きそ'.split(' '));
+const spk=t=>plain(t.replace(RB,(m,k,r)=>SPR.has(k+r)?r:k));
 const ja=(h,c='')=>`<span lang="ja"${c?` class="${c}"`:''}>${h}</span>`;
 
 let VOICES=[];
 function loadVoices(){if(!('speechSynthesis' in window))return;VOICES=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}
 loadVoices();if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',loadVoices);
+/* iPhone、Mac 的清單裡有幾個機器感很重的聲音，有別的就不用；同一個聲音有高品質版的先用 */
+const VBAD=/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i,VGOOD=/Natural|Enhanced|Premium|Siri|拡張|プレミアム|增强|加強|增強|高品質/i;
+const VOM=/Keita|Otoya|Hattori|Ichiro|Daichi|Naoki/i,VOF=/Nanami|O-?Ren|Kyoko|Ayumi|Haruka|Sayaka|Mayu|Shiori|Aoi/i;
 function voiceFor(who){
   if(!VOICES.length)loadVoices();
-  const f=re=>VOICES.find(v=>re.test(v.name));
-  if(who==='M'){const v=f(/Ichiro|Keita|Otoya/i);return {v:v||VOICES[0],p:v?1:.7}}
-  if(who==='N'){const v=f(/Sayaka|Haruka/i);return {v:v||VOICES[0],p:v?1:.95}}
-  const v=f(/Nanami|Ayumi|Haruka|Kyoko/i);return {v:v||VOICES[0],p:v?1:1.1};
+  const sc=v=>(VBAD.test(v.name)?0:2)+(VGOOD.test(v.name)?1:0),l=[...VOICES].sort((a,b)=>sc(b)-sc(a)),ok=l.filter(v=>!VBAD.test(v.name)),f=re=>ok.find(v=>re.test(v.name)),w=f(VOF)||ok.find(v=>!VOM.test(v.name));
+  /* 沒有男聲的裝置只能把女聲壓低一點，壓太多會不像人 */
+  if(who==='M'){const m=f(VOM)||(w?null:l.find(v=>/Reed|Eddy|Rocko/i.test(v.name)));return {v:m||w||l[0],p:m?1:.85,low:!m}}
+  return {v:w||l.find(v=>/Shelley|Flo\b|Sandy/i.test(v.name))||l[0],p:1};
 }
 let spTok=0;
-/* 裝置沒有日文語音時，改用 Claude 的語音 */
-let TTS=null,ttsOff=null;
+/* 聽力和課文朗讀先用 Claude 的語音（只有雲端版有）；單字、例句用裝置內建的。選擇存在這台裝置 */
+let TTS=null,ttsOff=null,ttsRest=0,VO='claude';try{VO=localStorage.getItem('jpN1.vo')||VO}catch(e){}
+const TV={M:'rounded',N:'glassy',F:'airy'},useCl=o=>!!(TTS&&o.cl&&!o.fb&&VO==='claude'&&Date.now()>ttsRest);
 async function ttsSay(parts,o={}){
-  const tok=spTok,end=()=>{if(tok===spTok&&o.onEnd)o.onEnd()};
+  const tok=spTok,on=()=>tok===spTok,end=()=>{if(on()&&o.onEnd)o.onEnd()};let at=-1;
   if(!TTS){toast('這台裝置沒有日文語音，請到系統設定加裝日文語音，或改用電腦的 Edge');return end()}
   if(ttsOff){ttsOff();ttsOff=null}
-  const off=TTS.onLine(({line})=>{if(tok===spTok&&o.onLine)o.onLine(line)});ttsOff=typeof off==='function'?off:null;
-  try{await TTS.speak(parts.map(([w,x])=>({text:plain(x),voice:w==='M'?'rounded':w==='N'?'glassy':'airy',language:'ja'})),{rate:Math.min(1.5,Math.max(.7,o.rate||S.set.rate))})}
-  catch(e){if(tok===spTok&&!(e&&/stop|replac|abort|cancel/i.test(e.code||'')))toast('現在播不出語音，請再按一次播放')}
-  end();
+  const off=TTS.onLine(({line})=>{if(on()){at=line;if(o.onLine)o.onLine(line)}});ttsOff=typeof off==='function'?off:null;
+  const tip=setTimeout(()=>{if(on()&&at<0)toast('還沒有聲音的話，按一下畫面角落的喇叭按鈕')},3000);
+  try{await TTS.speak(parts.map(([w,x],i)=>({text:spk(x),voice:TV[w],language:'ja',gapBeforeMs:i?o.gap||150:0})),{rate:Math.min(1.5,Math.max(.7,o.rate||S.set.rate))})}
+  catch(e){
+    clearTimeout(tip);if(!on())return;
+    const c=e&&e.code||'',r=e&&e.reason||'',has=VOICES.length>0;
+    if(/rate_limited|unavailable|upstream_error/.test(c)){
+      ttsRest=Date.now()+(e.retryAfterMs||(c==='upstream_error'?6e4:6e5));
+      if(has&&!o.fb){const k=Math.max(0,at);toast(c==='rate_limited'?'Claude 的語音暫時用到上限，先換內建的語音':'Claude 的語音暫時不能用，先換內建的語音');return devSay(parts.slice(k),{...o,fb:1,onLine:o.onLine&&(n=>o.onLine(n+k))})}
+      toast(c==='rate_limited'?'Claude 的語音暫時用到上限，晚一點再聽':'現在播不出語音，請再按一次播放');
+    }else if(c==='not_granted')toast('這一頁的 Claude 語音被關掉了。可以到設定改用內建的語音');
+    else if(c==='busy')toast('麥克風正在使用，結束後再播');
+    else if(c==='no_gesture')toast('再按一次播放就有聲音');
+    else if(!(/stop|replac|abort|cancel/i.test(c)&&(at>=0||/viewer_stopped|hidden|interrupted|stopped|replaced/.test(r))))toast('沒有播出來。請再按一次播放，再按畫面角落的喇叭按鈕');
+  }
+  clearTimeout(tip);end();
 }
 /* 靜音只關掉自動播放，存在這台裝置；手動按「聽」照常有聲音 */
 let MUTE=false;try{MUTE=localStorage.getItem('jpN1.mute')==='1'}catch(e){}
 const canHear=()=>VOICES.length>0&&!MUTE,auto=f=>{if(!MUTE)f()};
 const SPK=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/>${MUTE?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>'}</svg>`;
-function hush(){document.body.classList.remove('say');$$('.sen.play,.line.play').forEach(e=>e.classList.remove('play'));spTok++;if(TTS)try{TTS.stop()}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel()}
+function hush(){document.body.classList.remove('say');$$('.sen.play,.line.play').forEach(e=>e.classList.remove('play'));spTok++;if(TTS&&(!TTS.active||TTS.active()))try{Promise.resolve(TTS.stop()).catch(()=>{})}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel()}
 function speak(parts,p={}){
   hush();document.body.classList.add('say');const o={...p,onEnd(){document.body.classList.remove('say');p.onEnd&&p.onEnd()}};
-  if(!('speechSynthesis' in window)||(!VOICES.length&&(loadVoices(),!VOICES.length)))return ttsSay(parts,o);
+  if(useCl(o)||!('speechSynthesis' in window)||(!VOICES.length&&(loadVoices(),!VOICES.length)))return ttsSay(parts,o);
+  devSay(parts,o);
+}
+function devSay(parts,o){
   const tok=spTok;let i=0;
   const next=()=>{
     if(tok!==spTok)return;
     if(i>=parts.length){o.onEnd&&o.onEnd();return}
     const [who,text]=parts[i];o.onLine&&o.onLine(i);
-    const u=new SpeechSynthesisUtterance(plain(text)),v=voiceFor(who);
+    const u=new SpeechSynthesisUtterance(spk(text)),v=voiceFor(who);
     u.lang='ja-JP';if(v.v)u.voice=v.v;u.pitch=v.p;u.rate=o.rate||S.set.rate;
-    let fired=false,began=false;const t0=Date.now();u.onstart=()=>{began=true};const i0=i,go=()=>{if(fired)return;fired=true;if(tok!==spTok)return;if(!began&&Date.now()-t0<40){hush();ttsSay(parts.slice(i),{...o,onLine:o.onLine&&(n=>o.onLine(n+i0))});return}i++;setTimeout(next,o.gap||320)};
+    let fired=false,began=false;const t0=Date.now();u.onstart=()=>{began=true};const i0=i,go=()=>{if(fired)return;fired=true;if(tok!==spTok)return;if(!began&&Date.now()-t0<40&&!o.fb){hush();document.body.classList.add('say');ttsSay(parts.slice(i),{...o,fb:1,onLine:o.onLine&&(n=>o.onLine(n+i0))});return}i++;setTimeout(next,o.gap||320)};
     u.onend=go;u.onerror=go;window.__u=u;speechSynthesis.speak(u);
   };
   setTimeout(next,60);
@@ -12234,7 +12256,7 @@ function listenParts(it){
   if(!l.show)p.push(...it.sh.map((a,i)=>['N',['一番','二番','三番','四番'][i]+'、'+a.t]));return p;
 }
 Object.assign(A,{
-  qzPlay(){const it=QZ.items[QZ.i];if(it.say)return speak(it.say);it.played=true;speak(listenParts(it),{rate:QZ.mode==='exam'?1:S.set.rate});if(QZ.mode==='exam')$('[data-act=qzPlay]').disabled=true},
+  qzPlay(){const it=QZ.items[QZ.i];if(it.say)return speak(it.say);it.played=true;speak(listenParts(it),{cl:1,gap:450,rate:QZ.mode==='exam'?1:S.set.rate});if(QZ.mode==='exam')$('[data-act=qzPlay]').disabled=true},
   qzPick(i){const z=QZ,it=z.items[z.i];if(z.mode==='practice'&&it.pick!=null)return;it.pick=+i;
     if(z.mode==='practice'){hush();qzMark(it);
       /* 五十音測驗答錯的假名，明天的複習會再出現 */
@@ -12850,7 +12872,7 @@ let RLV='',HLV='';Object.assign(A,{rlv(v){RLV=v;const y=scrollY;vReading();scrol
 const sents=t=>{const o=[],a=[...t];let b='';a.forEach((c,i)=>{b+=c;if(c==='\n'||'。？！'.includes(c)&&!'」』）'.includes(a[i+1]||'x')){o.push(b);b=''}});if(b)o.push(b);return o},inView=e=>{const r=e.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight-90)e.scrollIntoView({block:'center',behavior:'smooth'})};
 /* 從第 n 句開始唸，one 只唸一句；正在唸的那句會標出來 */
 function rdSpeak(n=0,one=0){const r=READING.find(x=>x.id===RD.id),l=r.p.flatMap(p=>sents(p[0])).filter(t=>t.trim()).slice(n,one?n+1:undefined),mark=i=>{$$('.sen.play').forEach(e=>e.classList.remove('play'));const e=i<l.length&&$(`.sen[data-n="${n+i}"]`);if(e){e.classList.add('play');inView(e)}};
-  speak(l.map(t=>['F',t.trim()]),{onLine:mark,onEnd:()=>mark(1e9)})}
+  speak(l.map(t=>['F',t.trim()]),{cl:1,onLine:mark,onEnd:()=>mark(1e9)})}
 function vReading(id){
   const r=READING.find(x=>x.id===id);
   if(!r){if(!RLV)RLV=stage()===null?'N5':nowLv();const l=READING.filter(r=>rl(r)===RLV);
@@ -12887,7 +12909,7 @@ function vListening(id){
     $('main').innerHTML=crumb('practice','練習')+`<h1>聽解</h1><p class="lead">一段聽四遍：先作答、看稿、跟讀、不看稿再聽。</p>
     ${segH('hlv',HLV)}${nextUp(!fin&&ll.some(l=>l.les&&!S.done[l.id])?ll.filter(l=>l.les):ll,'listening',l=>l.les?LESSONS[l.les-1].title:l.type,'接著聽')}
     <div class="row"><button data-act="quick" data-arg="${HLV}">即時応答：聽一句選回答，8 題</button>${tkx(HLV).length?`<button data-act="talkq" data-arg="${HLV}">発話表現：這時候該說什麼，6 題</button>`:''}<label class="row">語速 ${rateSel()}</label><button data-act="vtest">試聽聲音</button></div>
-    ${VOICES.length?'':'<div class="note"><b>注意</b>　這個瀏覽器還沒載入日文語音，會改用 Claude 的語音。想要男女聲分開，請用電腦的 Edge，或在系統設定安裝日文語音。</div>'}
+    ${VOICES.length?'':`<div class="note"><b>注意</b>　${TTS?'這個瀏覽器沒有日文語音，會用 Claude 的語音，要連著網路。':'這個瀏覽器還沒載入日文語音。沒有聲音的話，電腦請用 Edge，手機請用 Safari 或 Chrome 開。'}</div>`}
     ${(f=>low?(x=>fin?x[1]+x[0]:x.join(''))([`<h2>課程對話</h2><div class="list">${f(ll.filter(l=>l.les))}</div>`,`<h2>考試題型</h2>${fin?'':`<p class="sub">跟 ${HLV} 考試一樣的問法。學完這一級的課程再做，比較聽得懂。</p>`}<div class="list">${f(ll.filter(l=>!l.les))}</div>`]):`<div class="list">${f(ll)}</div>`)(a=>a.map(l=>`<a href="#listening/${l.id}" class="lrow"><span class="sub">${l.les?`第 ${l.les} 課`:l.type}</span><b lang="${l.les?'zh-Hant':'ja'}">${l.les?LESSONS[l.les-1].title:l.intro}</b><span class="state">${doneTxt(l.id)}</span></a>`).join(''))}`;return}
   setLv(l.les?lesLv(l.les):rl(l));
   if(!LS||LS.id!==id)LS={id,pick:null,done:false,zh:true,plays:0,sh:shuffle(l.o.map((t,i)=>({t,ok:i===0})))};
@@ -12903,13 +12925,13 @@ function vListening(id){
 }
 const rateSel=()=>`<select id="f-rate" data-chg="rate" style="width:auto" aria-label="語速">${[.7,.85,1,1.15,1.3].map(r=>`<option value="${r}" ${S.set.rate===r?'selected':''}>${r===1?'正常':r+' 倍'}</option>`).join('')}</select>`;
 Object.assign(A,{
-  lsPlay(){const l=findL(LS.id),off=l.zh?0:1;LS.plays++;speak(listenParts({listen:l.id,sh:LS.sh}),{gap:450,onLine:i=>{$$('.line').forEach(e=>e.classList.remove('play'));const e=$('#ln'+(i-off));if(e){e.classList.add('play');inView(e)}},onEnd:()=>$$('.line').forEach(e=>e.classList.remove('play'))})},
+  lsPlay(){const l=findL(LS.id),off=l.zh?0:1;LS.plays++;speak(listenParts({listen:l.id,sh:LS.sh}),{cl:1,gap:450,onLine:i=>{$$('.line').forEach(e=>e.classList.remove('play'));const e=$('#ln'+(i-off));if(e){e.classList.add('play');inView(e)}},onEnd:()=>$$('.line').forEach(e=>e.classList.remove('play'))})},
   lsPick(i){LS.pick=+i;const y=scrollY;vListening(LS.id);scrollTo(0,y)},
   lsDone(){hush();const l=findL(LS.id),ok=LS.sh[LS.pick].ok;LS.done=true;settle([{...listenItem(l),right:ok}]);record(l.id,ok?1:0,1);lg().listen++;if(l.les)markPart(l.les,'t');save();vListening(LS.id);scrollTo(0,0);toast(ok?'答對了':'答錯了，看稿找出漏聽的地方')},
-  lsLine(i){const l=findL(LS.id);speak(l.lines[i][1].match(/[^。？]*[。？]|[^。？]+$/g).filter(Boolean).map(s=>[l.lines[i][0],s]))},
+  lsLine(i){const l=findL(LS.id);speak(l.lines[i][1].match(/[^。？]*[。？]|[^。？]+$/g).filter(Boolean).map(s=>[l.lines[i][0],s]),{cl:1})},
   lsZh(){LS.zh=!LS.zh;const y=scrollY;vListening(LS.id);scrollTo(0,y)},
   lsAgain(){const i=LS.id;LS=null;vListening(i);scrollTo(0,0)},
-  vtest(){speak([['F','こんにちは。女性の声です。'],['M','こんにちは。男性の声です。']])},
+  vtest(){speak([['F','こんにちは。女性の声です。今日はいい天気ですね。'],['M','こんにちは。男性の声です。今日はいい天気ですね。']],{cl:1})},
   quick(lv){const items=shuffle(qix(lv)).slice(0,8).map(quickItem);startQuiz({title:'即時応答',items,back:'#listening',onEnd:['quick']})},
   talkq(lv){const items=shuffle(tkx(lv)).slice(0,6).map(talkItem);startQuiz({title:'発話表現',items,back:'#listening',onEnd:['quick']})}
 });
@@ -13027,8 +13049,8 @@ function vSettings(){
   <section class="card"><h2>讀書計畫</h2>${optH('每天能讀多久','pmin',S.set.min,Object.keys(LOAD).map(m=>[m,m+' 分']))}${selH('f-lv','從哪裡開始',lvSel(),'改了之後，今天的內容會重新安排')}${selH('f-exam','目標考試',examSel())}${selH('f-goal','考哪一級',goalSel())}
   <div class="row" style="margin-top:16px"><button data-act="place">${S.place?'重新測程度':'不確定程度？測一下'}</button><button data-go="#method">怎麼讀才會考上</button></div></section>
   <section class="card"><h2>畫面</h2>${optH('白天或晚上','thm',document.documentElement.dataset.theme,[['light','白天'],['dark','夜櫻']])}${optH('字體大小','fs',fsz(),[['1','標準'],['1.12','大'],['1.25','特大']],'只影響這台裝置')}${optH('背景','bg',bgv(),[['1','櫻花風景'],['0','只要顏色']],'只影響這台裝置')}</section>
-  <section class="card"><h2>聲音</h2>${optH('自動唸出來','snd',MUTE?0:1,[[1,'開'],[0,'關']],'關掉以後，按「聽」還是有聲音')}${selH('f-rate','語速',rateSel())}<div class="row" style="margin-top:16px"><button data-act="vtest">試聽男聲和女聲</button></div>
-  <details class="more"><summary>聽不到聲音？</summary><ol class="how"><li>iPhone 先看有沒有開靜音。靜音的時候，網頁常常沒有聲音。</li><li>播放的時候按音量鍵，把聲音調大。</li><li>上面的「自動唸出來」要選「開」，不然只有按「聽」才有聲音。</li><li>${VOICES.length?`這個瀏覽器有日文語音（${VOICES[0].name.replace(/[<>&]/g,'')}），關掉網頁重開通常就會好。`:TTS?'這個瀏覽器沒有日文語音，會改用 Claude 的語音，要連著網路。':'這個瀏覽器找不到日文語音。電腦請用 Edge；手機請用 Safari 或 Chrome，不要從 LINE 裡面開。'}</li></ol></details></section>
+  <section class="card"><h2>聲音</h2>${optH('自動唸出來','snd',MUTE?0:1,[[1,'開'],[0,'關']],'關掉以後，按「聽」還是有聲音')}${TTS?optH('聽力和朗讀的聲音','vo',VO,[['claude','Claude'],['device','內建']],'Claude 的語音要連網路；單字和例句固定用內建的'):''}${selH('f-rate','語速',rateSel())}<div class="row" style="margin-top:16px"><button data-act="vtest">試聽男聲和女聲</button></div><p class="sub small" style="margin:10px 0 0">${voInfo()}</p>
+  <details class="more"><summary>聽不到聲音？</summary><ol class="how"><li>iPhone 先看有沒有開靜音。靜音的時候，網頁常常沒有聲音。</li><li>播放的時候按音量鍵，把聲音調大。</li><li>上面的「自動唸出來」要選「開」，不然只有按「聽」才有聲音。</li><li>${VOICES.length?`這個瀏覽器有日文語音（${vName(voiceFor('F').v)}），關掉網頁重開通常就會好。`:TTS?'這個瀏覽器沒有日文語音，會改用 Claude 的語音，要連著網路。':'這個瀏覽器找不到日文語音。電腦請用 Edge；手機請用 Safari 或 Chrome，不要從 LINE 裡面開。'}</li></ol></details></section>
   <section class="card"><h2>同步與備份</h2><p><span id="syncst">${SYNCTXT[SYNC.st]}</span></p><div class="row"><button data-act="exp">下載備份</button><button data-act="impAsk">從備份還原</button><input type="file" id="imp" accept=".json" style="display:none"></div>
   <details class="more"><summary>把進度搬到別的地方</summary><p>同一支手機換瀏覽器：在這裡按「複製進度」，到另一邊的設定按「貼上進度」。換另一台裝置：用上面的備份檔。兩邊的進度會合併，不會互相蓋掉。</p><div class="row"><button data-act="cpy">複製進度</button><button data-act="pst">貼上進度</button></div></details>
   ${HOMEAPP?`<details class="more"><summary>放到手機主畫面</summary><ol class="how"><li>先按上面的「複製進度」。主畫面的圖示和瀏覽器，進度是分開存的。</li><li>iPhone 用 Safari 開，按分享（方框加向上箭頭），往下找「加入主畫面」。Android 用 Chrome，按右上角選單，找「加到主畫面」。</li><li>從主畫面打開，到「設定」按「貼上進度」。以後都從這個圖示進來。</li></ol></details>`:''}</section>`;
@@ -13037,8 +13059,11 @@ function vSettings(){
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},bkOk=()=>{try{localStorage.setItem('jpN1.bk',today())}catch(e){}},bkDays=()=>Object.keys(S.log).filter(d=>d>lsg('jpN1.bk')&&S.log[d].sec>=180).length;
 const bkH=()=>SYNC.st==='local'&&bkDays()>=5&&lsg('jpN1.bkno')<=today()?`<section class="card half"><div><b>讀了 ${bkDays()} 天，${lsg('jpN1.bk')?'上次備份之後還沒再存過':'還沒備份過'}</b><span class="sub">進度只在這個瀏覽器裡，網頁資料被清掉就沒了。</span></div><div class="row"><button class="pri" data-act="exp">下載備份</button><button data-act="bkno">過幾天再說</button></div></section>`:'';
 const HOMEAPP=/\.github\.io$|^localhost$/.test(location.hostname)&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches;
+const vName=v=>v.name.replace(/[<>&]/g,''),voInfo=()=>{
+  const c=TTS?'':'Claude 的語音只有雲端版能用，這裡用的是裝置內建的語音。';if(!VOICES.length)return TTS?'這台裝置沒有日文語音，全部用 Claude 的語音。':c;
+  const f=voiceFor('F'),m=voiceFor('M');return c+`內建的語音：女聲是 ${vName(f.v)}，${m.low?'沒有男聲，用同一個聲音壓低代替':'男聲是 '+vName(m.v)}。`};
 const redraw=()=>{const y=scrollY;route();scrollTo(0,y)};
-Object.assign(A,{thm(v){S.set.theme=v;save();setTheme();redraw()},fs(v){try{localStorage.setItem('jpN1.fs',v)}catch(e){}setFs();redraw()},bg(v){try{localStorage.setItem('jpN1.bg',v)}catch(e){}setBg();redraw()},snd(v){if((v==='0')!==MUTE)A.mute();redraw()}});
+Object.assign(A,{thm(v){S.set.theme=v;save();setTheme();redraw()},fs(v){try{localStorage.setItem('jpN1.fs',v)}catch(e){}setFs();redraw()},bg(v){try{localStorage.setItem('jpN1.bg',v)}catch(e){}setBg();redraw()},snd(v){if((v==='0')!==MUTE)A.mute();redraw()},vo(v){hush();VO=v;ttsRest=0;try{localStorage.setItem('jpN1.vo',v)}catch(e){}redraw()}});
 async function impObj(o){try{o=mig(o);if(!o||o.v!==1||typeof o.cards!=='object')throw 0;const n=Object.keys(o.cards).length;
       if(!await ask(`備份裡有 ${n} 張卡片，會和現在的 ${Object.keys(S.cards).length} 張合併。同一張卡片保留較新的紀錄，設定改用備份的。`,'合併備份'))return;
       o.mine=(o.mine||[]).map(x=>({w:clean(x.w),r:clean(x.r),m:clean(x.m),s:clean(x.s),z:clean(x.z),at:Date.now()}));
@@ -13147,7 +13172,7 @@ let ft;document.addEventListener('input',e=>{if(e.target.id!=='find')return;clea
 document.addEventListener('compositionend',e=>{if(e.target.id==='find'){clearTimeout(ft);ft=setTimeout(doFind,250)}});
 function doFind(){const i=$('#find');if(!i)return;find=clean(i.value);const p=i.selectionStart;(lastView==='grammar'?vGrammar:vVocab)();const n=$('#find');n.focus();n.setSelectionRange(p,p)}
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&LK)return A.lkx();
+  if(e.key==='Escape'&&LK){e.preventDefault();return A.lkx()}
   if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   const sp=e.key===' '||e.key==='Enter',hit=s=>{const b=$(s);if(b&&!b.disabled){e.preventDefault();b.click();return true}};
   if(sp&&e.target.closest&&e.target.closest('a,summary'))return;
@@ -13169,7 +13194,7 @@ let DAY=today();document.addEventListener('visibilitychange',()=>{if(!document.h
 setTheme();setFs();setBg();
 unstash();route();
 startSync();
-if(window.claude&&claude.use){claude.use('downloads').then(x=>{DL=x}).catch(()=>{});claude.use('tts').then(x=>{TTS=x}).catch(()=>{})}
+if(window.claude&&claude.use){claude.use('downloads').then(x=>{DL=x}).catch(()=>{});claude.use('tts').then(x=>{TTS=x;if(x&&(location.hash==='#settings'||location.hash==='#listening'))redraw()}).catch(()=>{})}
 </script>
 </body>
 </html>
