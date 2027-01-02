@@ -13086,7 +13086,7 @@ Object.assign(A,{
 /* 字體大小存在這台裝置，不跟著同步，手機和電腦可以不同 */
 /* GitHub 網址版：可以加到手機主畫面，沒網路也能開（雲端版不需要） */
 if(/\.github\.io$|^localhost$/.test(location.hostname)){
-  [['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png'],['icon','icon-180.png']].forEach(([rel,href])=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)});
+  [['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']].forEach(([rel,href])=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const fsz=()=>{try{return localStorage.getItem('jpN1.fs')||'1'}catch(e){return '1'}},setFs=()=>{$('main').style.zoom=fsz()};
 let DL=null;
